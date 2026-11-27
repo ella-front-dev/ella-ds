@@ -1,0 +1,48 @@
+import axe from 'axe-core';
+import { mount } from '@vue/test-utils';
+import { describe, expect, it } from 'vitest';
+import Button from './Button.vue';
+import Input from './Input.vue';
+
+// jsdom은 레이아웃·색을 계산하지 못해 color-contrast는 끈다. 대비는 토큰 단계에서 따로 검증한다
+async function violations(component: object, options: object) {
+  const w = mount(component, { ...options, attachTo: document.body });
+  try {
+    const result = await axe.run(w.element as HTMLElement, { rules: { 'color-contrast': { enabled: false } } });
+    return result.violations.map((v) => `${v.id}: ${v.help}`);
+  } finally {
+    w.unmount();
+  }
+}
+
+describe('axe 위반 0', () => {
+  it('Button 기본·loading·disabled·아이콘 슬롯', async () => {
+    expect(await violations(Button, { slots: { default: '저장' } })).toEqual([]);
+    expect(await violations(Button, { props: { loading: true }, slots: { default: '저장 중' } })).toEqual([]);
+    expect(await violations(Button, { props: { disabled: true }, slots: { default: '저장' } })).toEqual([]);
+    expect(await violations(Button, { slots: { default: '확인', prefix: '<svg aria-hidden="true"></svg>' } })).toEqual([]);
+  });
+
+  it('Button iconOnly(aria-label)와 링크 기본·disabled·loading', async () => {
+    expect(await violations(Button, { props: { iconOnly: true }, attrs: { 'aria-label': '닫기' }, slots: { default: '<svg aria-hidden="true"></svg>' } })).toEqual([]);
+    expect(await violations(Button, { props: { href: '/a' }, slots: { default: '이동' } })).toEqual([]);
+    expect(await violations(Button, { props: { href: '/a', disabled: true }, slots: { default: '이동' } })).toEqual([]);
+    expect(await violations(Button, { props: { href: '/a', loading: true }, slots: { default: '이동 중' } })).toEqual([]);
+  });
+
+  it('Input 기본·도움말·에러·disabled', async () => {
+    expect(await violations(Input, { props: { label: '이메일' } })).toEqual([]);
+    expect(await violations(Input, { props: { label: '이메일', helperText: '회사 메일' } })).toEqual([]);
+    expect(await violations(Input, { props: { label: '이메일', errorMessage: '형식이 올바르지 않습니다' } })).toEqual([]);
+    expect(await violations(Input, { props: { label: '이메일' }, attrs: { disabled: true } })).toEqual([]);
+  });
+
+  it('axe가 실제로 위반을 잡는지: label 없는 input은 걸린다', async () => {
+    const el = document.createElement('div');
+    el.innerHTML = '<input type="text">';
+    document.body.append(el);
+    const result = await axe.run(el, { rules: { 'color-contrast': { enabled: false } } });
+    el.remove();
+    expect(result.violations.length).toBeGreaterThan(0);
+  });
+});
