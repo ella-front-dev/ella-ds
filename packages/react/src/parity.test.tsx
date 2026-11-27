@@ -1,0 +1,157 @@
+// ADR-0001: Vue와 React 래퍼가 같은 입력에서 같은 HTML(태그·클래스·속성·텍스트 구조)을 내는지 비교한다.
+// 래퍼가 두 벌이라 규칙이 어긋나기 쉬운 곳을 테스트로 묶어 둔다.
+import { EdsButton, EdsInput } from '@ella-ds/vue';
+import type { Component } from 'vue';
+import { createSSRApp, h } from 'vue';
+import { renderToString } from 'vue/server-renderer';
+import type { ReactElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import { Button } from './Button';
+import { Input } from './Input';
+
+// 비교용 정규화: 주석 제거, 공백 정리, 속성 정렬, id 계열 값은 등장 순서 번호로 치환(생성 방식이 달라 값이 다르다),
+// 빈 value 속성만 뺀다 (Vue는 modelValue 기본값 ''를 항상 내보내고 React는 값을 안 줄 때 내보내지 않는다). 값이 있으면 비교한다
+function normalize(html: string): string {
+  const root = document.createElement('div');
+  root.innerHTML = html;
+  const ids = new Map<string, string>();
+  const idOf = (value: string) => {
+    if (!ids.has(value)) ids.set(value, `#${ids.size + 1}`);
+    return ids.get(value)!;
+  };
+  const walk = (node: Node): string => {
+    if (node.nodeType === Node.TEXT_NODE) return (node.textContent ?? '').trim();
+    if (node.nodeType !== Node.ELEMENT_NODE) return '';
+    const el = node as Element;
+    const attrs = [...el.attributes]
+      .filter((attr) => !(attr.name === 'value' && attr.value === ''))
+      .map((attr) => {
+        const isId = attr.name === 'id' || attr.name === 'for' || attr.name === 'aria-describedby';
+        const value = attr.name === 'class' ? attr.value.split(/\s+/).filter(Boolean).sort().join(' ') : attr.value;
+        return `${attr.name}="${isId ? idOf(value) : value}"`;
+      })
+      .sort();
+    const children = [...el.childNodes].map(walk).filter(Boolean).join('');
+    return `<${el.tagName.toLowerCase()} ${attrs.join(' ')}>${children}</${el.tagName.toLowerCase()}>`;
+  };
+  return [...root.childNodes].map(walk).filter(Boolean).join('');
+}
+
+async function vueHtml(component: Component, props: Record<string, unknown>, text?: string) {
+  const app = createSSRApp({ render: () => h(component, props, text ? { default: () => text } : undefined) });
+  return normalize(await renderToString(app));
+}
+
+const reactHtml = (element: ReactElement) => normalize(renderToStaticMarkup(element));
+
+describe('Vue·React 출력 동일성', () => {
+  it('Button 기본', async () => {
+    expect(reactHtml(<Button>저장</Button>)).toBe(await vueHtml(EdsButton, {}, '저장'));
+  });
+
+  it('Button variant·size·fullWidth', async () => {
+    expect(
+      reactHtml(
+        <Button variant="danger" size="lg" fullWidth>
+          삭제
+        </Button>,
+      ),
+    ).toBe(await vueHtml(EdsButton, { variant: 'danger', size: 'lg', fullWidth: true }, '삭제'));
+  });
+
+  it('Button loading·disabled·type', async () => {
+    expect(
+      reactHtml(
+        <Button loading type="submit">
+          저장
+        </Button>,
+      ),
+    ).toBe(await vueHtml(EdsButton, { loading: true, type: 'submit' }, '저장'));
+    expect(reactHtml(<Button disabled>저장</Button>)).toBe(await vueHtml(EdsButton, { disabled: true }, '저장'));
+  });
+
+  it('Button iconOnly', async () => {
+    expect(reactHtml(<Button iconOnly size="sm" aria-label="닫기" />)).toBe(
+      await vueHtml(EdsButton, { iconOnly: true, size: 'sm', 'aria-label': '닫기' }),
+    );
+  });
+
+  it('Button href는 <a>로 같게 그린다 (평소·disabled·loading)', async () => {
+    expect(reactHtml(<Button href="/a" target="_blank">이동</Button>)).toBe(
+      await vueHtml(EdsButton, { href: '/a', target: '_blank' }, '이동'),
+    );
+    expect(reactHtml(<Button href="/a" disabled>이동</Button>)).toBe(
+      await vueHtml(EdsButton, { href: '/a', disabled: true }, '이동'),
+    );
+    expect(reactHtml(<Button href="/a" loading>이동</Button>)).toBe(
+      await vueHtml(EdsButton, { href: '/a', loading: true }, '이동'),
+    );
+  });
+
+  it('Button 링크 조합: disabled+loading, iconOnly', async () => {
+    expect(reactHtml(<Button href="/a" disabled loading>이동</Button>)).toBe(
+      await vueHtml(EdsButton, { href: '/a', disabled: true, loading: true }, '이동'),
+    );
+    expect(reactHtml(<Button href="/a" iconOnly size="lg" aria-label="홈" />)).toBe(
+      await vueHtml(EdsButton, { href: '/a', iconOnly: true, size: 'lg', 'aria-label': '홈' }),
+    );
+  });
+
+  it('Button type=submit', async () => {
+    expect(reactHtml(<Button type="submit">저장</Button>)).toBe(await vueHtml(EdsButton, { type: 'submit' }, '저장'));
+  });
+
+  it('Input 기본', async () => {
+    expect(reactHtml(<Input label="이메일" />)).toBe(await vueHtml(EdsInput, { label: '이메일' }));
+  });
+
+  it('Input 도움말', async () => {
+    expect(reactHtml(<Input label="이메일" helperText="회사 메일" />)).toBe(
+      await vueHtml(EdsInput, { label: '이메일', helperText: '회사 메일' }),
+    );
+  });
+
+  it('Input 에러는 도움말을 대체한다', async () => {
+    expect(reactHtml(<Input label="이메일" helperText="회사 메일" errorMessage="형식 오류" />)).toBe(
+      await vueHtml(EdsInput, { label: '이메일', helperText: '회사 메일', errorMessage: '형식 오류' }),
+    );
+  });
+
+  it('Input size', async () => {
+    expect(reactHtml(<Input label="이름" size="sm" />)).toBe(await vueHtml(EdsInput, { label: '이름', size: 'sm' }));
+  });
+
+  it('Input 값을 주면 value도 같다', async () => {
+    expect(reactHtml(<Input label="이름" value="홍길동" readOnly />)).toBe(
+      await vueHtml(EdsInput, { label: '이름', modelValue: '홍길동', readonly: true }),
+    );
+  });
+
+  it('Input 사용자 속성(type·placeholder·disabled·class·aria-describedby)이 같게 전달된다', async () => {
+    expect(
+      reactHtml(
+        <Input label="이메일" type="email" placeholder="a@b.c" disabled className="mine" aria-describedby="outer" />,
+      ),
+    ).toBe(
+      await vueHtml(EdsInput, {
+        label: '이메일',
+        type: 'email',
+        placeholder: 'a@b.c',
+        disabled: true,
+        class: 'mine',
+        'aria-describedby': 'outer',
+      }),
+    );
+  });
+
+  it('Button 사용자 속성(class·aria-label·data-*)이 같게 전달된다', async () => {
+    expect(reactHtml(<Button className="mine" aria-label="닫기" data-x="1">x</Button>)).toBe(
+      await vueHtml(EdsButton, { class: 'mine', 'aria-label': '닫기', 'data-x': '1' }, 'x'),
+    );
+  });
+
+  it('비교 방식이 실제로 차이를 잡는지: 다른 variant는 다르게 나온다', async () => {
+    expect(reactHtml(<Button variant="ghost">저장</Button>)).not.toBe(await vueHtml(EdsButton, {}, '저장'));
+  });
+});

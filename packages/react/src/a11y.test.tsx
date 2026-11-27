@@ -1,0 +1,47 @@
+import { render } from '@testing-library/react';
+import axe from 'axe-core';
+import type { ReactElement } from 'react';
+import { describe, expect, it } from 'vitest';
+import { Button } from './Button';
+import { Input } from './Input';
+
+// jsdom은 레이아웃·색을 계산하지 못해 color-contrast는 끈다. 대비는 토큰 단계에서 따로 검증한다
+async function violations(ui: ReactElement) {
+  const { container, unmount } = render(ui);
+  try {
+    const result = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } });
+    return result.violations.map((v) => `${v.id}: ${v.help}`);
+  } finally {
+    unmount();
+  }
+}
+
+describe('axe 위반 0', () => {
+  it('Button 기본·loading·disabled·아이콘', async () => {
+    expect(await violations(<Button>저장</Button>)).toEqual([]);
+    expect(await violations(<Button loading>저장 중</Button>)).toEqual([]);
+    expect(await violations(<Button disabled>저장</Button>)).toEqual([]);
+    expect(await violations(<Button prefix={<svg aria-hidden="true" />}>확인</Button>)).toEqual([]);
+  });
+
+  it('Button iconOnly(aria-label)와 링크 기본·disabled·loading', async () => {
+    expect(await violations(<Button iconOnly aria-label="닫기"><svg aria-hidden="true" /></Button>)).toEqual([]);
+    expect(await violations(<Button href="/a">이동</Button>)).toEqual([]);
+    expect(await violations(<Button href="/a" disabled>이동</Button>)).toEqual([]);
+    expect(await violations(<Button href="/a" loading>이동 중</Button>)).toEqual([]);
+  });
+
+  it('Input 기본·도움말·에러·disabled', async () => {
+    expect(await violations(<Input label="이메일" />)).toEqual([]);
+    expect(await violations(<Input label="이메일" helperText="회사 메일" />)).toEqual([]);
+    expect(await violations(<Input label="이메일" errorMessage="형식이 올바르지 않습니다" />)).toEqual([]);
+    expect(await violations(<Input label="이메일" disabled />)).toEqual([]);
+  });
+
+  it('axe가 실제로 위반을 잡는지: label 없는 input은 걸린다', async () => {
+    const { container, unmount } = render(<input type="text" />);
+    const result = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } });
+    unmount();
+    expect(result.violations.length).toBeGreaterThan(0);
+  });
+});

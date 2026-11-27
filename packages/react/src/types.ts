@@ -1,0 +1,4 @@
+// core는 번들에 들어가 배포되지 않으므로, 공개 타입(.d.ts에 나타나는 것)은 이 패키지 안에 둔다.
+// core의 타입과 같은지는 types.test.ts가 컴파일 단계에서 확인한다.
+export type ControlSize = 'sm' | 'md' | 'lg';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
