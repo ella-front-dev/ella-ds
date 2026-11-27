@@ -1,0 +1,77 @@
+# 진행 상황
+
+<!--
+막는 실패: 세션이 바뀔 때마다 에이전트가 기억 없이 시작해서, 했던 일을 반복하거나 중간 결정을 잃는 것.
+규칙: 세션 시작 시 읽고, 끝날 때 갱신한다. 최신 내용이 위로. 세션당 한 단위 작업.
+구조: 세션 시작 훅은 "요약"과 "다음 세션에서 이어갈 것"만 보여준다(긴 줄은 잘린다).
+      그래서 두 섹션은 짧게 쓰고, 자세한 내용은 아래 섹션이나 별도 문서에 둔다.
+-->
+
+## 요약 (5줄 이내)
+- 지금 상태: T1~T23 완료. 토큰(primitive 71개 + 계약 32개), 테마 2개(ella, teal), 빌드·계약 검사·primitive 참조 검사, 컴포넌트 CSS(Button·Input), core(순수 TS), Vue·React 래퍼(Button·Input, Button은 `href`·`iconOnly` 지원), axe·Vue↔React 동일성 테스트, `.d.ts`, README·ADR·공존 가이드. 테스트 core 16·vue 34·react 48. CI는 작성만 했고 실행해 보지 않음
+- 다음에 할 일: Badge → Card → Skeleton(Vue·React 둘 다) → 소비 앱 적용(링크 CTA는 Button `href`, Next `<Link>` 연동 여부는 이때 결정) → 다크 모드 토글(`data-mode` 연동)
+- 막힌 것·확인할 것: 없음
+
+## 현재 목표
+토큰 + 테마 + 계약 검사 위에 Vue·React 컴포넌트를 쌓고, 실제 앱에 적용해 검증하기
+
+## 다음 세션에서 이어갈 것
+- 설계 정본은 `.notes/`(git 제외)에 있다
+- 테마 구도: ella(기본) 강조색 amber·다크 중심, teal 강조색 청록·라이트 중심(계약 32개 정의)
+- 두 번째 테마는 기존 서비스의 이름·변수·값을 복사하지 않고 방향만 참고한다
+- 성공 표시(green 스케일)는 계약에 필요해질 때 primitive에 추가
+- 커밋 메시지는 `<type>(<scope>): T<번호> 제목` 형식 (예: `feat(tokens): T2 primitive 토큰 추가`)
+
+## 판단 기준
+상황마다 무엇을 기준으로 골랐는지 남긴다. 나중에 "왜 그렇게 했는지"를 설명할 근거가 된다.
+- CHANGELOG.md 유지 여부 → 삭제 — 작업 상태·결정은 progress.md에 기록하고, 버전별 변경 기록은 패키지 배포 시 Changesets가 생성한다. 훅이 읽는 곳이 없어 이중 기록만 늘어남
+
+## 결정 사항
+- T8: `scripts/check-primitive-refs.mjs`는 허용 목록 방식(contract에서 만든 변수 이름만 허용, `--eds-` 없는 변수도 실패)이며 색 리터럴(hex, rgb(, color-mix( 등)도 막는다. css `build`에 연결. 루트 `pnpm build`는 Windows에서 패키지 동시 실행 시 spawn 오류(os error 5)가 나서 `--workspace-concurrency=1`로 순차 실행한다(원인 미확정, 임시방편이며 Linux CI에서는 불필요). vue 코드 검사는 T10 이후 범위 확장 필요, 이름 있는 색(red 등)과 문자열 속 hex 오탐은 미처리
+- T7: 계약에 `size.control.{sm,md,lg}.{paddingX,paddingY,fontSize}` 9개 추가(총 32). 토큰 CSS도 `@layer eds.tokens`로 감쌈(레이어 밖 스타일은 레이어 안을 항상 이기므로, 토큰이 밖에 있으면 서비스의 레이어 스타일이 못 덮어씀). 토큰에 없는 `font-weight`·`line-height`·`gap 4px`·테두리 두께는 CSS에 직접 씀. 리뷰 후속: fullWidth·아이콘 슬롯·hideLabel·prefix/suffix·readOnly 클래스, busy 시각 표시·키보드 차단, packages/css의 exports·sideEffects, 대비(text.disabled, border.focus, onAction) axe 확인, help/error 글자 크기가 control-sm 토큰을 재사용하는 점
+- `:root`는 기본 테마(ella) light에만 `:where(:root)`로 건다(우선순위 0이라 로드 순서와 무관하게 `data-theme`를 쓴 테마가 이긴다). 기본 테마 폴더가 없으면 빌드 실패. 기본 테마의 dark도 `data-theme="ella"`와 `data-mode="dark"`를 함께 써야 적용된다(의도한 사용법, 필요해지면 재검토)
+- npm 배포는 아직 하지 않는다. 앱에는 로컬 연결로 적용하고, 공개 전환 때 배포한다. 패키지는 `private: true`
+- `build.mjs`와 `check-contract.mjs`는 `src/themes` 아래 폴더를 자동으로 찾는다 (같은 기준을 쓰지 않으면 검사만 통과하고 CSS가 안 나올 수 있음). `build.mjs`의 Style Dictionary 로그는 `silent` 유지(`default`는 진행 줄만 더 찍음, 경고는 아직 없음)
+- 계약 검사 기준: 계약에 있는데 테마에 없거나 `$value`가 비어 있으면 실패, 계약에 없는 이름은 경고만, 테마 폴더·light/dark 파일 없음과 계약의 중복·빈 이름도 실패. 참조 대상 존재 확인은 Style Dictionary 빌드에 맡긴다
+- 계약에서 `shadow.focus`를 빼고 포커스 링은 `color.border.focus`로 표현한다 (primitive에 포커스용 그림자가 없고 T2 파일 수정을 피하기 위해). 포커스 표현이 부족하면 T7에서 재검토
+- `text.onAction`은 두 테마 모두 gray.900, 버튼 hover도 light에서 amber.400(더 밝게)이다. 어두운 글자와의 대비(hover 10.4, pressed 6.4)를 지키기 위함이며, 더 어둡게 하면 대비가 떨어진다. danger 전용 글자색은 필요해질 때 계약에 추가
+- dark의 `bg.canvas`/`bg.surface` 명도비가 1.07로 면 구분이 약해 T7에서 gray.800을 #12161F→#1B202B로 조정(1.18, 입력창 테두리 대비 2.65). 화면 확인에서 더 약하면 추가 조정
+- primitive 색은 gray(직접 배치), blue·amber·red(500 기준색에 흰색·검정을 섞어 계산) 4개만 둔다(이후 teal 추가). 안 쓰는 스케일은 쌓이지 않게 필요할 때 추가한다
+- 테마는 늘리지 않는다. 테마가 늘면 계약·대비·화면 확인 비용이 곱으로 늘기 때문이다
+- T2 리뷰 지적 두 건 처리: 값 표기는 Style Dictionary 5.8.0이 문자열 형식을 그대로 받아 변경 불필요(해결). gray 800/900 구분은 위 결정(T7에서 확인)으로 이어짐
+- T4는 Style Dictionary 5.8.0(버전 고정)으로 첫 시도에 성공해 자체 스크립트 전환은 하지 않았다. `formatPlatform`으로 light·dark 출력을 받아 `ella.css` 한 파일로 합친다. semantic(계약 이름)만 내보내 primitive는 CSS 변수로 노출되지 않는다. `dist/`는 git 제외
+- 템플릿 갱신은 `template` remote로 fetch한 뒤 파일 단위로 가져온다 (히스토리가 이어져 있지 않아 merge 대신 선택 복사)
+- `settings.json`, `CLAUDE.md`, `.gitignore`는 덮어쓰지 않고 프로젝트 변경분을 보존하며 합친다
+- `.notes/`는 `.gitignore`로 제외한다 (개인 메모. 공개 전환 시 기록 전체가 공개되기 때문)
+- 로컬 git 계정은 이 저장소에만 설정한다 (`check-commit` 훅이 로컬 설정을 요구)
+
+## 할 일
+- [ ] 모든 작업 후 공개용 `docs/design.md` 작성
+- [ ] ADR 0006 이후: SSR 테마·빌드/배포·RSC 경계 등 기능 구현 때 작성 (0002~0005는 작성함)
+- [ ] CI 실제 실행 확인 (GitHub에 올린 뒤)
+
+## 완료
+- T23 Button 확장: `href`를 주면 `<a>`로 렌더링(링크 CTA용), `iconOnly`로 정사각 아이콘 버튼. 규칙은 core `getButtonLinkAttrs`에 두고 Vue·React가 공유. 막힌 링크는 href를 뺀다(`<a>`엔 disabled가 없고, href가 있으면 가운데 클릭·새 탭 열기를 click 핸들러로 못 막음) + role=link. disabled는 aria-disabled·포커스 없음, loading은 aria-busy·tabindex=0(loading 버튼처럼 포커스 유지). 링크는 `type`을 받지 않음(Vue·React 통일). reviewer 지적 반영(포커스, type 불일치, LinkButtonProps export, parity 공백). 테스트 core 16·vue 34·react 48. 미해결: iconOnly의 aria-label 강제 없음(주석 안내만), 정사각형은 패딩 근사(aspect-ratio 없음), `<Link>` 같은 다른 컴포넌트로 그리기(as/render)는 지원하지 않음, `href=""` 경계 테스트 없음
+- T22 소비 앱 UI 조사(읽기 전용, Next 앱 두 개): 한 앱은 UI 라이브러리 없이 Tailwind 클래스만 쓰고 버튼처럼 보이는 것은 링크(`<a>`)뿐, 태그·배지 패턴이 반복됨. 다른 앱은 shadcn 컴포넌트 5종(Button은 ghost만, size sm·icon, Input, Skeleton, Select, Toast), 다크 모드는 `.dark` 클래스+next-themes라 DS의 `data-mode`와 연동 단계 필요. 결론: 실제 필요한 것은 Button 확장(href→`<a>`, 정사각 icon), Badge, Card, Skeleton, Input이고 Select·Dialog·Form은 Vuetify 대체용으로만 필요
+- Vuetify 대체 로드맵: 소비 Vue 앱들에서 쓰는 Vuetify 컴포넌트(v-btn·v-icon·v-text-field·v-form·v-select·v-app, textarea·pagination·overlay·progress·list-item, dialog·card 등)를 집계. 1순위 Button·Input(완료), 2순위 Icon·Form·Textarea·Select, 3순위 Dialog·Overlay·Spinner·Pagination·Card, v-app(레이아웃 루트) 제거는 별도. 목표는 DS 번들에 Vuetify를 넣지 않고 대체 컴포넌트 전체를 DS로 만드는 것. 어림 소요(Vue 기준): Icon·Textarea·Spinner·Card·List item 각 0.5h, Overlay 1h, Pagination 1.5h, Form 1.5~2h(rules 대체 설계 결정 필요), Dialog 2~3h(포커스 트랩·ESC·aria-modal), Select 3~4h(listbox/combobox), v-app 제거 1~2h. 합계 약 12~16h, React 래퍼 포함 시 더 걸림
+- T21 공존 가이드: docs/coexistence.md 추가. Tailwind 4.3.5를 임시 환경(저장소 밖)에 설치해 같은 페이지를 import 순서 3가지로 컴파일하고 Chrome 계산된 스타일로 비교. DS 먼저 → Tailwind base(preflight)가 DS를 덮어 버튼 배경 투명·입력창 스타일 사라짐, Tailwind 먼저 → 유틸리티(p-8)가 DS보다 약해 무시됨, 맨 위에서 `@layer theme, base, eds.reset, eds.tokens, eds.components, components, utilities;`로 순서를 명시하면 둘 다 정상. Vuetify 3은 `vuetify/styles`를 eds.reset 레이어로 import. Tailwind 토큰 어댑터는 호스트 교체 가능성을 해쳐 만들지 않기로 함(ADR 0008). Vuetify 앱에서 레이어 이동 전후 화면 3곳의 계산된 스타일(12개 선택자·15개 속성)을 해시로 비교해 전부 동일함을 확인. 미확인: 로그인이 필요한 화면, 다른 상태(hover·열린 select·다이얼로그), Next.js 앱 실제 적용, Tailwind 3
+- T20 중립 테마: 기존 서비스용으로 만든 임시 테마를 공개 패키지에서 제거하고 teal(청록 #2A9D8F 기준, 라이트 중심, 둥글기 radius.base 8px)로 대체. primitive에 teal 10단계와 radius.base 추가(ella 출력은 바이트 동일). teal 스케일은 blue의 단계별 혼합 비율을 따라 계산(반올림 차이로 채널당 ±2). 대비는 직접 계산해 기준 이상(light 버튼 글자 5.78, dark 7.48, 포커스링 3.7 이상). 계약 32/32. build.mjs는 모든 테마를 메모리에서 먼저 만든 뒤 dist/themes를 비우고 쓴다(삭제한 테마의 낡은 산출물이 배포물에 섞이는 것 방지, 실패 시 dist가 비는 것도 방지)
+- T19 타입 선언: vue는 vue-tsc, react는 tsc로 dist/types 생성, exports에 types 조건. core는 배포하지 않아 .d.ts가 core를 가리키면 앱에서 못 찾으므로 ButtonVariant·ControlSize를 vue·react에 각각 선언하고 types.test.ts(expectTypeOf)가 core와 같은지 컴파일 단계에서 검사(일부러 어긋나게 해서 실패 확인). vue-tsc가 TypeScript 7과 호환되지 않아 packages/vue에만 typescript 5.9를 둠(루트·react는 7). 복사본이 세 곳이라 네 번째 패키지가 생기면 공유 방식 재검토. Vite 8은 esbuild.jsx 옵션이 없고 tsconfig jsx를 읽음. 패키징 미리보기: tokens(dist/themes), css(src), vue·react(dist), core는 번들 포함이라 비배포(files에서 테스트 파일은 제외됨), vue dist/types에 내부 uid.d.ts 포함
+- T18 React: packages/react(React 19 peer, Vite 라이브러리 빌드). core 함수로 Vue와 같은 규칙, ref는 props로(19), 사용자 aria-*를 덮지 않음(undefined 제거), 빈 prefix는 래퍼 미렌더. parity.test.tsx가 Vue·React를 서버 렌더링해 정규화(id는 등장 순서 번호, 빈 value만 제외) 후 비교(기본·variant·loading·에러·값·사용자 속성 포함). 18 지원은 검증하지 않아 peer를 ^19로 좁힘. 대상 앱 조사: Next 16·React 19·Tailwind 4 기반 앱 두 개(한쪽은 next-themes·zustand·shadcn 사용). Tailwind base 레이어의 reset이 eds 레이어를 덮을 수 있어 레이어 순서 명시 필요(T21에서 검증), 토큰 어댑터는 만들지 않기로 함
+- T17 문서: README(문제 정의→구조→사용→결정→측정값→한계→개발→AI 활용)와 ADR 0001·0007·0008. 측정값은 직접 측정. 미검증: 한 화면 두 테마, Next RSC, 색 대비, CI 실행. ADR 번호 0002~0006은 기능 구현 때 작성
+- T13 CI: .github/workflows/ci.yml(push·PR main, ubuntu, .nvmrc 24, pnpm install --frozen-lockfile → build → test, permissions contents: read, timeout 15분). GitHub에서 실제로 돌려 보지 않아 초록불은 미확인. 액션은 major 태그 고정(SHA 고정·concurrency는 후속)
+- T14~T16 소비 Vue 앱(Vuetify 기반)에 시험 적용: 로그인 화면 한 곳의 Button·Input을 교체하고 앞뒤 화면을 비교. 변경량은 추가 10줄·삭제 7줄(+ Vuetify 공존용 CSS 8줄), 기존 테스트 227개·린트·빌드 통과. 발견: Vuetify의 레이어 밖 리셋(`* {padding:0}`, `button {background:transparent}`)이 `@layer` 안 DS를 덮어 `vuetify/styles`를 `layer(eds.reset)`로 옮겨 해결(공존용 임시 처방, 앱 CSS는 여전히 레이어 밖이라 넓은 선택자가 DS를 덮을 수 있음). EdsInput은 `v-model.trim` 수식어를 지원하지 않아 호출부에서 처리. 로컬 연결은 pnpm pack tarball 설치 방식이라 패키지 배포 전에는 앱의 package.json에 의존성을 선언할 수 없음(병합 전 해결 필요). 교훈: 다른 저장소는 상태를 확인하고, 동시 작업 가능성이 있으면 브랜치를 바꾸기 전에 물어볼 것
+- T12 빌드: vue/dist/index.js(ESM). vue는 external(정규식), core는 번들 포함이라 devDependencies. CSS는 JS에 넣지 않고 @ella-ds/css/index.css, @ella-ds/tokens/themes/*.css로 따로 소비. exports는 import 조건, private 유지·publish 안 함
+- T11 Vue Input: id는 uid 카운터(useId는 Vue 3.5+라 미사용, SSR 시 서버·클라이언트 id 불일치 가능). inheritAttrs:false로 $attrs를 input에 전달하되 a11y 값이 undefined이면 사용자의 aria-*를 덮지 않음. axe는 color-contrast 제외(jsdom 한계, 대비는 별도 검증 필요). 에러에 role=alert·aria-live는 미적용(동적 안내가 필요하면 후속). wrapper에는 class를 줄 수 없음
+- T10 Vue Button: core 함수로 클래스·속성을 만들고 click을 emit 전에 차단(submit은 preventDefault). peer vue ^3.3.4(3.5에서만 테스트됨, 3.3 실검증 필요), jsdom은 Enter→click 변환을 안 해서 click으로 대신 검증. shims.d.ts는 props 타입을 잃으므로 vue-tsc 도입 때 교체. .eds-button:has() 아이콘 gap 8px은 하드코딩
+- T9 core: 타입 검사에서 DOM을 막으려고 core tsconfig는 lib ES2022만 사용. loading은 aria-busy로 표현하고 클릭 차단은 isButtonBlocked로 프레임워크 핸들러가 판단(Enter·Space도 click을 만든다). 에러가 있으면 helperText를 대체. 루트 typescript 7·vitest 5 추가, 루트 test도 순차 실행. 아이콘 슬롯 CSS는 T10에서
+- T8 primitive 참조 검사: `scripts/check-primitive-refs.mjs`, css build 연결, 루트 build 순차 실행. primitive·줄바꿈 var·접두사 없는 var·color-mix·hex 위반을 각각 넣어 실패 확인 후 원복. reviewer 지적 중 줄바꿈·접두사·색 함수 미탐 반영
+- T7 css: `packages/css`(button.css variant 4×size 3, input.css, index.css 레이어 순서), tokens build 레이어 적용, 크기 토큰 9개. primitive·hex 직접 사용 0, 사용 변수 31개 모두 정의 확인. reviewer 지적 중 input disabled hover·busy 커서 반영, 나머지는 결정 사항에 기록. 화면 확인 미실시
+- T6 두 번째 테마(당시 임시 테마): `themes/<이름>/{light,dark}.json`, build.mjs의 `:root` 처리(기본 테마만, `:where`)와 기본 테마 존재 검사. 대비 계산(글자 4.5 이상, 포커스 3 이상), reviewer 검토 후 지적 2건 반영·1건 기록. 이 테마는 T20에서 teal로 대체됨
+- T5 계약 검사: `scripts/check-contract.mjs`(Node 기본 모듈만), tokens `build`에 연결, CLAUDE.md `scripts/` 목록에 추가. 토큰 삭제·빈 값·계약 중복·테마 폴더 없음은 실패, 오타 이름은 경고로 확인. reviewer 지적 반영(중복·빈 값·폴더 없음·경로 표시·자동 탐색), 나머지는 범위 밖으로 보류
+- T4 테마 CSS 빌드: `packages/tokens/build.mjs`, build 스크립트 교체, style-dictionary 5.8.0 devDependency, `dist/` git 제외. 결과 `ella.css`는 light(`:root`)·dark(`[data-mode="dark"]`) 각 23개 변수(이후 계약 32개로 증가). reviewer 검토 통과
+- T3 계약 + ella 테마: `contract.json`, `themes/ella/{light,dark}.json`. reviewer 검토 후 dark의 `border.default`를 gray.700→600으로 수정(`bg.subtle`과 같은 값이라 묻혔음). 계약 대조는 수동 확인이라 T5 전까지 빌드로 강제되지 않음
+- T2 primitive 토큰: `packages/tokens/src/primitive.json` (color 40, space 9, radius 5, font 14, shadow 2, motion 3 = 71개). reviewer 검토 통과(지적 2건은 위 결정 사항에 보류로 기록)
+- reviewer.md "볼 것"에 DS 규칙 추가 (primitive 직접 참조, core 금지 API, `eds-` 접두사, 계약 누락, CSS-in-JS·`@layer`, 테스트·axe)
+- T1 저장소 뼈대: pnpm workspace, 루트 package.json(pnpm 버전 고정), tokens 패키지(빈 build), tsconfig.base.json, .nvmrc, docs/design.md 뼈대, CLAUDE.md·README.md 채움
+- 저장소 clone, `.notes/` 제외, 템플릿 최신본 반영, `init-project --apply`, CHANGELOG.md 삭제, 로컬 git 계정 설정
