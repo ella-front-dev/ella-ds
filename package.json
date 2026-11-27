@@ -1,0 +1,13 @@
+{
+  "name": "ella-ds",
+  "private": true,
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "build": "pnpm -r --workspace-concurrency=1 build",
+    "test": "pnpm -r --workspace-concurrency=1 test"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

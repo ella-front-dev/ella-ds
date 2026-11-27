@@ -1,0 +1,21 @@
+{
+  "name": "@ella-ds/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node ../../scripts/check-contract.mjs && node build.mjs"
+  },
+  "devDependencies": {
+    "style-dictionary": "5.8.0"
+  },
+  "exports": {
+    "./themes/*.css": "./dist/themes/*.css"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "license": "MIT"
+}
