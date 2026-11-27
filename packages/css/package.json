@@ -1,0 +1,19 @@
+{
+  "name": "@ella-ds/css",
+  "version": "0.0.0",
+  "private": true,
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/check-primitive-refs.mjs"
+  },
+  "exports": {
+    "./index.css": "./src/index.css",
+    "./*.css": "./src/*.css"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,121 @@
+/* semantic 변수(--eds-*)만 참조한다. primitive·색 값 직접 사용 금지 */
+@layer eds.components {
+  .eds-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    border-radius: var(--eds-radius-control);
+    font-family: var(--eds-font-family-base);
+    font-weight: 500;
+    line-height: 1.25;
+    cursor: pointer;
+    transition:
+      background-color var(--eds-motion-duration-control),
+      border-color var(--eds-motion-duration-control);
+  }
+
+  .eds-button:focus-visible {
+    outline: 2px solid var(--eds-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  /* href를 주면 <a>로 그려진다 */
+  a.eds-button {
+    text-decoration: none;
+  }
+
+  .eds-button--full {
+    display: flex;
+    width: 100%;
+  }
+
+  .eds-button__icon {
+    display: inline-flex;
+    align-items: center;
+  }
+  .eds-button:has(.eds-button__icon) {
+    gap: 8px;
+  }
+
+  /* size */
+  .eds-button--sm {
+    padding: var(--eds-size-control-sm-padding-y) var(--eds-size-control-sm-padding-x);
+    font-size: var(--eds-size-control-sm-font-size);
+  }
+  .eds-button--md {
+    padding: var(--eds-size-control-md-padding-y) var(--eds-size-control-md-padding-x);
+    font-size: var(--eds-size-control-md-font-size);
+  }
+  .eds-button--lg {
+    padding: var(--eds-size-control-lg-padding-y) var(--eds-size-control-lg-padding-x);
+    font-size: var(--eds-size-control-lg-font-size);
+  }
+
+  /* iconOnly: 같은 size의 세로 패딩을 사방에 줘서 정사각형에 가깝게 만든다 */
+  .eds-button--icon {
+    line-height: 1;
+  }
+  .eds-button--icon.eds-button--sm {
+    padding: var(--eds-size-control-sm-padding-y);
+  }
+  .eds-button--icon.eds-button--md {
+    padding: var(--eds-size-control-md-padding-y);
+  }
+  .eds-button--icon.eds-button--lg {
+    padding: var(--eds-size-control-lg-padding-y);
+  }
+
+  /* variant. pressed 전용 토큰은 primary만 있어서 나머지는 hover 색을 쓴다 */
+  .eds-button--primary {
+    background-color: var(--eds-color-action-primary-bg);
+    color: var(--eds-color-text-on-action);
+  }
+  .eds-button--primary:hover {
+    background-color: var(--eds-color-action-primary-bg-hover);
+  }
+  .eds-button--primary:active {
+    background-color: var(--eds-color-action-primary-bg-pressed);
+  }
+
+  .eds-button--secondary {
+    background-color: var(--eds-color-action-secondary-bg);
+    border-color: var(--eds-color-action-secondary-border);
+    color: var(--eds-color-text-primary);
+  }
+  .eds-button--secondary:hover,
+  .eds-button--secondary:active {
+    background-color: var(--eds-color-action-secondary-bg-hover);
+  }
+
+  .eds-button--ghost {
+    background-color: transparent;
+    color: var(--eds-color-text-primary);
+  }
+  .eds-button--ghost:hover,
+  .eds-button--ghost:active {
+    background-color: var(--eds-color-bg-subtle);
+  }
+
+  .eds-button--danger {
+    background-color: var(--eds-color-action-danger-bg);
+    color: var(--eds-color-text-on-action);
+  }
+  .eds-button--danger:hover,
+  .eds-button--danger:active {
+    background-color: var(--eds-color-action-danger-bg-hover);
+  }
+
+  /* 상태. 클래스가 아니라 속성으로 표현한다. 포인터 클릭만 막는다 (키보드 차단은 T9·T10에서 처리) */
+  .eds-button:disabled,
+  .eds-button[aria-disabled="true"] {
+    background-color: var(--eds-color-bg-subtle);
+    border-color: transparent;
+    color: var(--eds-color-text-disabled);
+    cursor: not-allowed;
+  }
+  .eds-button[aria-busy="true"] {
+    pointer-events: none;
+  }
+}

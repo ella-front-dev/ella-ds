@@ -1,0 +1,74 @@
+/* semantic 변수(--eds-*)만 참조한다. primitive·색 값 직접 사용 금지 */
+@layer eds.components {
+  .eds-input-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: var(--eds-font-family-base);
+  }
+
+  .eds-input-label {
+    color: var(--eds-color-text-primary);
+    font-size: var(--eds-size-control-md-font-size);
+    font-weight: 500;
+  }
+
+  .eds-input {
+    box-sizing: border-box;
+    width: 100%;
+    border: 1px solid var(--eds-color-border-default);
+    border-radius: var(--eds-radius-control);
+    background-color: var(--eds-color-bg-surface);
+    color: var(--eds-color-text-primary);
+    font-family: inherit;
+    line-height: 1.25;
+    transition: border-color var(--eds-motion-duration-control);
+  }
+  .eds-input::placeholder {
+    color: var(--eds-color-text-secondary);
+  }
+  .eds-input:hover:not(:disabled) {
+    border-color: var(--eds-color-border-strong);
+  }
+  .eds-input:focus-visible {
+    border-color: var(--eds-color-border-focus);
+    outline: 2px solid var(--eds-color-border-focus);
+    outline-offset: 1px;
+  }
+
+  /* size */
+  .eds-input--sm {
+    padding: var(--eds-size-control-sm-padding-y) var(--eds-size-control-sm-padding-x);
+    font-size: var(--eds-size-control-sm-font-size);
+  }
+  .eds-input--md {
+    padding: var(--eds-size-control-md-padding-y) var(--eds-size-control-md-padding-x);
+    font-size: var(--eds-size-control-md-font-size);
+  }
+  .eds-input--lg {
+    padding: var(--eds-size-control-lg-padding-y) var(--eds-size-control-lg-padding-x);
+    font-size: var(--eds-size-control-lg-font-size);
+  }
+
+  /* 상태 */
+  .eds-input[aria-invalid="true"] {
+    border-color: var(--eds-color-feedback-danger-border);
+  }
+  .eds-input:disabled {
+    background-color: var(--eds-color-bg-subtle);
+    color: var(--eds-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .eds-input-help,
+  .eds-input-error {
+    margin: 0;
+    font-size: var(--eds-size-control-sm-font-size);
+  }
+  .eds-input-help {
+    color: var(--eds-color-text-secondary);
+  }
+  .eds-input-error {
+    color: var(--eds-color-feedback-danger-text);
+  }
+}
