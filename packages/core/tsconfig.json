@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // DOM 타입을 빼서 window·document를 쓰면 타입 검사에서 실패하게 한다 (core는 순수 TS)
+    "lib": ["ES2022"],
+    "types": [],
+    "noEmit": true
+  },
+  "include": ["src"]
+}
