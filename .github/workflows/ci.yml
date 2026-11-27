@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# 읽기 전용 토큰만 준다 (CI는 저장소를 바꿀 일이 없다)
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # pnpm 버전은 package.json의 packageManager를 따른다
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # 토큰 계약 검사, primitive 참조 검사, core 타입 검사, Vue 라이브러리 빌드
+      - run: pnpm build
+
+      # core·vue 단위 테스트와 axe 접근성 검사
+      - run: pnpm test
