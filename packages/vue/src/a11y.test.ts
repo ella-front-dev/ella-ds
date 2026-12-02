@@ -5,6 +5,7 @@ import Badge from './Badge.vue';
 import Button from './Button.vue';
 import Card from './Card.vue';
 import Input from './Input.vue';
+import Skeleton from './Skeleton.vue';
 
 // jsdom은 레이아웃·색을 계산하지 못해 color-contrast는 끈다. 대비는 토큰 단계에서 따로 검증한다
 async function violations(component: object, options: object) {
@@ -42,6 +43,13 @@ describe('axe 위반 0', () => {
     expect(await violations(Card, { slots: { default: '내용' } })).toEqual([]);
     expect(await violations(Card, { props: { shadow: 'none', divided: true }, slots: { default: '내용', header: '제목', footer: '버튼' } })).toEqual([]);
     expect(await violations(Card, { props: { shadow: 'md' }, slots: { default: '내용' } })).toEqual([]);
+  });
+
+  it('Skeleton 모든 variant와 정지 상태', async () => {
+    for (const variant of ['text', 'rect', 'circle']) {
+      expect(await violations(Skeleton, { props: { variant } })).toEqual([]);
+    }
+    expect(await violations(Skeleton, { props: { animated: false, width: 100, height: 20 } })).toEqual([]);
   });
 
   it('Input 기본·도움말·에러·disabled', async () => {

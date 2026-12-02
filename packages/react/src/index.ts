@@ -1,4 +1,4 @@
-export type { BadgeVariant, ButtonVariant, CardShadow, ControlSize } from './types';
+export type { BadgeVariant, ButtonVariant, CardShadow, ControlSize, SkeletonVariant } from './types';
 export { Badge } from './Badge';
 export type { BadgeProps } from './Badge';
 export { Button } from './Button';
@@ -7,3 +7,5 @@ export { Card } from './Card';
 export type { CardProps } from './Card';
 export { Input } from './Input';
 export type { InputProps } from './Input';
+export { Skeleton } from './Skeleton';
+export type { SkeletonProps } from './Skeleton';

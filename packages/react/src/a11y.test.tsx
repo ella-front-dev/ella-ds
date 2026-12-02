@@ -6,6 +6,7 @@ import { Badge } from './Badge';
 import { Button } from './Button';
 import { Card } from './Card';
 import { Input } from './Input';
+import { Skeleton } from './Skeleton';
 
 // jsdom은 레이아웃·색을 계산하지 못해 color-contrast는 끈다. 대비는 토큰 단계에서 따로 검증한다
 async function violations(ui: ReactElement) {
@@ -43,6 +44,13 @@ describe('axe 위반 0', () => {
     expect(await violations(<Card>내용</Card>)).toEqual([]);
     expect(await violations(<Card shadow="none" divided header="제목" footer="버튼">내용</Card>)).toEqual([]);
     expect(await violations(<Card shadow="md">내용</Card>)).toEqual([]);
+  });
+
+  it('Skeleton 모든 variant와 정지 상태', async () => {
+    for (const variant of ['text', 'rect', 'circle'] as const) {
+      expect(await violations(<Skeleton variant={variant} />)).toEqual([]);
+    }
+    expect(await violations(<Skeleton animated={false} width={100} height={20} />)).toEqual([]);
   });
 
   it('Input 기본·도움말·에러·disabled', async () => {

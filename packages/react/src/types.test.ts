@@ -1,6 +1,6 @@
-import type { BadgeVariant as CoreBadgeVariant, ButtonVariant as CoreButtonVariant, CardShadow as CoreCardShadow, ControlSize as CoreControlSize } from '@ella-ds/core';
+import type { BadgeVariant as CoreBadgeVariant, ButtonVariant as CoreButtonVariant, CardShadow as CoreCardShadow, ControlSize as CoreControlSize, SkeletonVariant as CoreSkeletonVariant } from '@ella-ds/core';
 import { describe, expectTypeOf, it } from 'vitest';
-import type { BadgeVariant, ButtonVariant, CardShadow, ControlSize } from './types';
+import type { BadgeVariant, ButtonVariant, CardShadow, ControlSize, SkeletonVariant } from './types';
 
 // 타입 검사(tsc --noEmit)가 이 파일에서 두 타입이 같은지 확인한다. core가 바뀌면 빌드가 실패한다
 describe('공개 타입이 core와 같다', () => {
@@ -12,6 +12,9 @@ describe('공개 타입이 core와 같다', () => {
   });
   it('CardShadow', () => {
     expectTypeOf<CardShadow>().toEqualTypeOf<CoreCardShadow>();
+  });
+  it('SkeletonVariant', () => {
+    expectTypeOf<SkeletonVariant>().toEqualTypeOf<CoreSkeletonVariant>();
   });
   it('ControlSize', () => {
     expectTypeOf<ControlSize>().toEqualTypeOf<CoreControlSize>();

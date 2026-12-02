@@ -1,6 +1,6 @@
 // ADR-0001: Vue와 React 래퍼가 같은 입력에서 같은 HTML(태그·클래스·속성·텍스트 구조)을 내는지 비교한다.
 // 래퍼가 두 벌이라 규칙이 어긋나기 쉬운 곳을 테스트로 묶어 둔다.
-import { EdsBadge, EdsButton, EdsCard, EdsInput } from '@ella-ds/vue';
+import { EdsBadge, EdsButton, EdsCard, EdsInput, EdsSkeleton } from '@ella-ds/vue';
 import type { Component } from 'vue';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
@@ -11,6 +11,15 @@ import { Badge } from './Badge';
 import { Button } from './Button';
 import { Card } from './Card';
 import { Input } from './Input';
+import { Skeleton } from './Skeleton';
+
+// style은 표기만 다르다 (Vue SSR은 값 끝에 ;를 붙이고, 값이 없으면 style=""를 내보낸다). 선언만 뽑아 비교한다
+const styleOf = (value: string) =>
+  value
+    .split(';')
+    .map((decl) => decl.replace(/\s*:\s*/, ':').trim())
+    .filter(Boolean)
+    .join(';');
 
 // 비교용 정규화: 주석 제거, 공백 정리, 속성 정렬, id 계열 값은 등장 순서 번호로 치환(생성 방식이 달라 값이 다르다),
 // 빈 value 속성만 뺀다 (Vue는 modelValue 기본값 ''를 항상 내보내고 React는 값을 안 줄 때 내보내지 않는다). 값이 있으면 비교한다
@@ -27,10 +36,15 @@ function normalize(html: string): string {
     if (node.nodeType !== Node.ELEMENT_NODE) return '';
     const el = node as Element;
     const attrs = [...el.attributes]
-      .filter((attr) => !(attr.name === 'value' && attr.value === ''))
+      .filter((attr) => !(attr.name === 'value' && attr.value === '') && !(attr.name === 'style' && attr.value.trim() === ''))
       .map((attr) => {
         const isId = attr.name === 'id' || attr.name === 'for' || attr.name === 'aria-describedby';
-        const value = attr.name === 'class' ? attr.value.split(/\s+/).filter(Boolean).sort().join(' ') : attr.value;
+        const value =
+          attr.name === 'class'
+            ? attr.value.split(/\s+/).filter(Boolean).sort().join(' ')
+            : attr.name === 'style'
+              ? styleOf(attr.value)
+              : attr.value;
         return `${attr.name}="${isId ? idOf(value) : value}"`;
       })
       .sort();
@@ -70,6 +84,17 @@ describe('Vue·React 출력 동일성', () => {
         </Card>,
       ),
     ).toBe(await vueHtml(EdsCard, {}, '내용', { header: '제목', footer: '버튼' }));
+  });
+
+  it('Skeleton 기본·variant·animated', async () => {
+    expect(reactHtml(<Skeleton />)).toBe(await vueHtml(EdsSkeleton, {}));
+    expect(reactHtml(<Skeleton variant="circle" />)).toBe(await vueHtml(EdsSkeleton, { variant: 'circle' }));
+    expect(reactHtml(<Skeleton variant="rect" animated={false} />)).toBe(await vueHtml(EdsSkeleton, { variant: 'rect', animated: false }));
+  });
+
+  it('Skeleton width·height', async () => {
+    expect(reactHtml(<Skeleton width={120} height="2rem" />)).toBe(await vueHtml(EdsSkeleton, { width: 120, height: '2rem' }));
+    expect(reactHtml(<Skeleton height={40} />)).toBe(await vueHtml(EdsSkeleton, { height: 40 }));
   });
 
   it('Button 기본', async () => {
