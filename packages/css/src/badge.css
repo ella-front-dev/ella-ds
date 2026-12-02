@@ -17,7 +17,7 @@
   .eds-badge--neutral {
     border-color: var(--eds-color-border-default);
     background-color: var(--eds-color-bg-subtle);
-    color: var(--eds-color-text-secondary);
+    color: var(--eds-color-text-primary);
   }
   .eds-badge--info {
     border-color: var(--eds-color-feedback-info-border);
