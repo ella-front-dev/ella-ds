@@ -2,6 +2,8 @@
 @layer eds.components {
   .eds-skeleton {
     display: block;
+    /* flex 컨테이너 안에서 크기가 줄어 찌그러지지 않게 한다 (특히 circle) */
+    flex-shrink: 0;
     box-sizing: border-box;
     background-color: var(--eds-color-bg-skeleton);
   }

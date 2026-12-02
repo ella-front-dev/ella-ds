@@ -8,8 +8,8 @@
 -->
 
 ## 요약 (5줄 이내)
-- 지금 상태: T1~T26 완료. 토큰(primitive 71개 + 계약 44개), 테마 2개(ella, teal), 빌드·계약 검사·primitive 참조 검사, 컴포넌트 CSS(Button·Input·Badge·Card), core(순수 TS), Vue·React 래퍼(Button·Input·Badge·Card, Button은 `href`·`iconOnly` 지원), axe·Vue↔React 동일성 테스트, `.d.ts`, README·ADR·공존 가이드. 테스트 core 21·vue 45·react 63. CI는 GitHub Actions에서 통과 확인(T24)
-- 다음에 할 일: Skeleton(Vue·React 둘 다) → 소비 앱 적용(링크 CTA는 Button `href`, Next `<Link>` 연동 여부는 이때 결정) → 다크 모드 토글(`data-mode` 연동)
+- 지금 상태: T1~T27 완료. 토큰(primitive 72개 + 계약 47개), 테마 2개(ella, teal), 빌드·계약 검사·primitive 참조 검사, 컴포넌트 CSS(Button·Input·Badge·Card·Skeleton), core(순수 TS), Vue·React 래퍼(Button·Input·Badge·Card·Skeleton, Button은 `href`·`iconOnly` 지원), axe·Vue↔React 동일성 테스트, `.d.ts`, README·ADR·공존 가이드. 테스트 core 28·vue 52·react 73. CI는 GitHub Actions에서 통과 확인(T24)
+- 다음에 할 일: 소비 앱 적용(링크 CTA는 Button `href`, Next `<Link>` 연동 여부는 이때 결정) → 다크 모드 토글(`data-mode` 연동)
 - 막힌 것·확인할 것: 없음
 
 ## 현재 목표
@@ -51,6 +51,7 @@
 - [ ] ADR 0006 이후: SSR 테마·빌드/배포·RSC 경계 등 기능 구현 때 작성 (0002~0005는 작성함)
 
 ## 완료
+- T27 Skeleton(text·rect·circle, shimmer): 계약 3개 추가(color.bg.skeleton, color.bg.skeletonHighlight, motion.duration.skeleton) 44→47, primitive motion.duration.slow(1500ms) 추가 71→72. 장식이라 aria-hidden=true, 로딩 상태는 감싸는 영역에 앱이 aria-busy로 알림. animated 기본 true(Vue는 불리언 prop 기본이 false라 withDefaults로 명시), prefers-reduced-motion에서 정지, circle만 border-radius 50%(도형 정의라 토큰 없음). core getSkeletonStyle이 숫자→px 변환을 Vue·React에 공유, 직접 준 style이 크기보다 우선. parity normalize에 style 정규화 추가(Vue SSR은 style=""·끝 ; 출력). reviewer 반영: flex-shrink:0, parity에 className·style 케이스. 테스트 core 28·vue 52·react 73. 미해결: shimmer 애니메이션·reduced-motion은 jsdom에서 검증 불가라 T28 실제 화면에서 눈으로 확인할 것, skeleton/배경 대비가 낮음(라이트 1.27~1.40, 다크 1.45~1.72, 하이라이트/바탕 라이트 1.27)이라 화면 보고 조정, color.bg.skeleton이 bg.subtle과 같은 값이라 subtle 배경 위에서는 안 보임(의도 확인 필요), styleOf는 url(...)처럼 ; : 가 든 값은 못 다룸
 - T26 Card: 계약 4개 추가(radius.card, size.card.padding, shadow.card.sm/md) 40→44. shadow는 기본 sm이고 none·md로 바꾸거나 끌 수 있음, divided(기본 꺼짐)로 header·footer 구분선, 영역마다 padding을 줘서 구분선이 가장자리까지 닿음. core getCardClassName, css card.css, Vue EdsCard(header·footer 슬롯)·React Card(header·footer props, false·null이면 영역 생략해 Vue와 맞춤). 대비: text.primary/bg.surface 라이트 17.71·다크 13.53, 테두리/배경은 2.02·2.65(3:1 미만, 글자 아님). reviewer 반영: React header=false 불일치, title Omit 제거, README·progress 갱신. 테스트 core 21·vue 45·react 63. 미해결: 다크에서 shadow가 라이트와 같은 값이라 거의 안 보임(다크용 shadow 값은 다크 모드 토글(T29) 때 화면으로 보면서 정하기로 함), header·footer에 배경을 주면 모서리가 border-radius 밖으로 나올 수 있음(overflow 미지정, 부작용이 있어 일부러 그대로 둠), CLAUDE.md 구조 설명이 Badge·Card를 반영하지 않음(사용자 결정 대기)
 - T25 Badge(neutral·info·danger, 크기 하나): 계약 8개 추가(feedback.danger.bg, feedback.info.bg/text/border, radius.badge, size.badge.*) 32→40, success는 제외. core getBadgeClassName, css badge.css, Vue EdsBadge·React Badge. 대비는 axe가 jsdom에서 못 보므로 토큰 값으로 직접 계산: neutral은 text.secondary가 AA 미달(4.01·3.77)이라 text.primary로 변경(12.61·9.33), info 5.01+, danger 5.16+. 테스트 core 18·vue 39·react 54. 미해결: 대비를 빌드에서 자동 검사하는 스크립트 없음, Vue Badge는 BadgeProps를 export하지 않음, Badge 숫자 카운트 용도 미지원
 - T24 CI 확인: ci.yml 주석에 react 반영, push 후 Actions 초록 체크 확인. 이후 push 뒤에는 gh로 결과까지 확인(gh 로그인 필요: `! gh auth login`)

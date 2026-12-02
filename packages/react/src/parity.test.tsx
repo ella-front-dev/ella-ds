@@ -92,6 +92,12 @@ describe('Vue·React 출력 동일성', () => {
     expect(reactHtml(<Skeleton variant="rect" animated={false} />)).toBe(await vueHtml(EdsSkeleton, { variant: 'rect', animated: false }));
   });
 
+  it('Skeleton className·style 전달 (직접 준 style이 크기보다 우선)', async () => {
+    expect(reactHtml(<Skeleton className="extra" width={10} style={{ width: 50, margin: 4 }} />)).toBe(
+      await vueHtml(EdsSkeleton, { class: 'extra', width: 10, style: { width: '50px', margin: '4px' } }),
+    );
+  });
+
   it('Skeleton width·height', async () => {
     expect(reactHtml(<Skeleton width={120} height="2rem" />)).toBe(await vueHtml(EdsSkeleton, { width: 120, height: '2rem' }));
     expect(reactHtml(<Skeleton height={40} />)).toBe(await vueHtml(EdsSkeleton, { height: 40 }));
