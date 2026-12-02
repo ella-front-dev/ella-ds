@@ -31,6 +31,12 @@ describe('Card', () => {
     expect(rootClass(<Card divided />)).toContain('eds-card--divided');
   });
 
+  it('header·footer가 false·null이면 영역을 만들지 않는다', () => {
+    const { container } = render(<Card header={false} footer={null}>내용</Card>);
+    expect(container.querySelector('.eds-card__header')).toBeNull();
+    expect(container.querySelector('.eds-card__footer')).toBeNull();
+  });
+
   it('className과 속성을 그대로 전달한다', () => {
     const { container } = render(<Card className="extra" id="c1" />);
     const root = container.firstElementChild as HTMLElement;
