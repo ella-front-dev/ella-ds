@@ -25,6 +25,7 @@
   "color.feedback.info.bg",
   "radius.control",
   "radius.badge",
+  "radius.card",
   "font.family.base",
   "motion.duration.control",
   "size.control.sm.paddingX",
@@ -38,5 +39,8 @@
   "size.control.lg.fontSize",
   "size.badge.paddingX",
   "size.badge.paddingY",
-  "size.badge.fontSize"
+  "size.badge.fontSize",
+  "size.card.padding",
+  "shadow.card.sm",
+  "shadow.card.md"
 ]

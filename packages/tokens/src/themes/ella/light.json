@@ -125,6 +125,10 @@
     "badge": {
       "$type": "dimension",
       "$value": "{radius.full}"
+    },
+    "card": {
+      "$type": "dimension",
+      "$value": "{radius.lg}"
     }
   },
   "font": {
@@ -200,6 +204,24 @@
       "fontSize": {
         "$type": "dimension",
         "$value": "{font.size.100}"
+      }
+    },
+    "card": {
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.5}"
+      }
+    }
+  },
+  "shadow": {
+    "card": {
+      "sm": {
+        "$type": "shadow",
+        "$value": "{shadow.sm}"
+      },
+      "md": {
+        "$type": "shadow",
+        "$value": "{shadow.md}"
       }
     }
   }
