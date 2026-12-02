@@ -30,5 +30,13 @@
   "size.control.md.fontSize",
   "size.control.lg.paddingX",
   "size.control.lg.paddingY",
-  "size.control.lg.fontSize"
+  "size.control.lg.fontSize",
+  "color.feedback.danger.bg",
+  "color.feedback.info.text",
+  "color.feedback.info.border",
+  "color.feedback.info.bg",
+  "radius.badge",
+  "size.badge.paddingX",
+  "size.badge.paddingY",
+  "size.badge.fontSize"
 ]

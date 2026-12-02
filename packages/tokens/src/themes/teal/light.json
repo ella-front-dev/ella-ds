@@ -95,6 +95,24 @@
         "border": {
           "$type": "color",
           "$value": "{color.red.500}"
+        },
+        "bg": {
+          "$type": "color",
+          "$value": "{color.red.100}"
+        }
+      },
+      "info": {
+        "text": {
+          "$type": "color",
+          "$value": "{color.blue.700}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.blue.300}"
+        },
+        "bg": {
+          "$type": "color",
+          "$value": "{color.blue.100}"
         }
       }
     }
@@ -103,6 +121,10 @@
     "control": {
       "$type": "dimension",
       "$value": "{radius.base}"
+    },
+    "badge": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
     }
   },
   "font": {
@@ -164,6 +186,20 @@
           "$type": "dimension",
           "$value": "{font.size.300}"
         }
+      }
+    },
+    "badge": {
+      "paddingX": {
+        "$type": "dimension",
+        "$value": "{space.2}"
+      },
+      "paddingY": {
+        "$type": "dimension",
+        "$value": "{space.1}"
+      },
+      "fontSize": {
+        "$type": "dimension",
+        "$value": "{font.size.100}"
       }
     }
   }
