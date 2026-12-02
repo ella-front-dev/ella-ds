@@ -12,6 +12,14 @@
       "subtle": {
         "$type": "color",
         "$value": "{color.gray.200}"
+      },
+      "skeleton": {
+        "$type": "color",
+        "$value": "{color.gray.200}"
+      },
+      "skeletonHighlight": {
+        "$type": "color",
+        "$value": "{color.gray.100}"
       }
     },
     "text": {
@@ -144,6 +152,10 @@
       "control": {
         "$type": "duration",
         "$value": "{motion.duration.fast}"
+      },
+      "skeleton": {
+        "$type": "duration",
+        "$value": "{motion.duration.slow}"
       }
     }
   },

@@ -371,6 +371,10 @@
       "normal": {
         "$type": "duration",
         "$value": "200ms"
+      },
+      "slow": {
+        "$type": "duration",
+        "$value": "1500ms"
       }
     },
     "easing": {
