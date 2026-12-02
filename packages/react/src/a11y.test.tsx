@@ -2,6 +2,7 @@ import { render } from '@testing-library/react';
 import axe from 'axe-core';
 import type { ReactElement } from 'react';
 import { describe, expect, it } from 'vitest';
+import { Badge } from './Badge';
 import { Button } from './Button';
 import { Input } from './Input';
 
@@ -29,6 +30,12 @@ describe('axe 위반 0', () => {
     expect(await violations(<Button href="/a">이동</Button>)).toEqual([]);
     expect(await violations(<Button href="/a" disabled>이동</Button>)).toEqual([]);
     expect(await violations(<Button href="/a" loading>이동 중</Button>)).toEqual([]);
+  });
+
+  it('Badge 모든 variant', async () => {
+    for (const variant of ['neutral', 'info', 'danger'] as const) {
+      expect(await violations(<Badge variant={variant}>라벨</Badge>)).toEqual([]);
+    }
   });
 
   it('Input 기본·도움말·에러·disabled', async () => {

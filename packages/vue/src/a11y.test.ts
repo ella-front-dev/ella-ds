@@ -1,6 +1,7 @@
 import axe from 'axe-core';
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
+import Badge from './Badge.vue';
 import Button from './Button.vue';
 import Input from './Input.vue';
 
@@ -28,6 +29,12 @@ describe('axe 위반 0', () => {
     expect(await violations(Button, { props: { href: '/a' }, slots: { default: '이동' } })).toEqual([]);
     expect(await violations(Button, { props: { href: '/a', disabled: true }, slots: { default: '이동' } })).toEqual([]);
     expect(await violations(Button, { props: { href: '/a', loading: true }, slots: { default: '이동 중' } })).toEqual([]);
+  });
+
+  it('Badge 모든 variant', async () => {
+    for (const variant of ['neutral', 'info', 'danger']) {
+      expect(await violations(Badge, { props: { variant }, slots: { default: '라벨' } })).toEqual([]);
+    }
   });
 
   it('Input 기본·도움말·에러·disabled', async () => {

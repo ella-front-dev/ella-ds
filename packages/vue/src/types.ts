@@ -2,3 +2,4 @@
 // core의 타입과 같은지는 types.test.ts가 컴파일 단계에서 확인한다.
 export type ControlSize = 'sm' | 'md' | 'lg';
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
+export type BadgeVariant = 'neutral' | 'info' | 'danger';

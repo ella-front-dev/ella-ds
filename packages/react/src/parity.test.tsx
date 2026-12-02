@@ -1,12 +1,13 @@
 // ADR-0001: Vue와 React 래퍼가 같은 입력에서 같은 HTML(태그·클래스·속성·텍스트 구조)을 내는지 비교한다.
 // 래퍼가 두 벌이라 규칙이 어긋나기 쉬운 곳을 테스트로 묶어 둔다.
-import { EdsButton, EdsInput } from '@ella-ds/vue';
+import { EdsBadge, EdsButton, EdsInput } from '@ella-ds/vue';
 import type { Component } from 'vue';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import type { ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { Badge } from './Badge';
 import { Button } from './Button';
 import { Input } from './Input';
 
@@ -46,6 +47,12 @@ async function vueHtml(component: Component, props: Record<string, unknown>, tex
 const reactHtml = (element: ReactElement) => normalize(renderToStaticMarkup(element));
 
 describe('Vue·React 출력 동일성', () => {
+  it('Badge 기본·variant', async () => {
+    expect(reactHtml(<Badge>신규</Badge>)).toBe(await vueHtml(EdsBadge, {}, '신규'));
+    expect(reactHtml(<Badge variant="info">정보</Badge>)).toBe(await vueHtml(EdsBadge, { variant: 'info' }, '정보'));
+    expect(reactHtml(<Badge variant="danger">오류</Badge>)).toBe(await vueHtml(EdsBadge, { variant: 'danger' }, '오류'));
+  });
+
   it('Button 기본', async () => {
     expect(reactHtml(<Button>저장</Button>)).toBe(await vueHtml(EdsButton, {}, '저장'));
   });
