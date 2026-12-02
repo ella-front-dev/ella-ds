@@ -1,6 +1,6 @@
 // ADR-0001: Vue와 React 래퍼가 같은 입력에서 같은 HTML(태그·클래스·속성·텍스트 구조)을 내는지 비교한다.
 // 래퍼가 두 벌이라 규칙이 어긋나기 쉬운 곳을 테스트로 묶어 둔다.
-import { EdsBadge, EdsButton, EdsInput } from '@ella-ds/vue';
+import { EdsBadge, EdsButton, EdsCard, EdsInput } from '@ella-ds/vue';
 import type { Component } from 'vue';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
@@ -9,6 +9,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { Badge } from './Badge';
 import { Button } from './Button';
+import { Card } from './Card';
 import { Input } from './Input';
 
 // 비교용 정규화: 주석 제거, 공백 정리, 속성 정렬, id 계열 값은 등장 순서 번호로 치환(생성 방식이 달라 값이 다르다),
@@ -39,8 +40,10 @@ function normalize(html: string): string {
   return [...root.childNodes].map(walk).filter(Boolean).join('');
 }
 
-async function vueHtml(component: Component, props: Record<string, unknown>, text?: string) {
-  const app = createSSRApp({ render: () => h(component, props, text ? { default: () => text } : undefined) });
+async function vueHtml(component: Component, props: Record<string, unknown>, text?: string, named: Record<string, string> = {}) {
+  const slots = Object.fromEntries(Object.entries(named).map(([name, value]) => [name, () => value]));
+  if (text) slots.default = () => text;
+  const app = createSSRApp({ render: () => h(component, props, Object.keys(slots).length ? slots : undefined) });
   return normalize(await renderToString(app));
 }
 
@@ -51,6 +54,22 @@ describe('Vue·React 출력 동일성', () => {
     expect(reactHtml(<Badge>신규</Badge>)).toBe(await vueHtml(EdsBadge, {}, '신규'));
     expect(reactHtml(<Badge variant="info">정보</Badge>)).toBe(await vueHtml(EdsBadge, { variant: 'info' }, '정보'));
     expect(reactHtml(<Badge variant="danger">오류</Badge>)).toBe(await vueHtml(EdsBadge, { variant: 'danger' }, '오류'));
+  });
+
+  it('Card 기본·shadow·divided', async () => {
+    expect(reactHtml(<Card>내용</Card>)).toBe(await vueHtml(EdsCard, {}, '내용'));
+    expect(reactHtml(<Card shadow="none">내용</Card>)).toBe(await vueHtml(EdsCard, { shadow: 'none' }, '내용'));
+    expect(reactHtml(<Card shadow="md" divided>내용</Card>)).toBe(await vueHtml(EdsCard, { shadow: 'md', divided: true }, '내용'));
+  });
+
+  it('Card header·footer', async () => {
+    expect(
+      reactHtml(
+        <Card header="제목" footer="버튼">
+          내용
+        </Card>,
+      ),
+    ).toBe(await vueHtml(EdsCard, {}, '내용', { header: '제목', footer: '버튼' }));
   });
 
   it('Button 기본', async () => {

@@ -4,6 +4,7 @@ import type { ReactElement } from 'react';
 import { describe, expect, it } from 'vitest';
 import { Badge } from './Badge';
 import { Button } from './Button';
+import { Card } from './Card';
 import { Input } from './Input';
 
 // jsdom은 레이아웃·색을 계산하지 못해 color-contrast는 끈다. 대비는 토큰 단계에서 따로 검증한다
@@ -36,6 +37,12 @@ describe('axe 위반 0', () => {
     for (const variant of ['neutral', 'info', 'danger'] as const) {
       expect(await violations(<Badge variant={variant}>라벨</Badge>)).toEqual([]);
     }
+  });
+
+  it('Card 기본·header·footer·shadow·divided', async () => {
+    expect(await violations(<Card>내용</Card>)).toEqual([]);
+    expect(await violations(<Card shadow="none" divided header="제목" footer="버튼">내용</Card>)).toEqual([]);
+    expect(await violations(<Card shadow="md">내용</Card>)).toEqual([]);
   });
 
   it('Input 기본·도움말·에러·disabled', async () => {

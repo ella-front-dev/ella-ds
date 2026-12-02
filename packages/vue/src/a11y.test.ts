@@ -3,6 +3,7 @@ import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import Badge from './Badge.vue';
 import Button from './Button.vue';
+import Card from './Card.vue';
 import Input from './Input.vue';
 
 // jsdom은 레이아웃·색을 계산하지 못해 color-contrast는 끈다. 대비는 토큰 단계에서 따로 검증한다
@@ -35,6 +36,12 @@ describe('axe 위반 0', () => {
     for (const variant of ['neutral', 'info', 'danger']) {
       expect(await violations(Badge, { props: { variant }, slots: { default: '라벨' } })).toEqual([]);
     }
+  });
+
+  it('Card 기본·header·footer·shadow·divided', async () => {
+    expect(await violations(Card, { slots: { default: '내용' } })).toEqual([]);
+    expect(await violations(Card, { props: { shadow: 'none', divided: true }, slots: { default: '내용', header: '제목', footer: '버튼' } })).toEqual([]);
+    expect(await violations(Card, { props: { shadow: 'md' }, slots: { default: '내용' } })).toEqual([]);
   });
 
   it('Input 기본·도움말·에러·disabled', async () => {
