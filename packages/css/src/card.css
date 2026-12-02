@@ -1,0 +1,35 @@
+/* semantic 변수(--eds-*)만 참조한다. primitive·색 값 직접 사용 금지 */
+@layer eds.components {
+  .eds-card {
+    box-sizing: border-box;
+    border: 1px solid var(--eds-color-border-default);
+    border-radius: var(--eds-radius-card);
+    background-color: var(--eds-color-bg-surface);
+    color: var(--eds-color-text-primary);
+    font-family: var(--eds-font-family-base);
+  }
+
+  .eds-card--shadow-sm {
+    box-shadow: var(--eds-shadow-card-sm);
+  }
+  .eds-card--shadow-md {
+    box-shadow: var(--eds-shadow-card-md);
+  }
+  .eds-card--shadow-none {
+    box-shadow: none;
+  }
+
+  /* 영역마다 여백을 줘서 구분선이 카드 가장자리까지 닿게 한다 */
+  .eds-card__header,
+  .eds-card__body,
+  .eds-card__footer {
+    padding: var(--eds-size-card-padding);
+  }
+
+  .eds-card--divided .eds-card__header {
+    border-bottom: 1px solid var(--eds-color-border-default);
+  }
+  .eds-card--divided .eds-card__footer {
+    border-top: 1px solid var(--eds-color-border-default);
+  }
+}
