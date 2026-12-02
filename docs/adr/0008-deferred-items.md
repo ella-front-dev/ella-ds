@@ -15,7 +15,7 @@
 | Figma 연동 | Figma 파일이 없음 | 디자이너 협업이 생길 때 |
 | 별도 테마 패키지 | 테마를 따로 버전 관리할 필요가 없음 | 테마를 독립 배포해야 할 때 (현재는 `tokens` 안에 둔다) |
 | 다크 모드 토글 UI | 현재 사용처 디자인에 다크 모드가 없음 | 다크 모드가 필요한 화면이 생길 때 (토큰과 `data-mode`는 이미 있음) |
-| Vuetify 대체 컴포넌트 | Button·Input·Badge만 있다. Icon, Form, Select, Dialog 등은 미구현 | 앱에서 Vuetify를 걷어낼 때 단계별로 |
+| Vuetify 대체 컴포넌트 | Button·Input·Badge·Card만 있다. Icon, Form, Select, Dialog 등은 미구현 | 앱에서 Vuetify를 걷어낼 때 단계별로 |
 
 ## 만들지 않기로 한 것
 보류(나중에 도입)가 아니라, 설계 방향과 맞지 않아 두지 않는 것이다.
