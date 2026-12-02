@@ -1,5 +1,6 @@
 /* 레이어 순서 선언: 뒤에 나온 레이어가 이긴다. 서비스는 이 뒤에 자기 레이어를 두거나 레이어 밖에 쓰면 덮어쓴다 */
 @layer eds.reset, eds.tokens, eds.components;
 
+@import "./badge.css";
 @import "./button.css";
 @import "./input.css";

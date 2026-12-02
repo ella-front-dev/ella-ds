@@ -1,0 +1,32 @@
+/* semantic 변수(--eds-*)만 참조한다. primitive·색 값 직접 사용 금지 */
+@layer eds.components {
+  .eds-badge {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    border-radius: var(--eds-radius-badge);
+    padding: var(--eds-size-badge-padding-y) var(--eds-size-badge-padding-x);
+    font-family: var(--eds-font-family-base);
+    font-size: var(--eds-size-badge-font-size);
+    font-weight: 500;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .eds-badge--neutral {
+    border-color: var(--eds-color-border-default);
+    background-color: var(--eds-color-bg-subtle);
+    color: var(--eds-color-text-secondary);
+  }
+  .eds-badge--info {
+    border-color: var(--eds-color-feedback-info-border);
+    background-color: var(--eds-color-feedback-info-bg);
+    color: var(--eds-color-feedback-info-text);
+  }
+  .eds-badge--danger {
+    border-color: var(--eds-color-feedback-danger-border);
+    background-color: var(--eds-color-feedback-danger-bg);
+    color: var(--eds-color-feedback-danger-text);
+  }
+}

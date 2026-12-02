@@ -1,2 +1,3 @@
 export type ControlSize = 'sm' | 'md' | 'lg';
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
+export type BadgeVariant = 'neutral' | 'info' | 'danger';
