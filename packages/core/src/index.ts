@@ -26,3 +26,4 @@ export type { SpinnerOptions } from './spinner';
 export { getTextareaClassName } from './textarea';
 export { getListClassName, getListItemClassName, getListItemLinkAttrs } from './list';
 export type { ListItemOptions } from './list';
+export { FOCUSABLE_SELECTOR, getDialogA11y, getDialogClassName, getNextFocusIndex, getOverlayClassName, isDismissKey } from './overlay';

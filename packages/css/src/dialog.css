@@ -1,0 +1,54 @@
+/* semantic 변수(--eds-*)만 참조한다. primitive·색 값 직접 사용 금지 */
+@layer eds.components {
+  .eds-dialog {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 32px);
+    max-height: calc(100% - 32px);
+    border: 1px solid var(--eds-color-border-default);
+    border-radius: var(--eds-radius-card);
+    background-color: var(--eds-color-bg-surface);
+    box-shadow: var(--eds-shadow-card-md);
+    color: var(--eds-color-text-primary);
+    font-family: var(--eds-font-family-base);
+  }
+  .eds-dialog:focus {
+    outline: none;
+  }
+  .eds-dialog--sm {
+    max-width: 360px;
+  }
+  .eds-dialog--md {
+    max-width: 520px;
+  }
+  .eds-dialog--lg {
+    max-width: 800px;
+  }
+
+  .eds-dialog__header {
+    padding: var(--eds-size-card-padding) var(--eds-size-card-padding) 0;
+  }
+  .eds-dialog__title {
+    margin: 0;
+    font-size: calc(var(--eds-size-control-lg-font-size) * 1.125);
+    font-weight: 600;
+  }
+  .eds-dialog__description {
+    margin: 4px 0 0;
+    color: var(--eds-color-text-secondary);
+    font-size: var(--eds-size-control-md-font-size);
+  }
+  .eds-dialog__body {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--eds-size-card-padding);
+    font-size: var(--eds-size-control-md-font-size);
+  }
+  .eds-dialog__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--eds-size-control-md-padding-x);
+    padding: 0 var(--eds-size-card-padding) var(--eds-size-card-padding);
+  }
+}

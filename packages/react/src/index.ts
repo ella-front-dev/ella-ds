@@ -21,3 +21,7 @@ export { Spinner } from './Spinner';
 export type { SpinnerProps } from './Spinner';
 export { Textarea } from './Textarea';
 export type { TextareaProps } from './Textarea';
+export { Dialog } from './Dialog';
+export type { DialogProps } from './Dialog';
+export { Overlay } from './Overlay';
+export type { OverlayProps } from './Overlay';

@@ -13,3 +13,5 @@ export { default as EdsList } from './List.vue';
 export { default as EdsListItem } from './ListItem.vue';
 export { default as EdsSpinner } from './Spinner.vue';
 export { default as EdsTextarea } from './Textarea.vue';
+export { default as EdsDialog } from './Dialog.vue';
+export { default as EdsOverlay } from './Overlay.vue';
