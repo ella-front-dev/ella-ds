@@ -48,18 +48,18 @@ import { EdsBadge, EdsButton, EdsCard, EdsInput, EdsSkeleton } from '@ella-ds/vu
 
 ADR 번호 0006은 비어 있다. 아직 구현하지 않은 결정(SSR 테마, 빌드·배포, RSC 경계 등)은 해당 기능을 구현할 때 이어서 작성한다.
 
-핵심 규칙: 컴포넌트는 semantic 토큰만 참조하고, 모든 테마는 계약(50개 이름)을 전부 정의해야 하며(누락 시 빌드 실패), 토큰과 컴포넌트 CSS는 `@layer`에 넣어 서비스 스타일이 `!important` 없이 덮어쓸 수 있게 한다.
+핵심 규칙: 컴포넌트는 semantic 토큰만 참조하고, 모든 테마는 계약(52개 이름)을 전부 정의해야 하며(누락 시 빌드 실패), 토큰과 컴포넌트 CSS는 `@layer`에 넣어 서비스 스타일이 `!important` 없이 덮어쓸 수 있게 한다.
 
 ## 측정값 (2026-12-02 기준)
 | 항목 | 값 |
 |---|---|
 | 테마 | 2개 (ella, teal), 각 라이트·다크 |
-| 계약 | semantic 토큰 50개, 테마 4파일 모두 50/50 |
-| 테마 CSS | 약 4.2KB (gzip 약 0.85KB), 라이트+다크 포함 |
-| 컴포넌트 CSS | 약 9.7KB (gzip 약 2.3KB), Button+Input+Badge+Card+Skeleton |
-| Vue 번들 | 5.7KB (gzip 2.1KB), `vue` 제외, core 포함 |
-| React 번들 | 5.1KB (gzip 1.7KB), `react` 제외, core 포함 |
-| 테스트 | core 29개 + vue 55개 + react 77개 (axe 위반 0, Vue·React 출력 동일성 포함, 색 대비는 jsdom 한계로 미검증) |
+| 계약 | semantic 토큰 52개, 테마 4파일 모두 52/52 |
+| 테마 CSS | 약 4.6KB, 라이트+다크 포함 |
+| 컴포넌트 CSS | 약 17.2KB (gzip 약 7.8KB), 컴포넌트 15종 전체 |
+| Vue 번들 | 약 25KB (gzip 약 7KB), `vue` 제외, core 포함 |
+| React 번들 | 약 22KB (gzip 약 6KB), `react` 제외, core 포함 |
+| 테스트 | core 61개 + vue 114개 + react 147개 (axe 위반 0, Vue·React 출력 동일성 포함, 색 대비는 jsdom 한계로 미검증) |
 | 적용 시험 | 실제 Vue 프로젝트의 로그인 화면 1곳: 추가 10줄·삭제 7줄(+ Vuetify 공존용 CSS 8줄), 기존 테스트 227개 통과 |
 
 측정하지 않은 것: Next RSC 번들 영향, 색 대비(axe의 color-contrast), Vuetify를 쓰는 다른 화면에 미치는 영향, CI 실제 실행 결과.
