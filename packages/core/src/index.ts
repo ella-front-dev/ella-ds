@@ -9,3 +9,13 @@ export { getSkeletonClassName, getSkeletonStyle } from './skeleton';
 export type { SkeletonOptions, SkeletonSize } from './skeleton';
 export { getInputClassName, getInputLabelClassName, getInputA11y } from './input';
 export type { InputA11yOptions, InputA11y } from './input';
+export {
+  COLOR_MODE_ATTRIBUTE,
+  COLOR_MODE_STORAGE_KEY,
+  getColorModeInitScript,
+  isColorMode,
+  parseColorMode,
+  resolveColorMode,
+  toggleColorMode,
+} from './mode';
+export type { ColorMode, ResolvedColorMode } from './mode';

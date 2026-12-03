@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import Badge from './Badge.vue';
 import Button from './Button.vue';
 import Card from './Card.vue';
+import ColorModeToggle from './ColorModeToggle.vue';
 import Input from './Input.vue';
 import Skeleton from './Skeleton.vue';
 
@@ -50,6 +51,10 @@ describe('axe 위반 0', () => {
       expect(await violations(Skeleton, { props: { variant } })).toEqual([]);
     }
     expect(await violations(Skeleton, { props: { animated: false, width: 100, height: 20 } })).toEqual([]);
+  });
+
+  it('ColorModeToggle', async () => {
+    expect(await violations(ColorModeToggle, {})).toEqual([]);
   });
 
   it('Input 기본·도움말·에러·disabled', async () => {

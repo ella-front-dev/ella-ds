@@ -1,4 +1,4 @@
-export type { BadgeVariant, ButtonVariant, CardShadow, ControlSize, SkeletonVariant } from './types';
+export type { BadgeVariant, ButtonVariant, CardShadow, ColorMode, ControlSize, ResolvedColorMode, SkeletonVariant } from './types';
 export { Badge } from './Badge';
 export type { BadgeProps } from './Badge';
 export { Button, buttonClassName } from './Button';
@@ -9,3 +9,7 @@ export { Input } from './Input';
 export type { InputProps } from './Input';
 export { Skeleton } from './Skeleton';
 export type { SkeletonProps } from './Skeleton';
+export { ColorModeToggle } from './ColorModeToggle';
+export type { ColorModeToggleProps } from './ColorModeToggle';
+export { colorModeInitScript, useColorMode } from './useColorMode';
+export type { ColorModeState } from './useColorMode';

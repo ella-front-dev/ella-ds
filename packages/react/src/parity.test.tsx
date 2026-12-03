@@ -1,6 +1,6 @@
 // ADR-0001: Vue와 React 래퍼가 같은 입력에서 같은 HTML(태그·클래스·속성·텍스트 구조)을 내는지 비교한다.
 // 래퍼가 두 벌이라 규칙이 어긋나기 쉬운 곳을 테스트로 묶어 둔다.
-import { EdsBadge, EdsButton, EdsCard, EdsInput, EdsSkeleton } from '@ella-ds/vue';
+import { EdsBadge, EdsButton, EdsCard, EdsColorModeToggle, EdsInput, EdsSkeleton } from '@ella-ds/vue';
 import type { Component } from 'vue';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { Badge } from './Badge';
 import { Button } from './Button';
 import { Card } from './Card';
+import { ColorModeToggle } from './ColorModeToggle';
 import { Input } from './Input';
 import { Skeleton } from './Skeleton';
 
@@ -64,6 +65,11 @@ async function vueHtml(component: Component, props: Record<string, unknown>, tex
 const reactHtml = (element: ReactElement) => normalize(renderToStaticMarkup(element));
 
 describe('Vue·React 출력 동일성', () => {
+  it('ColorModeToggle 첫 렌더 (서버·저장값 없음: 라이트, 안 눌림)', async () => {
+    expect(reactHtml(<ColorModeToggle />)).toBe(await vueHtml(EdsColorModeToggle, {}));
+    expect(reactHtml(<ColorModeToggle label="테마" />)).toBe(await vueHtml(EdsColorModeToggle, { label: '테마' }));
+  });
+
   it('Badge 기본·variant', async () => {
     expect(reactHtml(<Badge>신규</Badge>)).toBe(await vueHtml(EdsBadge, {}, '신규'));
     expect(reactHtml(<Badge variant="info">정보</Badge>)).toBe(await vueHtml(EdsBadge, { variant: 'info' }, '정보'));

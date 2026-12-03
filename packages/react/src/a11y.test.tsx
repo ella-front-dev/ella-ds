@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { Badge } from './Badge';
 import { Button } from './Button';
 import { Card } from './Card';
+import { ColorModeToggle } from './ColorModeToggle';
 import { Input } from './Input';
 import { Skeleton } from './Skeleton';
 
@@ -51,6 +52,10 @@ describe('axe 위반 0', () => {
       expect(await violations(<Skeleton variant={variant} />)).toEqual([]);
     }
     expect(await violations(<Skeleton animated={false} width={100} height={20} />)).toEqual([]);
+  });
+
+  it('ColorModeToggle', async () => {
+    expect(await violations(<ColorModeToggle />)).toEqual([]);
   });
 
   it('Input 기본·도움말·에러·disabled', async () => {
