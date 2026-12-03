@@ -1,6 +1,6 @@
 // ADR-0001: Vue와 React 래퍼가 같은 입력에서 같은 HTML(태그·클래스·속성·텍스트 구조)을 내는지 비교한다.
 // 래퍼가 두 벌이라 규칙이 어긋나기 쉬운 곳을 테스트로 묶어 둔다.
-import { EdsBadge, EdsButton, EdsCard, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSkeleton, EdsSpinner, EdsTextarea } from '@ella-ds/vue';
+import { EdsBadge, EdsButton, EdsCard, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSelect, EdsSkeleton, EdsSpinner, EdsTextarea } from '@ella-ds/vue';
 import type { Component } from 'vue';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
@@ -15,6 +15,7 @@ import { Icon } from './Icon';
 import { Input } from './Input';
 import { List, ListItem } from './List';
 import { Pagination } from './Pagination';
+import { Select } from './Select';
 import { Spinner } from './Spinner';
 import { Textarea } from './Textarea';
 import { Skeleton } from './Skeleton';
@@ -42,7 +43,9 @@ function normalize(html: string): string {
     if (node.nodeType !== Node.ELEMENT_NODE) return '';
     const el = node as Element;
     const attrs = [...el.attributes]
-      .filter((attr) => !(attr.name === 'value' && attr.value === '') && !(attr.name === 'style' && attr.value.trim() === ''))
+      .filter(
+        (attr) => !(attr.name === 'value' && attr.value === '') && !(attr.name === 'style' && attr.value.trim() === ''),
+      )
       .map((attr) => {
         const isId = attr.name === 'id' || attr.name === 'for' || attr.name === 'aria-describedby';
         const value =
@@ -119,6 +122,20 @@ describe('Vue·React 출력 동일성', () => {
     }
     expect(reactHtml(<Pagination page={2} pageCount={4} size="sm" aria-label="목록" />)).toBe(
       await vueHtml(EdsPagination, { page: 2, pageCount: 4, size: 'sm', label: '목록' }),
+    );
+  });
+
+  it('Select 기본·placeholder·값·에러', async () => {
+    const options = [{ value: 'a', label: '가' }, { value: 'b', label: '나', disabled: true }];
+    expect(reactHtml(<Select label="정렬" options={options} />)).toBe(await vueHtml(EdsSelect, { label: '정렬', options }));
+    expect(reactHtml(<Select label="정렬" options={options} placeholder="선택" hideLabel />)).toBe(
+      await vueHtml(EdsSelect, { label: '정렬', options, placeholder: '선택', hideLabel: true }),
+    );
+    expect(reactHtml(<Select label="정렬" options={options} value="a" onChange={() => {}} helperText="도움말" size="sm" />)).toBe(
+      await vueHtml(EdsSelect, { label: '정렬', options, modelValue: 'a', helperText: '도움말', size: 'sm' }),
+    );
+    expect(reactHtml(<Select label="정렬" options={options} errorMessage="오류" />)).toBe(
+      await vueHtml(EdsSelect, { label: '정렬', options, errorMessage: '오류' }),
     );
   });
 

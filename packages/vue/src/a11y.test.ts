@@ -11,6 +11,7 @@ import Input from './Input.vue';
 import List from './List.vue';
 import ListItem from './ListItem.vue';
 import Pagination from './Pagination.vue';
+import Select from './Select.vue';
 import Spinner from './Spinner.vue';
 import Textarea from './Textarea.vue';
 import Skeleton from './Skeleton.vue';
@@ -85,6 +86,13 @@ describe('axe 위반 0', () => {
   it('Pagination', async () => {
     expect(await violations(Pagination, { props: { page: 5, pageCount: 10 } })).toEqual([]);
     expect(await violations(Pagination, { props: { page: 1, pageCount: 1 } })).toEqual([]);
+  });
+
+  it('Select', async () => {
+    const options = [{ value: 'a', label: '가' }, { value: 'b', label: '나' }];
+    expect(await violations(Select, { props: { label: '정렬', options } })).toEqual([]);
+    expect(await violations(Select, { props: { label: '정렬', options, placeholder: '선택', helperText: '도움말' } })).toEqual([]);
+    expect(await violations(Select, { props: { label: '정렬', options, errorMessage: '오류', hideLabel: true } })).toEqual([]);
   });
 
   it('ColorModeToggle', async () => {

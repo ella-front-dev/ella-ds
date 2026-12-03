@@ -30,3 +30,5 @@ export type { PaginationProps } from './Pagination';
 export { Form } from './Form';
 export type { FormProps } from './Form';
 export { rules } from '@ella-ds/core';
+export { Select } from './Select';
+export type { SelectOption, SelectProps } from './Select';

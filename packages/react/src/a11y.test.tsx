@@ -10,6 +10,7 @@ import { Icon } from './Icon';
 import { Input } from './Input';
 import { List, ListItem } from './List';
 import { Pagination } from './Pagination';
+import { Select } from './Select';
 import { Spinner } from './Spinner';
 import { Textarea } from './Textarea';
 import { Skeleton } from './Skeleton';
@@ -80,6 +81,13 @@ describe('axe 위반 0', () => {
   it('Pagination', async () => {
     expect(await violations(<Pagination page={5} pageCount={10} />)).toEqual([]);
     expect(await violations(<Pagination page={1} pageCount={1} />)).toEqual([]);
+  });
+
+  it('Select', async () => {
+    const options = [{ value: 'a', label: '가' }, { value: 'b', label: '나' }];
+    expect(await violations(<Select label="정렬" options={options} />)).toEqual([]);
+    expect(await violations(<Select label="정렬" options={options} placeholder="선택" helperText="도움말" />)).toEqual([]);
+    expect(await violations(<Select label="정렬" options={options} errorMessage="오류" hideLabel />)).toEqual([]);
   });
 
   it('ColorModeToggle', async () => {

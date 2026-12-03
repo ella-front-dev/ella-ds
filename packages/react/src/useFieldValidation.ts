@@ -6,7 +6,7 @@ import type { Rule } from './types';
 
 // Input·Textarea가 같이 쓰는 검증 로직. 입력란이 떠날 때(blur) 검사하고, 한 번 검사한 뒤에는 입력할 때마다 다시 검사한다.
 // <Form> 안에 있으면 제출할 때 함께 검사된다. errorMessage를 직접 주면 그것이 우선한다
-export function useFieldValidation<T extends HTMLInputElement | HTMLTextAreaElement>({
+export function useFieldValidation<T extends HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>({
   rules,
   errorMessage,
   userRef,

@@ -14,7 +14,7 @@ export function useFieldValidation({
 }: {
   rules: () => readonly Rule[] | undefined;
   errorMessage: () => string | undefined;
-  element: Ref<HTMLInputElement | HTMLTextAreaElement | null>;
+  element: Ref<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null>;
   getValue: () => string;
 }) {
   const form = inject(formKey, null);
