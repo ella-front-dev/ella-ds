@@ -251,6 +251,16 @@
         "$type": "color",
         "$value": "#1C3D26"
       }
+    },
+    "scrim": {
+      "light": {
+        "$type": "color",
+        "$value": "#0B0E1466"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "#000000A6"
+      }
     }
   },
   "space": {

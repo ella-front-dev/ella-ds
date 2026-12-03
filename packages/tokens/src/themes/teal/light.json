@@ -20,6 +20,10 @@
       "skeletonHighlight": {
         "$type": "color",
         "$value": "{color.gray.100}"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "{color.scrim.light}"
       }
     },
     "text": {
