@@ -9,7 +9,7 @@
 
 ## 요약 (5줄 이내)
 - 지금 상태: T1~T40 완료(T28은 ELLAFI 2차까지, 아래 완료 항목). 토큰(primitive 86개 + 계약 52개), 테마 2개(ella, teal), 컴포넌트 15종(Button·Input·Textarea·Select·Badge·Card·Skeleton·Icon·Spinner·List/ListItem·Pagination·Overlay·Dialog·Form·App + ColorModeToggle·useColorMode)이 core·css·Vue·React에 있고 axe·Vue↔React 동일성(포털 제외) 테스트가 있음. 테스트 core 61·vue 114·react 148. DS push 완료는 T35까지(77da6d5), T36~T40은 로컬 커밋
-- 다음에 할 일: ADR 0006+ → 눈으로 못 본 것 확인(ColorModeToggle·Dialog·Pagination·List 실제 화면) → CLAUDE.md 구조 설명 갱신 여부 결정
+- 다음에 할 일: T41 화면 미리보기와 시각 검토(아래 할 일 참고) → DS 배포 방식 결정 → Vue 프로젝트 적용 → ADR 0006+ → reviewer(T35·T36~T39) → CLAUDE.md 구조 설명 갱신 여부 결정
 - 막힌 것·확인할 것: 없음
 
 ## 현재 목표
@@ -47,7 +47,11 @@
 
 ## 할 일
 - [x] 색 대비 자동 검사: `scripts/check-contrast.mjs`가 tokens 빌드에서 글자 4.5:1·UI 경계/포커스 링 3:1을 4개 테마·모드 조합(76쌍)으로 계산한다. 글자·배경 짝 목록은 스크립트 안에서 관리(컴포넌트가 새 색 짝을 쓰면 추가 필요). 첫 실행에서 목록 항목의 bg.subtle 위 보조 글자(3.77~4.01)·포커스 링(2.9)이 미달이라 list.css를 고침. text.disabled는 기준 제외라 검사하지 않음
-- [ ] 모든 작업 후 공개용 `docs/design.md` 작성
+- [ ] T41 화면 미리보기와 시각 검토 (색 대비 수치·테스트는 "기준 통과"만 보장하므로 색감·조화·간격은 눈으로 본다). 방향: 정적 HTML 한 장(`docs/preview.html`, 빌드된 토큰·컴포넌트 CSS만 사용)에 ella·teal × 라이트·다크 전환과 4개 나란히 보기, 컴포넌트 15종을 상태별로(Button 변형·크기·loading·disabled, Input 오류·도움말, Badge 4종, Card, Dialog·Pagination·List 정적 마크업, 색 팔레트·토큰 값). 정적이라 동작(포커스·Esc)은 못 보며 그건 테스트·소비 앱으로 확인. 완료 기준: 4개 조합을 브라우저로 직접 보고, 어색한 곳(대비·간격·테마 간 차이)을 정리해 고치거나 한계로 기록. 선택지: React 앱(동작까지 보지만 파일·의존성 증가), Storybook(ADR-0008의 보류 항목). 배포 방식 결정보다 앞에 둔다
+- [ ] DS 배포 방식 결정(git 의존성·private 레지스트리 등)과 ELLAFI·career-hub 의존성 전환 (병합 전 필수)
+- [ ] Vue 프로젝트 적용 (Select·Dialog·Form·다크 모드를 Vue 앱에서 실제로 쓰는 첫 시험)
+- [ ] reviewer 검토: T35 App, T36~T39(색 대비 쌍 목록 누락, /server 진입점). 설명 체크 Q&A도 T36~T40 묶음이 남음
+- [ ] 모든 작업 후 공개용 `docs/design.md` 최종 갱신 (현재 구현 기준 초안은 T37에서 작성함)
 - [ ] ADR 0006 이후: SSR 테마·빌드/배포·RSC 경계 등 기능 구현 때 작성 (0002~0005는 작성함)
 
 ## 완료
