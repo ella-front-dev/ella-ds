@@ -8,7 +8,7 @@
 -->
 
 ## 요약 (5줄 이내)
-- 지금 상태: T1~T35 완료(T28은 ELLAFI 2차까지, 아래 완료 항목). 토큰(primitive 86개 + 계약 52개), 테마 2개(ella, teal), 컴포넌트 15종(Button·Input·Textarea·Select·Badge·Card·Skeleton·Icon·Spinner·List/ListItem·Pagination·Overlay·Dialog·Form·App + ColorModeToggle·useColorMode)이 core·css·Vue·React에 있고 axe·Vue↔React 동일성(포털 제외) 테스트가 있음. 테스트 core 61·vue 114·react 147. 로컬 커밋은 push 전(승인 대기)
+- 지금 상태: T1~T40 완료(T28은 ELLAFI 2차까지, 아래 완료 항목). 토큰(primitive 86개 + 계약 52개), 테마 2개(ella, teal), 컴포넌트 15종(Button·Input·Textarea·Select·Badge·Card·Skeleton·Icon·Spinner·List/ListItem·Pagination·Overlay·Dialog·Form·App + ColorModeToggle·useColorMode)이 core·css·Vue·React에 있고 axe·Vue↔React 동일성(포털 제외) 테스트가 있음. 테스트 core 61·vue 114·react 148. DS push 완료는 T35까지(77da6d5), T36~T40은 로컬 커밋
 - 다음에 할 일: ADR 0006+ → 눈으로 못 본 것 확인(ColorModeToggle·Dialog·Pagination·List 실제 화면) → CLAUDE.md 구조 설명 갱신 여부 결정
 - 막힌 것·확인할 것: 없음
 
@@ -51,6 +51,9 @@
 - [ ] ADR 0006 이후: SSR 테마·빌드/배포·RSC 경계 등 기능 구현 때 작성 (0002~0005는 작성함)
 
 ## 완료
+- T36 색 대비 검사(check-contrast.mjs, 76쌍), T37 docs/design.md, T38 README 갱신. 목록 hover의 대비 미달을 고침
+- T39 @ella-ds/react/server 진입점: buttonClassName·colorModeInitScript·rules를 "use client" 없이 제공. 이유: career-hub 적용 중 서버 컴포넌트(Hero)에서 buttonClassName을 호출하면 "client function을 서버에서 호출" 오류가 났음(ELLAFI는 클라이언트 컴포넌트에서만 써서 안 드러남). check-use-client가 server·공유 chunk의 지시어·react import 없음을 검사
+- T40 소비 앱 적용: ELLAFI(feat/ella-ds, push됨, 6커밋)·ella-yoon-career-hub(feat/ella-ds, 로컬 3커밋, 빌드·화면 확인). 둘 다 로컬 tarball(file:.ds-packs) 의존이라 **병합 전에 배포 방식 전환 필요**(git 의존성/레지스트리). career-hub는 다크 고정(data-mode="dark"), 색 변수는 DS 토큰에 연결, 테스트 없음. 미확인: 한국어 페이지·블로그 화면, 색이 DS 값으로 달라진 정도(signal·up·down은 옅은 색으로 바뀜). ELLAFI의 .ds-packs는 T39 이전 tarball
 - T35 App(v-app 대체): 화면 전체 높이·배경(canvas)·글자색·글꼴을 토큰으로 정하는 루트 틀, theme prop은 data-theme로 전달. 라이트·다크는 html data-mode가 정함. 미해결: Vuetify의 레이아웃 기능(v-main·v-app-bar의 padding 계산, 스크롤 영역)은 대체하지 않음, 소비 Vue 앱에서 v-app을 실제로 걷어낸 시험은 안 함
 - T34 Select: 브라우저 select 기반(키보드·모바일·스크린리더 동작을 브라우저가 맡음). options 배열·placeholder(값 빈 문자열의 비활성 옵션)·hideLabel·rules·Input과 같은 크기·오류 표시. 옵션 마크업 꾸미기·다중 선택 칩·검색은 지원 안 함(Vuetify v-select와 다른 점). Vue는 선택을 option selected로 그려 서버 렌더링 결과에도 선택이 남고 React와 출력이 같음. 미해결: placeholder 없이 modelValue가 ''이면 브라우저는 첫 옵션을 보여 주지만 값은 ''(placeholder를 쓰길 권장), 화살표는 CSS 선 두 개(아이콘 아님)
 - T33 Form·rules: core Rule(true|메시지)·runRules·rules.required·minLength·maxLength·pattern(메시지는 호출하는 쪽이 정함, 빈 값은 required만 막음), Input·Textarea·Select에 rules(blur에서 검사, 한 번 검사한 뒤엔 입력마다 재검사, errorMessage 직접 지정이 우선), Form(noValidate, 제출 때 전부 검사해 오류를 한 번에 보여 주고 첫 실패 입력란에 포커스, 하나라도 실패하면 제출 막음, Vue는 validate() 노출). 미해결: v-form의 v-model(실시간 valid) 미지원, React에는 Form의 validate()를 부르는 방법이 없음(requestSubmit 사용), 필드 여러 개의 교차 검증 없음
