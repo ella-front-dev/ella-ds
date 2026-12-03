@@ -32,3 +32,4 @@ export type { PaginationItem, PaginationOptions } from './pagination';
 export { rules, runRules } from './validation';
 export type { Rule } from './validation';
 export { getSelectClassName } from './select';
+export { getAppClassName } from './app';

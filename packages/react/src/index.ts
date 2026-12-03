@@ -32,3 +32,5 @@ export type { FormProps } from './Form';
 export { rules } from '@ella-ds/core';
 export { Select } from './Select';
 export type { SelectOption, SelectProps } from './Select';
+export { App } from './App';
+export type { AppProps } from './App';

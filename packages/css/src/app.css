@@ -1,0 +1,12 @@
+/* semantic 변수(--eds-*)만 참조한다. primitive·색 값 직접 사용 금지 */
+@layer eds.components {
+  /* 앱 루트: 화면 전체 높이를 채우고 배경·글자색·글꼴을 토큰으로 정한다 */
+  .eds-app {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--eds-color-bg-canvas);
+    color: var(--eds-color-text-primary);
+    font-family: var(--eds-font-family-base);
+  }
+}

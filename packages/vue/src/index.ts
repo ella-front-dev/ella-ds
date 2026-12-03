@@ -19,3 +19,4 @@ export { default as EdsPagination } from './Pagination.vue';
 export { default as EdsForm } from './Form.vue';
 export { rules } from '@ella-ds/core';
 export { default as EdsSelect } from './Select.vue';
+export { default as EdsApp } from './App.vue';
