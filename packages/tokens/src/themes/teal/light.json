@@ -170,6 +170,10 @@
       "skeleton": {
         "$type": "duration",
         "$value": "{motion.duration.slow}"
+      },
+      "spinner": {
+        "$type": "duration",
+        "$value": "{motion.duration.spin}"
       }
     }
   },

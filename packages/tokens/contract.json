@@ -34,6 +34,7 @@
   "font.family.base",
   "motion.duration.control",
   "motion.duration.skeleton",
+  "motion.duration.spinner",
   "size.control.sm.paddingX",
   "size.control.sm.paddingY",
   "size.control.sm.fontSize",
