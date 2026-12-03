@@ -1,0 +1,18 @@
+/* semantic 변수(--eds-*)만 참조한다. 쪽 버튼은 button.css의 .eds-button을 그대로 쓴다 */
+@layer eds.components {
+  .eds-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--eds-font-family-base);
+  }
+  .eds-pagination__ellipsis {
+    padding: 0 4px;
+    color: var(--eds-color-text-secondary);
+    user-select: none;
+  }
+}

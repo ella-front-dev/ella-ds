@@ -1,6 +1,6 @@
 // ADR-0001: Vue와 React 래퍼가 같은 입력에서 같은 HTML(태그·클래스·속성·텍스트 구조)을 내는지 비교한다.
 // 래퍼가 두 벌이라 규칙이 어긋나기 쉬운 곳을 테스트로 묶어 둔다.
-import { EdsBadge, EdsButton, EdsCard, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsSkeleton, EdsSpinner, EdsTextarea } from '@ella-ds/vue';
+import { EdsBadge, EdsButton, EdsCard, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSkeleton, EdsSpinner, EdsTextarea } from '@ella-ds/vue';
 import type { Component } from 'vue';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
@@ -14,6 +14,7 @@ import { ColorModeToggle } from './ColorModeToggle';
 import { Icon } from './Icon';
 import { Input } from './Input';
 import { List, ListItem } from './List';
+import { Pagination } from './Pagination';
 import { Spinner } from './Spinner';
 import { Textarea } from './Textarea';
 import { Skeleton } from './Skeleton';
@@ -110,6 +111,15 @@ describe('Vue·React 출력 동일성', () => {
   it('List divided', async () => {
     expect(reactHtml(<List divided />)).toBe(await vueHtml(EdsList, { divided: true }));
     expect(reactHtml(<List />)).toBe(await vueHtml(EdsList, {}));
+  });
+
+  it('Pagination 처음·가운데·끝·size', async () => {
+    for (const [page, pageCount] of [[1, 10], [5, 10], [10, 10], [1, 1]] as const) {
+      expect(reactHtml(<Pagination page={page} pageCount={pageCount} />)).toBe(await vueHtml(EdsPagination, { page, pageCount }));
+    }
+    expect(reactHtml(<Pagination page={2} pageCount={4} size="sm" aria-label="목록" />)).toBe(
+      await vueHtml(EdsPagination, { page: 2, pageCount: 4, size: 'sm', label: '목록' }),
+    );
   });
 
   it('Badge 기본·variant', async () => {

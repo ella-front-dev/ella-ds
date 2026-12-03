@@ -9,6 +9,7 @@ import { ColorModeToggle } from './ColorModeToggle';
 import { Icon } from './Icon';
 import { Input } from './Input';
 import { List, ListItem } from './List';
+import { Pagination } from './Pagination';
 import { Spinner } from './Spinner';
 import { Textarea } from './Textarea';
 import { Skeleton } from './Skeleton';
@@ -74,6 +75,11 @@ describe('axe 위반 0', () => {
         </List>,
       ),
     ).toEqual([]);
+  });
+
+  it('Pagination', async () => {
+    expect(await violations(<Pagination page={5} pageCount={10} />)).toEqual([]);
+    expect(await violations(<Pagination page={1} pageCount={1} />)).toEqual([]);
   });
 
   it('ColorModeToggle', async () => {

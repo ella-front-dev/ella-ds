@@ -10,6 +10,7 @@ import Icon from './Icon.vue';
 import Input from './Input.vue';
 import List from './List.vue';
 import ListItem from './ListItem.vue';
+import Pagination from './Pagination.vue';
 import Spinner from './Spinner.vue';
 import Textarea from './Textarea.vue';
 import Skeleton from './Skeleton.vue';
@@ -79,6 +80,11 @@ describe('axe 위반 0', () => {
         },
       }),
     ).toEqual([]);
+  });
+
+  it('Pagination', async () => {
+    expect(await violations(Pagination, { props: { page: 5, pageCount: 10 } })).toEqual([]);
+    expect(await violations(Pagination, { props: { page: 1, pageCount: 1 } })).toEqual([]);
   });
 
   it('ColorModeToggle', async () => {

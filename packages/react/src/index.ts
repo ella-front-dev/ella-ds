@@ -25,3 +25,5 @@ export { Dialog } from './Dialog';
 export type { DialogProps } from './Dialog';
 export { Overlay } from './Overlay';
 export type { OverlayProps } from './Overlay';
+export { Pagination } from './Pagination';
+export type { PaginationProps } from './Pagination';
