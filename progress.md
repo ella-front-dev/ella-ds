@@ -9,7 +9,7 @@
 
 ## 요약 (5줄 이내)
 - 지금 상태: T1~T35 완료(T28은 ELLAFI 2차까지, 아래 완료 항목). 토큰(primitive 86개 + 계약 52개), 테마 2개(ella, teal), 컴포넌트 15종(Button·Input·Textarea·Select·Badge·Card·Skeleton·Icon·Spinner·List/ListItem·Pagination·Overlay·Dialog·Form·App + ColorModeToggle·useColorMode)이 core·css·Vue·React에 있고 axe·Vue↔React 동일성(포털 제외) 테스트가 있음. 테스트 core 61·vue 114·react 147. 로컬 커밋은 push 전(승인 대기)
-- 다음에 할 일: 색 대비 검사 스크립트(빌드에서 WCAG AA 계산) → docs/design.md → ADR 0006+ → 눈으로 못 본 것 확인(ColorModeToggle·Dialog·Pagination·List 실제 화면) → CLAUDE.md 구조 설명 갱신 여부 결정
+- 다음에 할 일: docs/design.md → ADR 0006+ → 눈으로 못 본 것 확인(ColorModeToggle·Dialog·Pagination·List 실제 화면) → CLAUDE.md 구조 설명 갱신 여부 결정
 - 막힌 것·확인할 것: 없음
 
 ## 현재 목표
@@ -46,7 +46,7 @@
 - 로컬 git 계정은 이 저장소에만 설정한다 (`check-commit` 훅이 로컬 설정을 요구)
 
 ## 할 일
-- [ ] 색 대비 자동 검사 스크립트: axe는 jsdom에서 color-contrast를 못 돌려 꺼 둔 상태. UI(Card·Skeleton·소비 앱 적용·다크 모드 토글)를 끝낸 뒤 별도 작업으로 한다. 토큰 값으로 WCAG AA(4.5) 계산, 글자·배경 짝 목록 관리, 빌드에서 실행(안 하면 컴포넌트마다 수동 계산에 의존)
+- [x] 색 대비 자동 검사: `scripts/check-contrast.mjs`가 tokens 빌드에서 글자 4.5:1·UI 경계/포커스 링 3:1을 4개 테마·모드 조합(76쌍)으로 계산한다. 글자·배경 짝 목록은 스크립트 안에서 관리(컴포넌트가 새 색 짝을 쓰면 추가 필요). 첫 실행에서 목록 항목의 bg.subtle 위 보조 글자(3.77~4.01)·포커스 링(2.9)이 미달이라 list.css를 고침. text.disabled는 기준 제외라 검사하지 않음
 - [ ] 모든 작업 후 공개용 `docs/design.md` 작성
 - [ ] ADR 0006 이후: SSR 테마·빌드/배포·RSC 경계 등 기능 구현 때 작성 (0002~0005는 작성함)
 

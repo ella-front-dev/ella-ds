@@ -45,13 +45,19 @@
   .eds-list-item--interactive > .eds-list-item__content:hover {
     background-color: var(--eds-color-bg-subtle);
   }
-  .eds-list-item--interactive > .eds-list-item__content:focus-visible {
-    outline: 2px solid var(--eds-color-border-focus);
-    outline-offset: -2px;
-  }
   .eds-list-item--active > .eds-list-item__content {
     background-color: var(--eds-color-bg-subtle);
     font-weight: 600;
+  }
+  /* bg.subtle 위에서는 보조 글자와 포커스 링의 대비가 모자라서(scripts/check-contrast.mjs) 글자를 진하게 하고, 포커스 중에는 배경을 surface로 되돌린다 */
+  .eds-list-item--interactive > .eds-list-item__content:hover .eds-list-item__subtitle,
+  .eds-list-item--active > .eds-list-item__content .eds-list-item__subtitle {
+    color: var(--eds-color-text-primary);
+  }
+  .eds-list-item--interactive > .eds-list-item__content:focus-visible {
+    background-color: var(--eds-color-bg-surface);
+    outline: 2px solid var(--eds-color-border-focus);
+    outline-offset: -2px;
   }
   .eds-list-item--disabled > .eds-list-item__content {
     color: var(--eds-color-text-disabled);
