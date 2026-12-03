@@ -85,4 +85,4 @@ export function useColorMode(): ColorModeState {
 }
 
 // <head>에 인라인 <script>로 넣는다: <script dangerouslySetInnerHTML={{ __html: colorModeInitScript }} />
-export const colorModeInitScript = getColorModeInitScript();
+export { colorModeInitScript } from './colorModeInitScript';
