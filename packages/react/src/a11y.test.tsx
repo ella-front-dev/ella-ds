@@ -58,6 +58,7 @@ describe('axe 위반 0', () => {
     expect(await violations(<Input label="이메일" helperText="회사 메일" />)).toEqual([]);
     expect(await violations(<Input label="이메일" errorMessage="형식이 올바르지 않습니다" />)).toEqual([]);
     expect(await violations(<Input label="이메일" disabled />)).toEqual([]);
+    expect(await violations(<Input label="검색" hideLabel />)).toEqual([]);
   });
 
   it('axe가 실제로 위반을 잡는지: label 없는 input은 걸린다', async () => {

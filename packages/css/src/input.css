@@ -1,6 +1,8 @@
 /* semantic 변수(--eds-*)만 참조한다. primitive·색 값 직접 사용 금지 */
 @layer eds.components {
   .eds-input-field {
+    /* 숨긴 라벨(absolute)이 이 필드 기준으로 놓이게 한다 */
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 4px;

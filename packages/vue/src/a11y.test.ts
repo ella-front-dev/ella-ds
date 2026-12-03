@@ -53,6 +53,7 @@ describe('axe 위반 0', () => {
   });
 
   it('Input 기본·도움말·에러·disabled', async () => {
+    expect(await violations(Input, { props: { label: '검색', hideLabel: true } })).toEqual([]);
     expect(await violations(Input, { props: { label: '이메일' } })).toEqual([]);
     expect(await violations(Input, { props: { label: '이메일', helperText: '회사 메일' } })).toEqual([]);
     expect(await violations(Input, { props: { label: '이메일', errorMessage: '형식이 올바르지 않습니다' } })).toEqual([]);
