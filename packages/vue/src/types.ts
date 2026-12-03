@@ -7,3 +7,4 @@ export type CardShadow = 'none' | 'sm' | 'md';
 export type SkeletonVariant = 'text' | 'rect' | 'circle';
 export type ColorMode = 'light' | 'dark' | 'system';
 export type ResolvedColorMode = 'light' | 'dark';
+export type Rule = (value: string) => true | string;

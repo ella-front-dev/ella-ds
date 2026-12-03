@@ -1,4 +1,4 @@
-export type { BadgeVariant, ButtonVariant, CardShadow, ColorMode, ControlSize, ResolvedColorMode, SkeletonVariant } from './types';
+export type { BadgeVariant, ButtonVariant, CardShadow, ColorMode, ControlSize, ResolvedColorMode, Rule, SkeletonVariant } from './types';
 export { buttonClassName } from './buttonClassName';
 export type { ButtonClassNameOptions } from './buttonClassName';
 export { default as EdsBadge } from './Badge.vue';
@@ -16,3 +16,5 @@ export { default as EdsTextarea } from './Textarea.vue';
 export { default as EdsDialog } from './Dialog.vue';
 export { default as EdsOverlay } from './Overlay.vue';
 export { default as EdsPagination } from './Pagination.vue';
+export { default as EdsForm } from './Form.vue';
+export { rules } from '@ella-ds/core';
