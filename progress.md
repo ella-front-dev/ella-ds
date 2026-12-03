@@ -9,7 +9,7 @@
 
 ## 요약 (5줄 이내)
 - 지금 상태: T1~T35 완료(T28은 ELLAFI 2차까지, 아래 완료 항목). 토큰(primitive 86개 + 계약 52개), 테마 2개(ella, teal), 컴포넌트 15종(Button·Input·Textarea·Select·Badge·Card·Skeleton·Icon·Spinner·List/ListItem·Pagination·Overlay·Dialog·Form·App + ColorModeToggle·useColorMode)이 core·css·Vue·React에 있고 axe·Vue↔React 동일성(포털 제외) 테스트가 있음. 테스트 core 61·vue 114·react 147. 로컬 커밋은 push 전(승인 대기)
-- 다음에 할 일: docs/design.md → ADR 0006+ → 눈으로 못 본 것 확인(ColorModeToggle·Dialog·Pagination·List 실제 화면) → CLAUDE.md 구조 설명 갱신 여부 결정
+- 다음에 할 일: ADR 0006+ → 눈으로 못 본 것 확인(ColorModeToggle·Dialog·Pagination·List 실제 화면) → CLAUDE.md 구조 설명 갱신 여부 결정
 - 막힌 것·확인할 것: 없음
 
 ## 현재 목표
