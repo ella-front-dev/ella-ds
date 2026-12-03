@@ -24,6 +24,11 @@
     background-color: var(--eds-color-feedback-info-bg);
     color: var(--eds-color-feedback-info-text);
   }
+  .eds-badge--success {
+    border-color: var(--eds-color-feedback-success-border);
+    background-color: var(--eds-color-feedback-success-bg);
+    color: var(--eds-color-feedback-success-text);
+  }
   .eds-badge--danger {
     border-color: var(--eds-color-feedback-danger-border);
     background-color: var(--eds-color-feedback-danger-bg);

@@ -12,6 +12,7 @@ describe('EdsBadge', () => {
 
   it('variant를 클래스로 반영한다', () => {
     expect(mount(Badge, { props: { variant: 'info' } }).classes()).toContain('eds-badge--info');
+    expect(mount(Badge, { props: { variant: 'success' } }).classes()).toContain('eds-badge--success');
     expect(mount(Badge, { props: { variant: 'danger' } }).classes()).toContain('eds-badge--danger');
   });
 

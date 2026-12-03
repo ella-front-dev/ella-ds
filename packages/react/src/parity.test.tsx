@@ -67,6 +67,7 @@ describe('Vue·React 출력 동일성', () => {
   it('Badge 기본·variant', async () => {
     expect(reactHtml(<Badge>신규</Badge>)).toBe(await vueHtml(EdsBadge, {}, '신규'));
     expect(reactHtml(<Badge variant="info">정보</Badge>)).toBe(await vueHtml(EdsBadge, { variant: 'info' }, '정보'));
+    expect(reactHtml(<Badge variant="success">완료</Badge>)).toBe(await vueHtml(EdsBadge, { variant: 'success' }, '완료'));
     expect(reactHtml(<Badge variant="danger">오류</Badge>)).toBe(await vueHtml(EdsBadge, { variant: 'danger' }, '오류'));
   });
 

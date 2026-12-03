@@ -14,10 +14,12 @@ describe('Badge', () => {
     render(
       <>
         <Badge variant="info">정보</Badge>
+        <Badge variant="success">완료</Badge>
         <Badge variant="danger">오류</Badge>
       </>,
     );
     expect(screen.getByText('정보').className).toContain('eds-badge--info');
+    expect(screen.getByText('완료').className).toContain('eds-badge--success');
     expect(screen.getByText('오류').className).toContain('eds-badge--danger');
   });
 
