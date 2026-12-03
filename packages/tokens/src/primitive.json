@@ -209,6 +209,48 @@
         "$type": "color",
         "$value": "#4A2324"
       }
+    },
+    "green": {
+      "50": {
+        "$type": "color",
+        "$value": "#F2FAF4"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#DFF2E4"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#C2E6CB"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#9AD4A9"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#78C48C"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#56B26F"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#489A5E"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#336F44"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#2A5A37"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#1C3D26"
+      }
     }
   },
   "space": {

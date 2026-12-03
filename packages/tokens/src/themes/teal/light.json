@@ -122,6 +122,20 @@
           "$type": "color",
           "$value": "{color.blue.100}"
         }
+      },
+      "success": {
+        "text": {
+          "$type": "color",
+          "$value": "{color.green.700}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.green.300}"
+        },
+        "bg": {
+          "$type": "color",
+          "$value": "{color.green.100}"
+        }
       }
     }
   },
