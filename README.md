@@ -1,8 +1,8 @@
 # ella-ds
 
-토큰과 테마 계약을 기반으로, 같은 스타일과 API를 Vue 3(이후 React·Next.js)에서 쓰는 디자인 시스템입니다. 런타임 스타일 비용이 없는 순수 CSS와 얇은 프레임워크 어댑터로 구성합니다.
+토큰과 테마 계약을 기반으로, 같은 스타일과 API를 Vue 3와 React 19(Next.js 포함)에서 쓰는 디자인 시스템입니다. 런타임 스타일 비용이 없는 순수 CSS와 얇은 프레임워크 어댑터로 구성합니다.
 
-> 개발 초기 단계입니다. Button·Input·Badge·Card·Skeleton만 구현했고 패키지는 아직 배포하지 않았습니다(`private`).
+> 개발 단계입니다. 컴포넌트 15종(Button, Input, Textarea, Select, Badge, Card, Skeleton, Icon, Spinner, List, Pagination, Overlay, Dialog, Form, App)과 다크 모드 토글을 Vue·React 양쪽에 구현했습니다. 패키지는 아직 배포하지 않았습니다(`private`). 설계 설명은 [docs/design.md](docs/design.md)에 있습니다.
 
 ## 문제 정의
 - 서비스마다 버튼·입력창 스타일을 따로 만들면 테마(브랜드)를 바꿀 때 모든 곳을 고쳐야 한다.
@@ -15,12 +15,13 @@ packages/
   tokens/   토큰 JSON(primitive → semantic), 테마 2개(ella, teal), 계약 목록, 테마 CSS 빌드
   css/      컴포넌트 CSS (@layer eds.components). semantic 변수만 참조한다
   core/     순수 TypeScript. 클래스·aria 규칙 (DOM·프레임워크 금지)
-  vue/      Vue 3 래퍼 (EdsButton, EdsInput, EdsBadge, EdsCard, EdsSkeleton). Vite 라이브러리 빌드
-scripts/    계약 검사, primitive 참조 검사
-docs/adr/   결정 기록
+  vue/      Vue 3 래퍼 (Eds* 컴포넌트, useColorMode). Vite 라이브러리 빌드
+  react/    React 19 래퍼 (Button 등, useColorMode). Vite 라이브러리 빌드, 번들 맨 위 "use client"
+scripts/    계약·색 대비·primitive 참조·use client 검사
+docs/       설계 문서(design.md), 공존 가이드, 결정 기록(adr/)
 ```
 
-흐름: `tokens`가 테마 CSS 변수(`--eds-*`)를 만들고, `css`가 그 변수만 써서 모양을 정하며, `core`가 어떤 상태에 어떤 클래스·aria를 붙일지 정하고, `vue`가 그 결과를 렌더링한다.
+흐름: `tokens`가 테마 CSS 변수(`--eds-*`)를 만들고, `css`가 그 변수만 써서 모양을 정하며, `core`가 어떤 상태에 어떤 클래스·aria를 붙일지 정하고, `vue`·`react`가 그 결과를 렌더링한다.
 
 ## 사용
 ```html
@@ -29,12 +30,20 @@ docs/adr/   결정 기록
 ```js
 import '@ella-ds/tokens/themes/teal.css';
 import '@ella-ds/css/index.css';
-import { EdsBadge, EdsButton, EdsCard, EdsInput, EdsSkeleton } from '@ella-ds/vue';
+import { EdsApp, EdsButton, EdsDialog, EdsForm, EdsInput, EdsSelect } from '@ella-ds/vue';
+```
+```tsx
+import { App, Button, Dialog, Form, Input, Select } from '@ella-ds/react';
 ```
 ```vue
 <eds-input v-model="email" label="이메일" helper-text="회사 메일" :error-message="error" />
 <eds-button variant="primary" size="lg" full-width :loading="saving">저장</eds-button>
 ```
+```tsx
+<Input label="이메일" rules={[rules.required("필수 입력입니다"), rules.pattern(/@/, "이메일 형식이 아닙니다")]} />
+<Dialog open={open} onClose={() => setOpen(false)} title="확인">내용</Dialog>
+```
+다크 모드는 `<html data-mode="dark">`가 정하며, `useColorMode`·`ColorModeToggle`이 저장·시스템 설정·탭 간 동기화를 처리한다. 첫 화면 깜빡임을 막으려면 `colorModeInitScript`를 `<head>`에 인라인으로 넣는다.
 
 ## 주요 결정
 - [ADR-0001](docs/adr/0001-multi-framework-strategy.md) 공통 CSS + core 로직 + 프레임워크별 얇은 래퍼
@@ -59,15 +68,19 @@ ADR 번호 0006은 비어 있다. 아직 구현하지 않은 결정(SSR 테마, 
 | 컴포넌트 CSS | 약 17.2KB (gzip 약 7.8KB), 컴포넌트 15종 전체 |
 | Vue 번들 | 약 25KB (gzip 약 7KB), `vue` 제외, core 포함 |
 | React 번들 | 약 22KB (gzip 약 6KB), `react` 제외, core 포함 |
-| 테스트 | core 61개 + vue 114개 + react 147개 (axe 위반 0, Vue·React 출력 동일성 포함, 색 대비는 jsdom 한계로 미검증) |
-| 적용 시험 | 실제 Vue 프로젝트의 로그인 화면 1곳: 추가 10줄·삭제 7줄(+ Vuetify 공존용 CSS 8줄), 기존 테스트 227개 통과 |
+| 색 대비 | 글자 4.5:1·UI 3:1, 4개 테마·모드 조합 76쌍 통과 (tokens 빌드에서 계산) |
+| 테스트 | core 61개 + vue 114개 + react 147개 (axe 위반 0, Vue·React 출력 동일성 포함) |
+| 적용 시험 (Vue) | 실제 Vue 프로젝트의 로그인 화면 1곳: 추가 10줄·삭제 7줄(+ Vuetify 공존용 CSS 8줄), 기존 테스트 227개 통과. 컴포넌트가 늘기 전(Button·Input 시점)의 시험이다 |
+| 적용 시험 (React) | ELLAFI(Next 16 + Tailwind 4) 전 화면을 DS로 교체: `tsc`·`lint`·테스트 35개·`next build` 통과. 로컬 tarball 연결 |
 
-측정하지 않은 것: Next RSC 번들 영향, 색 대비(axe의 color-contrast), Vuetify를 쓰는 다른 화면에 미치는 영향, CI 실제 실행 결과.
+측정하지 않은 것: Next RSC 번들 크기 영향, Vuetify를 쓰는 다른 화면에 미치는 영향, 최신 컴포넌트(Dialog·Select·Form 등)의 Vue 앱 적용, ColorModeToggle·Dialog·Pagination·List의 실제 화면 확인, 다크 모드 그림자의 시각 비교.
 
 ## 알려진 한계
 - 적용 시험은 로컬 tarball을 `--no-save`로 설치해서 했다. 소비하는 프로젝트의 `package.json`에는 `@ella-ds` 의존성이 선언되지 않아 `npm ci`로 다시 설치하면 사라진다. 패키지 배포 전에는 다른 환경에서 재현되지 않는다.
+- ELLAFI(`feat/ella-ds` 브랜치)도 로컬 tarball(`file:.ds-packs/...`)을 가리킨다. 병합 전에 배포 방식(git 의존성, private 레지스트리 등)으로 바꿔야 한다.
+- Select는 브라우저 `<select>` 기반이라 옵션 모양 꾸미기·다중 선택·검색이 안 된다. Vuetify의 `v-form` `v-model`(실시간 valid 상태), 레이아웃 컴포넌트(`v-main`, `v-app-bar`), 토스트는 없다.
 - 패키지를 아직 npm에 올리지 않았다. 타입 선언(`.d.ts`)은 빌드로 생성하며, Vue 쪽은 `vue-tsc`가 TypeScript 5를 요구해 `packages/vue`에만 TypeScript 5를 따로 둔다(루트는 7).
-- 공개 타입(`ButtonVariant`, `BadgeVariant`, `CardShadow`, `SkeletonVariant`, `ControlSize`)은 core를 배포하지 않아 vue·react에 각각 선언하고, core와 같은지는 타입 테스트가 빌드 때 확인한다.
+- 공개 타입(`ButtonVariant`, `BadgeVariant`, `CardShadow`, `SkeletonVariant`, `ControlSize`, `ColorMode`, `Rule` 등)은 core를 배포하지 않아 vue·react에 각각 선언하고, core와 같은지는 타입 테스트가 빌드 때 확인한다.
 - `EdsInput`은 `v-model.trim` 같은 수식어를 지원하지 않는다.
 - Vue 3.3 지원을 선언했지만(`^3.3.4`) 테스트는 3.5에서만 했다.
 - 이미 전역 리셋 CSS를 레이어 밖에 두는 앱(예: Vuetify)에서는 그 CSS가 DS를 덮는다. 해당 CSS를 `eds.reset` 레이어로 옮겨 공존시켜야 한다([ADR-0007](docs/adr/0007-theme-as-primary-axis.md)).
@@ -76,7 +89,7 @@ ADR 번호 0006은 비어 있다. 아직 구현하지 않은 결정(SSR 테마, 
 ```bash
 corepack enable
 pnpm install
-pnpm build   # 토큰 계약 검사 → 테마 CSS → primitive 참조 검사 → core 타입 검사 → Vue 번들
+pnpm build   # 토큰 계약 검사 → 색 대비 검사 → 테마 CSS → primitive 참조 검사 → core 타입 검사 → Vue·React 번들(use client 검사 포함)
 pnpm test
 ```
 Windows에서는 패키지 빌드를 동시에 돌리면 spawn 오류가 나서 루트 스크립트가 순차 실행한다.
