@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { getInputA11y, getInputClassName } from './input';
+import { getInputA11y, getInputClassName, getInputLabelClassName } from './input';
+
+describe('getInputLabelClassName', () => {
+  it('기본은 보이는 라벨, hidden이면 시각적으로만 숨긴다', () => {
+    expect(getInputLabelClassName()).toBe('eds-input-label');
+    expect(getInputLabelClassName({ hidden: true })).toBe('eds-input-label eds-input-label--hidden');
+  });
+});
 
 describe('getInputClassName', () => {
   it('기본 md, size 지정', () => {

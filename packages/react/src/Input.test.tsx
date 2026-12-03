@@ -4,6 +4,12 @@ import { describe, expect, it, vi } from 'vitest';
 import { Input } from './Input';
 
 describe('Input', () => {
+  it('hideLabel이면 라벨을 시각적으로만 숨기고 접근성 이름은 유지한다', () => {
+    render(<Input label="검색" hideLabel />);
+    expect(screen.getByLabelText('검색').tagName).toBe('INPUT');
+    expect(screen.getByText('검색').className).toBe('eds-input-label eds-input-label--hidden');
+  });
+
   it('label과 input을 for·id로 연결한다', () => {
     render(<Input label="이메일" />);
     const input = screen.getByLabelText('이메일');

@@ -3,6 +3,12 @@ import { describe, expect, it } from 'vitest';
 import Input from './Input.vue';
 
 describe('Input', () => {
+  it('hideLabel이면 라벨을 시각적으로만 숨기고 접근성 이름은 유지한다', () => {
+    const w = mount(Input, { props: { label: '검색', hideLabel: true } });
+    expect(w.get('label').classes()).toEqual(['eds-input-label', 'eds-input-label--hidden']);
+    expect(w.get('label').attributes('for')).toBe(w.get('input').attributes('id'));
+  });
+
   it('label과 input을 for·id로 연결한다', () => {
     const w = mount(Input, { props: { label: '이메일' } });
     const input = w.get('input');

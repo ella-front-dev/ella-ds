@@ -4,6 +4,11 @@ export function getInputClassName({ size = 'md' }: { size?: ControlSize } = {}):
   return `eds-input eds-input--${size}`;
 }
 
+// hidden이면 화면에는 안 보이고 스크린리더에는 읽히는 라벨 (검색창처럼 보이는 라벨이 어색한 곳)
+export function getInputLabelClassName({ hidden = false }: { hidden?: boolean } = {}): string {
+  return hidden ? 'eds-input-label eds-input-label--hidden' : 'eds-input-label';
+}
+
 export interface InputA11yOptions {
   id: string;
   helperText?: string;

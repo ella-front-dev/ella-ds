@@ -164,6 +164,10 @@ describe('Vue·React 출력 동일성', () => {
     expect(reactHtml(<Input label="이메일" />)).toBe(await vueHtml(EdsInput, { label: '이메일' }));
   });
 
+  it('Input hideLabel', async () => {
+    expect(reactHtml(<Input label="검색" hideLabel />)).toBe(await vueHtml(EdsInput, { label: '검색', hideLabel: true }));
+  });
+
   it('Input 도움말', async () => {
     expect(reactHtml(<Input label="이메일" helperText="회사 메일" />)).toBe(
       await vueHtml(EdsInput, { label: '이메일', helperText: '회사 메일' }),

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, useAttrs } from 'vue';
-import { getInputA11y, getInputClassName } from '@ella-ds/core';
+import { getInputA11y, getInputClassName, getInputLabelClassName } from '@ella-ds/core';
 import type { ControlSize } from './types';
 import { nextUid } from './uid';
 
@@ -10,6 +10,8 @@ defineOptions({ inheritAttrs: false });
 const props = withDefaults(
   defineProps<{
     label: string;
+    // 라벨을 화면에서만 숨긴다 (접근성 이름은 유지)
+    hideLabel?: boolean;
     modelValue?: string;
     helperText?: string;
     errorMessage?: string;
@@ -29,6 +31,7 @@ const inputAttrs = computed(() => ({
   ...Object.fromEntries(Object.entries(a11y.value.input).filter(([, value]) => value !== undefined)),
 }));
 const className = computed(() => getInputClassName({ size: props.size }));
+const labelClass = computed(() => getInputLabelClassName({ hidden: props.hideLabel }));
 
 function onInput(event: Event) {
   emit('update:modelValue', (event.target as HTMLInputElement).value);
@@ -37,7 +40,7 @@ function onInput(event: Event) {
 
 <template>
   <div class="eds-input-field">
-    <label class="eds-input-label" :for="id">{{ label }}</label>
+    <label :class="labelClass" :for="id">{{ label }}</label>
     <input :class="className" v-bind="inputAttrs" :value="modelValue" @input="onInput" />
     <p v-if="a11y.showError" :id="a11y.errorId" class="eds-input-error">{{ errorMessage }}</p>
     <p v-else-if="a11y.showHelp" :id="a11y.helpId" class="eds-input-help">{{ helperText }}</p>
