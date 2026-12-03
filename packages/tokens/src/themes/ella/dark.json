@@ -243,11 +243,11 @@
     "card": {
       "sm": {
         "$type": "shadow",
-        "$value": "{shadow.sm}"
+        "$value": "{shadow.smDark}"
       },
       "md": {
         "$type": "shadow",
-        "$value": "{shadow.md}"
+        "$value": "{shadow.mdDark}"
       }
     }
   }

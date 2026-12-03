@@ -402,6 +402,26 @@
         "blur": "12px",
         "spread": "0px"
       }
+    },
+    "smDark": {
+      "$type": "shadow",
+      "$value": {
+        "color": "#00000066",
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "3px",
+        "spread": "0px"
+      }
+    },
+    "mdDark": {
+      "$type": "shadow",
+      "$value": {
+        "color": "#00000099",
+        "offsetX": "0px",
+        "offsetY": "6px",
+        "blur": "16px",
+        "spread": "0px"
+      }
     }
   },
   "motion": {
