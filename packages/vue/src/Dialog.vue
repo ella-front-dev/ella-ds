@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { FOCUSABLE_SELECTOR, getDialogA11y, getDialogClassName, getNextFocusIndex } from '@ella-ds/core';
 import Overlay from './Overlay.vue';
 import type { ControlSize } from './types';
@@ -41,6 +41,11 @@ watch(
   // 처음부터 열린 채로 그려져도 포커스를 옮긴다 (서버 렌더링에서는 document가 없어 건너뛴다)
   { flush: 'post', immediate: typeof document !== 'undefined' },
 );
+
+// 열린 채로 화면에서 사라져도(라우트 이동 등) 열기 전 위치로 돌려준다 (React의 effect 정리와 같게)
+onBeforeUnmount(() => {
+  if (props.open) previous?.focus?.();
+});
 
 // Tab이 대화상자 밖으로 나가지 않게 가둔다
 function onKeyDown(event: KeyboardEvent) {

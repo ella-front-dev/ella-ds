@@ -100,6 +100,19 @@ describe('EdsColorModeToggle', () => {
     vi.restoreAllMocks();
   });
 
+  it('처음 쓴 컴포넌트가 사라져도 이후 변경이 html에 반영된다', async () => {
+    stubSystem(false);
+    const { Toggle, mount } = await load();
+    const first = mount(Toggle);
+    await tick();
+    first.unmount();
+    const second = mount(Toggle);
+    await tick();
+    await second.trigger('click');
+    await tick();
+    expect(mode()).toBe('dark');
+  });
+
   it('두 토글은 같은 상태를 본다', async () => {
     stubSystem(false);
     const { Toggle, mount } = await load();

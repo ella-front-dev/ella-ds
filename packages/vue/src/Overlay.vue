@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, watch } from 'vue';
 import { getOverlayClassName, isDismissKey } from '@ella-ds/core';
-import { lockScroll, unlockScroll } from './scrollLock';
+import { isTopOverlay, lockScroll, popOverlay, pushOverlay, unlockScroll } from './scrollLock';
 
 const props = withDefaults(
   defineProps<{
@@ -19,20 +19,21 @@ const emit = defineEmits<{ close: [] }>();
 
 const className = computed(() => getOverlayClassName({ scrim: props.scrim }));
 
-let active = false;
+let token: symbol | null = null;
 function onKeyDown(event: KeyboardEvent) {
-  if (isDismissKey(event.key) && !props.persistent) emit('close');
+  if (isDismissKey(event.key) && token && isTopOverlay(token) && !props.persistent) emit('close');
 }
 function activate() {
-  if (active) return;
-  active = true;
+  if (token) return;
+  token = pushOverlay();
   lockScroll();
   document.addEventListener('keydown', onKeyDown);
 }
 function deactivate() {
-  if (!active) return;
-  active = false;
+  if (!token) return;
   document.removeEventListener('keydown', onKeyDown);
+  popOverlay(token);
+  token = null;
   unlockScroll();
 }
 

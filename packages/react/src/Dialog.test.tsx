@@ -91,6 +91,32 @@ describe('Dialog', () => {
     document.body.style.overflow = '';
   });
 
+  it('겹쳐 열린 대화상자에서 Esc는 맨 위 것만 닫는다', () => {
+    const outer = vi.fn();
+    const inner = vi.fn();
+    render(
+      <>
+        <Dialog open title="바깥" onClose={outer}>바깥</Dialog>
+        <Dialog open title="안쪽" onClose={inner}>안쪽</Dialog>
+      </>,
+    );
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(inner).toHaveBeenCalledTimes(1);
+    expect(outer).not.toHaveBeenCalled();
+  });
+
+  it('부모가 다시 렌더링되어도 스크롤 잠금을 풀었다 다시 걸지 않는다', () => {
+    document.body.style.overflow = 'auto';
+    const { rerender } = render(<Dialog open title="t" onClose={() => {}}>x</Dialog>);
+    const spy = vi.spyOn(document.body.style, 'overflow', 'set');
+    rerender(<Dialog open title="t" onClose={() => {}}>x</Dialog>);
+    rerender(<Dialog open title="t" onClose={() => {}}>x</Dialog>);
+    expect(spy).not.toHaveBeenCalled();
+    spy.mockRestore();
+    rerender(<Dialog open={false} title="t">x</Dialog>);
+    document.body.style.overflow = '';
+  });
+
   it('axe 위반이 없다', async () => {
     render(
       <Dialog open title="제목" description="설명" footer={<button>확인</button>}>

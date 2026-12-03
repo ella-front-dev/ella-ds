@@ -90,6 +90,29 @@ describe('EdsDialog', () => {
     expect(document.body.style.overflow).toBe('auto');
   });
 
+  it('겹쳐 열린 대화상자에서 Esc는 맨 위 것만 닫는다', async () => {
+    const outer = open({ open: true, title: '바깥' }, { default: '바깥' });
+    await tick();
+    const inner = open({ open: true, title: '안쪽' }, { default: '안쪽' });
+    await tick();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(inner.emitted('close')).toHaveLength(1);
+    expect(outer.emitted('close')).toBeUndefined();
+  });
+
+  it('열린 채로 사라져도 열기 전 요소로 포커스를 돌려준다', async () => {
+    const trigger = document.createElement('button');
+    document.body.appendChild(trigger);
+    trigger.focus();
+    const w = open({ open: false, title: 't' }, { default: '<input aria-label="이름" />' });
+    await w.setProps({ open: true });
+    await tick();
+    expect(document.activeElement).toBe(q('input'));
+    w.unmount();
+    expect(document.activeElement).toBe(trigger);
+    trigger.remove();
+  });
+
   it('axe 위반이 없다', async () => {
     open({ open: true, title: '제목', description: '설명' }, { default: '<label>이름 <input /></label>', footer: '<button>확인</button>' });
     await tick();

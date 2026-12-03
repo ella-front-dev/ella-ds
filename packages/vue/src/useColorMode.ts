@@ -1,4 +1,4 @@
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, effectScope, onMounted, ref, watch } from 'vue';
 import {
   COLOR_MODE_ATTRIBUTE,
   COLOR_MODE_STORAGE_KEY,
@@ -39,10 +39,13 @@ function start() {
   window.addEventListener('storage', (event) => {
     if (event.key === COLOR_MODE_STORAGE_KEY) mode.value = readStored();
   });
-  watch(
-    [mode, systemDark],
-    () => document.documentElement.setAttribute(COLOR_MODE_ATTRIBUTE, resolveColorMode(mode.value, systemDark.value)),
-    { immediate: true },
+  // 이 상태는 앱 전체가 공유하므로, 처음 시작한 컴포넌트가 사라져도 멈추지 않도록 컴포넌트와 분리된 scope에서 감시한다
+  effectScope(true).run(() =>
+    watch(
+      [mode, systemDark],
+      () => document.documentElement.setAttribute(COLOR_MODE_ATTRIBUTE, resolveColorMode(mode.value, systemDark.value)),
+      { immediate: true },
+    ),
   );
 }
 
