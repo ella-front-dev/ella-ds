@@ -16,7 +16,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc --noEmit && vite build && tsc -p tsconfig.build.json",
+    "build": "tsc --noEmit && vite build && tsc -p tsconfig.build.json && node ../../scripts/check-use-client.mjs",
     "test": "vitest run"
   },
   "peerDependencies": {
