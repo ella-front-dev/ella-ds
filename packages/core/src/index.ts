@@ -19,3 +19,10 @@ export {
   toggleColorMode,
 } from './mode';
 export type { ColorMode, ResolvedColorMode } from './mode';
+export { getIconClassName, getIconAttrs } from './icon';
+export type { IconOptions } from './icon';
+export { getSpinnerClassName, getSpinnerAttrs } from './spinner';
+export type { SpinnerOptions } from './spinner';
+export { getTextareaClassName } from './textarea';
+export { getListClassName, getListItemClassName, getListItemLinkAttrs } from './list';
+export type { ListItemOptions } from './list';

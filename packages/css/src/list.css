@@ -1,0 +1,60 @@
+/* semantic 변수(--eds-*)만 참조한다. primitive·색 값 직접 사용 금지 */
+@layer eds.components {
+  .eds-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--eds-font-family-base);
+    color: var(--eds-color-text-primary);
+  }
+  .eds-list--divided > .eds-list-item + .eds-list-item {
+    border-top: 1px solid var(--eds-color-border-default);
+  }
+
+  .eds-list-item {
+    display: block;
+  }
+  .eds-list-item__content {
+    display: flex;
+    align-items: center;
+    gap: var(--eds-size-control-md-padding-x);
+    box-sizing: border-box;
+    padding: var(--eds-size-control-md-padding-y) var(--eds-size-control-md-padding-x);
+    color: inherit;
+    font-size: var(--eds-size-control-md-font-size);
+    text-decoration: none;
+  }
+  .eds-list-item__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .eds-list-item__subtitle {
+    color: var(--eds-color-text-secondary);
+    font-size: var(--eds-size-control-sm-font-size);
+  }
+  .eds-list-item__prefix,
+  .eds-list-item__suffix {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
+  /* 링크 항목 */
+  .eds-list-item--interactive > .eds-list-item__content:hover {
+    background-color: var(--eds-color-bg-subtle);
+  }
+  .eds-list-item--interactive > .eds-list-item__content:focus-visible {
+    outline: 2px solid var(--eds-color-border-focus);
+    outline-offset: -2px;
+  }
+  .eds-list-item--active > .eds-list-item__content {
+    background-color: var(--eds-color-bg-subtle);
+    font-weight: 600;
+  }
+  .eds-list-item--disabled > .eds-list-item__content {
+    color: var(--eds-color-text-disabled);
+    cursor: not-allowed;
+  }
+}

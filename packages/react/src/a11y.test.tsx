@@ -6,7 +6,11 @@ import { Badge } from './Badge';
 import { Button } from './Button';
 import { Card } from './Card';
 import { ColorModeToggle } from './ColorModeToggle';
+import { Icon } from './Icon';
 import { Input } from './Input';
+import { List, ListItem } from './List';
+import { Spinner } from './Spinner';
+import { Textarea } from './Textarea';
 import { Skeleton } from './Skeleton';
 
 // jsdom은 레이아웃·색을 계산하지 못해 color-contrast는 끈다. 대비는 토큰 단계에서 따로 검증한다
@@ -52,6 +56,24 @@ describe('axe 위반 0', () => {
       expect(await violations(<Skeleton variant={variant} />)).toEqual([]);
     }
     expect(await violations(<Skeleton animated={false} width={100} height={20} />)).toEqual([]);
+  });
+
+  it('Icon·Spinner·Textarea·List', async () => {
+    expect(await violations(<Icon><svg /></Icon>)).toEqual([]);
+    expect(await violations(<Icon label="닫기"><svg /></Icon>)).toEqual([]);
+    expect(await violations(<Spinner />)).toEqual([]);
+    expect(await violations(<Textarea label="메모" />)).toEqual([]);
+    expect(await violations(<Textarea label="메모" hideLabel helperText="도움말" />)).toEqual([]);
+    expect(await violations(<Textarea label="메모" errorMessage="오류" />)).toEqual([]);
+    expect(
+      await violations(
+        <List divided aria-label="목록">
+          <ListItem>하나</ListItem>
+          <ListItem href="/a" active subtitle="설명">링크</ListItem>
+          <ListItem href="/b" disabled>막힘</ListItem>
+        </List>,
+      ),
+    ).toEqual([]);
   });
 
   it('ColorModeToggle', async () => {

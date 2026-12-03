@@ -1,6 +1,6 @@
 // ADR-0001: Vue와 React 래퍼가 같은 입력에서 같은 HTML(태그·클래스·속성·텍스트 구조)을 내는지 비교한다.
 // 래퍼가 두 벌이라 규칙이 어긋나기 쉬운 곳을 테스트로 묶어 둔다.
-import { EdsBadge, EdsButton, EdsCard, EdsColorModeToggle, EdsInput, EdsSkeleton } from '@ella-ds/vue';
+import { EdsBadge, EdsButton, EdsCard, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsSkeleton, EdsSpinner, EdsTextarea } from '@ella-ds/vue';
 import type { Component } from 'vue';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
@@ -11,7 +11,11 @@ import { Badge } from './Badge';
 import { Button } from './Button';
 import { Card } from './Card';
 import { ColorModeToggle } from './ColorModeToggle';
+import { Icon } from './Icon';
 import { Input } from './Input';
+import { List, ListItem } from './List';
+import { Spinner } from './Spinner';
+import { Textarea } from './Textarea';
 import { Skeleton } from './Skeleton';
 
 // style은 표기만 다르다 (Vue SSR은 값 끝에 ;를 붙이고, 값이 없으면 style=""를 내보낸다). 선언만 뽑아 비교한다
@@ -68,6 +72,44 @@ describe('Vue·React 출력 동일성', () => {
   it('ColorModeToggle 첫 렌더 (서버·저장값 없음: 라이트, 안 눌림)', async () => {
     expect(reactHtml(<ColorModeToggle />)).toBe(await vueHtml(EdsColorModeToggle, {}));
     expect(reactHtml(<ColorModeToggle label="테마" />)).toBe(await vueHtml(EdsColorModeToggle, { label: '테마' }));
+  });
+
+  it('Icon 장식·label·size', async () => {
+    expect(reactHtml(<Icon>가</Icon>)).toBe(await vueHtml(EdsIcon, {}, '가'));
+    expect(reactHtml(<Icon label="닫기" size="lg">가</Icon>)).toBe(await vueHtml(EdsIcon, { label: '닫기', size: 'lg' }, '가'));
+  });
+
+  it('Spinner 기본·label·size', async () => {
+    expect(reactHtml(<Spinner />)).toBe(await vueHtml(EdsSpinner, {}));
+    expect(reactHtml(<Spinner label="저장 중" size="sm" />)).toBe(await vueHtml(EdsSpinner, { label: '저장 중', size: 'sm' }));
+  });
+
+  it('Textarea 기본·도움말·에러·hideLabel·rows', async () => {
+    expect(reactHtml(<Textarea label="메모" />)).toBe(await vueHtml(EdsTextarea, { label: '메모' }));
+    expect(reactHtml(<Textarea label="메모" helperText="도움말" hideLabel rows={5} />)).toBe(
+      await vueHtml(EdsTextarea, { label: '메모', helperText: '도움말', hideLabel: true, rows: 5 }),
+    );
+    expect(reactHtml(<Textarea label="메모" helperText="도움말" errorMessage="오류" size="sm" />)).toBe(
+      await vueHtml(EdsTextarea, { label: '메모', helperText: '도움말', errorMessage: '오류', size: 'sm' }),
+    );
+  });
+
+  it('ListItem 기본·prefix·suffix·subtitle', async () => {
+    expect(reactHtml(<ListItem>본문</ListItem>)).toBe(await vueHtml(EdsListItem, {}, '본문'));
+    expect(reactHtml(<ListItem subtitle="설명" prefix="P" suffix="S">본문</ListItem>)).toBe(
+      await vueHtml(EdsListItem, { subtitle: '설명' }, '본문', { prefix: 'P', suffix: 'S' }),
+    );
+  });
+
+  it('ListItem 링크·active·disabled', async () => {
+    expect(reactHtml(<ListItem href="/a" active>이동</ListItem>)).toBe(await vueHtml(EdsListItem, { href: '/a', active: true }, '이동'));
+    expect(reactHtml(<ListItem href="/a" disabled>이동</ListItem>)).toBe(await vueHtml(EdsListItem, { href: '/a', disabled: true }, '이동'));
+    expect(reactHtml(<ListItem active>현재</ListItem>)).toBe(await vueHtml(EdsListItem, { active: true }, '현재'));
+  });
+
+  it('List divided', async () => {
+    expect(reactHtml(<List divided />)).toBe(await vueHtml(EdsList, { divided: true }));
+    expect(reactHtml(<List />)).toBe(await vueHtml(EdsList, {}));
   });
 
   it('Badge 기본·variant', async () => {

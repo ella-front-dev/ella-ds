@@ -1,0 +1,8 @@
+/* semantic 변수(--eds-*)만 참조한다. 모양은 input.css의 .eds-input 규칙을 그대로 쓴다 */
+@layer eds.components {
+  .eds-textarea {
+    display: block;
+    min-height: 4.5em;
+    resize: vertical;
+  }
+}

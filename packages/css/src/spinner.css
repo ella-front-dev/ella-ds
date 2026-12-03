@@ -1,0 +1,38 @@
+/* semantic 변수(--eds-*)만 참조한다. primitive·색 값 직접 사용 금지 */
+@layer eds.components {
+  .eds-spinner {
+    display: inline-block;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    border: 2px solid var(--eds-color-border-default);
+    border-top-color: var(--eds-color-action-primary-bg);
+    border-radius: 50%;
+    animation: eds-spinner-rotate var(--eds-motion-duration-spinner) linear infinite;
+  }
+  .eds-spinner--sm {
+    width: 16px;
+    height: 16px;
+  }
+  .eds-spinner--md {
+    width: 24px;
+    height: 24px;
+  }
+  .eds-spinner--lg {
+    width: 40px;
+    height: 40px;
+    border-width: 3px;
+  }
+
+  @keyframes eds-spinner-rotate {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* 움직임을 줄이는 설정이면 천천히 돈다. 멈추면 로딩 중인지 알 수 없어 완전히 끄지는 않는다 */
+  @media (prefers-reduced-motion: reduce) {
+    .eds-spinner {
+      animation-duration: calc(var(--eds-motion-duration-spinner) * 4);
+    }
+  }
+}

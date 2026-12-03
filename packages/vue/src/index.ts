@@ -8,3 +8,8 @@ export { default as EdsInput } from './Input.vue';
 export { default as EdsSkeleton } from './Skeleton.vue';
 export { default as EdsColorModeToggle } from './ColorModeToggle.vue';
 export { colorModeInitScript, useColorMode } from './useColorMode';
+export { default as EdsIcon } from './Icon.vue';
+export { default as EdsList } from './List.vue';
+export { default as EdsListItem } from './ListItem.vue';
+export { default as EdsSpinner } from './Spinner.vue';
+export { default as EdsTextarea } from './Textarea.vue';
