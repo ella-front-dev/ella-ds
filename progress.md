@@ -9,7 +9,7 @@
 
 ## 요약 (5줄 이내)
 - 지금 상태: T1~T40 완료(T28은 ELLAFI 2차까지, 아래 완료 항목). 토큰(primitive 86개 + 계약 52개), 테마 2개(ella, teal), 컴포넌트 15종(Button·Input·Textarea·Select·Badge·Card·Skeleton·Icon·Spinner·List/ListItem·Pagination·Overlay·Dialog·Form·App + ColorModeToggle·useColorMode)이 core·css·Vue·React에 있고 axe·Vue↔React 동일성(포털 제외) 테스트가 있음. 테스트 core 61·vue 114·react 148. origin에는 T40까지 올라가 있고 T41 docs 커밋(810ae15)과 이후 기록 커밋은 로컬
-- 다음에 할 일(2026-12-04 순서 변경, ella-vue-lab 적용 먼저): B trim·counter 추가+ella-vue-lab 버튼 이동을 buttonClassName으로 교체(ADR-0009) → C Checkbox·아이콘 → D App·Vuetify 제거 → E src/ds 교체 → T41(앱에서 못 본 것 중심) → F 배포 방식(T41 뒤: 시각 검토에서 나온 수정을 반영한 뒤 앱이 의존) → ADR 0006+ → reviewer(T35·T36~T39) → CLAUDE.md 구조 설명 갱신 여부 결정
+- 다음에 할 일(2026-12-04): ella-vue-lab 적용 B~E 완료(T43 trim·counter, T44 Checkbox) → T41 화면 미리보기·시각 검토 → F 배포 방식 → ADR 0006+ → reviewer(T35·T36~T39) → CLAUDE.md 구조 설명 갱신 여부 결정
 - 막힌 것·확인할 것: 없음
 
 ## 현재 목표
@@ -50,10 +50,10 @@
 - [ ] T41 화면 미리보기와 시각 검토 (색 대비 수치·테스트는 "기준 통과"만 보장하므로 색감·조화·간격은 눈으로 본다). 방향: 정적 HTML 한 장(`docs/preview.html`, 빌드된 토큰·컴포넌트 CSS만 사용)에 ella·teal × 라이트·다크 전환과 4개 나란히 보기, 컴포넌트 15종을 상태별로(Button 변형·크기·loading·disabled, Input 오류·도움말, Badge 4종, Card, Dialog·Pagination·List 정적 마크업, 색 팔레트·토큰 값). 정적이라 동작(포커스·Esc)은 못 보며 그건 테스트·소비 앱으로 확인. 완료 기준: 4개 조합을 브라우저로 직접 보고, 어색한 곳(대비·간격·테마 간 차이)을 정리해 고치거나 한계로 기록. 선택지: React 앱(동작까지 보지만 파일·의존성 증가), Storybook(ADR-0008의 보류 항목). 배포 방식 결정보다 앞에 둔다 → 2026-12-04 변경: Vue 적용(A~E)을 먼저 하고, 앱 화면에서 못 본 것(teal 테마, 상태별 모음, 4개 조합 나란히)만 T41에서 본다. **T41은 배포 방식(F)보다 앞**이다(배포·병합 전에 DS 값을 고쳐야 앱 의존을 다시 바꾸지 않는다)
 - [ ] DS 배포 방식 결정(git 의존성·private 레지스트리 등)과 ELLAFI·career-hub·ella-vue-lab 의존성 전환 (병합 전 필수, ella-vue-lab의 F 단계. **T41 뒤**)
 - [x] Vue 프로젝트 적용 A 단계(ella-vue-lab `ds-trial`, 2026-12-04): Vuetify가 남은 front·mobile·admin 화면에 Form·Input·Select·Textarea·Button·List·Pagination·Dialog·Overlay·Spinner 적용, lint·테스트·build·브라우저 확인·reviewer. 못 본 것: 다크 모드·공고 수정 경로. 단계 상세는 ella-vue-lab `progress.md`
-- [ ] B. Input·Textarea `trim`·`counter`(+`maxLength`, 카운터는 시각 표시만) 추가: core 형식 함수, css 카운터 줄(오류는 왼쪽·카운터는 오른쪽), vue·react, axe·parity·단위 테스트, design.md·README 갱신. 라우터 링크는 DS 변경 없이 `buttonClassName`+`<router-link>`로 풀고(ella-vue-lab 호출부 교체), 핸들러 주입은 보류, 목록 항목(`JobList`)은 임시 처리 유지([ADR-0009](docs/adr/0009-internal-link-navigation.md), 다시 열 조건 기록). 끝나면 ella-vue-lab의 trim·counter 임시 처리 제거
-- [ ] C. Checkbox 추가, 아이콘 공급 방식 결정(지금은 mdi 폰트, DS Icon은 svg 틀)
-- [ ] D. ella-vue-lab에서 `v-app`을 App으로 교체하고 Vuetify 의존성 제거
-- [ ] E. ella-vue-lab `src/ds/` 중 겹치는 5개(Button·Chip·Dialog·Card·TextField) 교체, Link(4곳)·Menu(3곳) 등 DS 편입 여부 결정(Tabs·Carousel·Tooltip은 소비처 한 곳이라 보류)
+- [x] B. Input·Textarea `trim`·`counter`(+`maxLength`, 카운터는 시각 표시만) 추가: core 형식 함수, css 카운터 줄(오류는 왼쪽·카운터는 오른쪽), vue·react, axe·parity·단위 테스트, design.md·README 갱신. 라우터 링크는 DS 변경 없이 `buttonClassName`+`<router-link>`로 풀고(ella-vue-lab 호출부 교체), 핸들러 주입은 보류, 목록 항목(`JobList`)은 임시 처리 유지([ADR-0009](docs/adr/0009-internal-link-navigation.md), 다시 열 조건 기록). 끝나면 ella-vue-lab의 trim·counter 임시 처리 제거
+- [x] C. Checkbox 추가, 아이콘 공급 방식 결정(지금은 mdi 폰트, DS Icon은 svg 틀) → 결정: 아이콘은 슬롯 svg, 앱이 `@mdi/js` 사용(T44, ella-vue-lab AppIcon)
+- [x] D. ella-vue-lab에서 `v-app`을 App으로 교체하고 Vuetify 의존성 제거
+- [x] E. ella-vue-lab `src/ds/` 중 겹치는 5개(Button·Chip·Dialog·Card·TextField) 교체, Link(4곳)·Menu(3곳) 등 DS 편입 여부 결정(Tabs·Carousel·Tooltip은 소비처 한 곳이라 보류)
 - [ ] reviewer 검토: T35 App, T36~T39(색 대비 쌍 목록 누락, /server 진입점). 설명 체크 Q&A도 T36~T40 묶음이 남음
 - [ ] 모든 작업 후 공개용 `docs/design.md` 최종 갱신 (현재 구현 기준 초안은 T37에서 작성함)
 - [ ] ADR 0006 이후: SSR 테마·빌드/배포·RSC 경계 등 기능 구현 때 작성 (0002~0005는 작성함)
