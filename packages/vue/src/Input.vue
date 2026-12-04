@@ -47,7 +47,7 @@ const inputAttrs = computed(() => ({
   ...Object.fromEntries(Object.entries(a11y.value.input).filter(([, value]) => value !== undefined)),
 }));
 const fieldAttrs = computed(() => (props.maxLength === undefined ? inputAttrs.value : { ...inputAttrs.value, maxlength: props.maxLength }));
-const counterText = computed(() => getCounterText(props.modelValue.length, props.maxLength));
+const counterText = computed(() => getCounterText((props.modelValue ?? '').length, props.maxLength));
 const className = computed(() => getInputClassName({ size: props.size }));
 const labelClass = computed(() => getInputLabelClassName({ hidden: props.hideLabel }));
 

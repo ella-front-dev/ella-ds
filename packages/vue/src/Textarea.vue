@@ -45,7 +45,7 @@ const textareaAttrs = computed(() => ({
   ...Object.fromEntries(Object.entries(a11y.value.input).filter(([, value]) => value !== undefined)),
 }));
 const fieldAttrs = computed(() => (props.maxLength === undefined ? textareaAttrs.value : { ...textareaAttrs.value, maxlength: props.maxLength }));
-const counterText = computed(() => getCounterText(props.modelValue.length, props.maxLength));
+const counterText = computed(() => getCounterText((props.modelValue ?? '').length, props.maxLength));
 const className = computed(() => getTextareaClassName({ size: props.size }));
 const labelClass = computed(() => getInputLabelClassName({ hidden: props.hideLabel }));
 
