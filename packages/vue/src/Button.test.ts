@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import Button from './Button.vue';
 
 describe('Button', () => {
@@ -81,7 +81,7 @@ describe('Button', () => {
   });
 
   it('iconOnly는 정사각형 클래스를 붙인다', () => {
-    expect(mount(Button, { props: { iconOnly: true }, attrs: { 'aria-label': '닫기' } }).classes()).toContain('eds-button--icon');
+    expect(mount(Button, { props: { iconOnly: true, 'aria-label': '닫기' } }).classes()).toContain('eds-button--icon');
   });
 
   describe('href가 있으면 <a>', () => {
@@ -127,4 +127,66 @@ describe('Button', () => {
   });
 
   // Enter·Space 활성화는 브라우저가 click 이벤트로 바꿔 준다. jsdom은 이 변환을 하지 않아 click으로 대신 검증한다
+});
+
+describe('Button iconOnly 접근 가능한 이름', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+  });
+
+  it('프로덕션(NODE_ENV=production)에서는 경고하지 않는다', () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    // @ts-expect-error 이름 없는 iconOnly
+    mount(Button, { props: { iconOnly: true } });
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('이름이 없으면 개발 모드 경고를 낸다', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    // @ts-expect-error iconOnly는 aria-label 또는 aria-labelledby가 필수다
+    mount(Button, { props: { iconOnly: true } });
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(String(warn.mock.calls[0]?.[0])).toContain('aria-label');
+  });
+
+  it('빈 aria-label도 이름이 없는 것으로 본다', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    mount(Button, { props: { iconOnly: true, 'aria-label': '' } });
+    expect(warn).toHaveBeenCalledTimes(1);
+  });
+
+  it('aria-label 또는 aria-labelledby가 있으면 경고하지 않는다', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    mount(Button, { props: { iconOnly: true, 'aria-label': '닫기' } });
+    mount(Button, { props: { iconOnly: true, 'aria-labelledby': 't' } });
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('iconOnly가 아니면 경고하지 않는다', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    mount(Button);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('링크 iconOnly도 같은 규칙이다', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    // @ts-expect-error 링크도 이름이 필수다
+    mount(Button, { props: { href: '/a', iconOnly: true } });
+    expect(warn).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('Button href 빈 문자열 경계', () => {
+  it('href=""도 링크(<a>)로 그린다', () => {
+    const w = mount(Button, { props: { href: '' }, slots: { default: '홈' } });
+    expect(w.element.tagName).toBe('A');
+    expect(w.attributes('href')).toBe('');
+  });
+
+  it('href=""여도 loading·disabled면 href를 뺀다', () => {
+    expect(mount(Button, { props: { href: '', loading: true } }).attributes('href')).toBeUndefined();
+    expect(mount(Button, { props: { href: '', disabled: true } }).attributes('href')).toBeUndefined();
+  });
 });

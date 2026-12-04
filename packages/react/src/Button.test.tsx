@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Button } from './Button';
 
 describe('Button', () => {
@@ -188,5 +188,68 @@ describe('Button', () => {
       fireEvent.click(screen.getByRole('link'));
       expect(onClick).toHaveBeenCalledTimes(1);
     });
+  });
+});
+
+describe('Button iconOnly 접근 가능한 이름', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+  });
+
+  it('프로덕션(NODE_ENV=production)에서는 경고하지 않는다', () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    // @ts-expect-error 이름 없는 iconOnly
+    render(<Button iconOnly />);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('이름이 없으면 개발 모드 경고를 낸다', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    // @ts-expect-error iconOnly는 aria-label 또는 aria-labelledby가 필수다
+    render(<Button iconOnly />);
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(String(warn.mock.calls[0]?.[0])).toContain('aria-label');
+  });
+
+  it('빈 aria-label도 이름이 없는 것으로 본다', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    render(<Button iconOnly aria-label="" />);
+    expect(warn).toHaveBeenCalledTimes(1);
+  });
+
+  it('aria-label 또는 aria-labelledby가 있으면 경고하지 않는다', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    render(<><Button iconOnly aria-label="닫기" /><Button iconOnly aria-labelledby="t" /></>);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('iconOnly가 아니면 이름이 없어도 경고하지 않는다', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    render(<Button>저장</Button>);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('링크 iconOnly도 같은 규칙이다', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    // @ts-expect-error 링크도 이름이 필수다
+    render(<Button href="/a" iconOnly />);
+    expect(warn).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('Button href 빈 문자열 경계', () => {
+  it('href=""도 링크(<a>)로 그린다', () => {
+    render(<Button href="">홈</Button>);
+    const link = screen.getByText('홈');
+    expect(link.tagName).toBe('A');
+    expect(link.getAttribute('href')).toBe('');
+  });
+
+  it('href=""여도 loading·disabled면 href를 뺀다', () => {
+    render(<><Button href="" loading>a</Button><Button href="" disabled>b</Button></>);
+    expect(screen.getByText('a').hasAttribute('href')).toBe(false);
+    expect(screen.getByText('b').hasAttribute('href')).toBe(false);
   });
 });

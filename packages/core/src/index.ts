@@ -1,5 +1,5 @@
 export type { BadgeVariant, ButtonVariant, CardShadow, ControlSize, SkeletonVariant } from './types';
-export { getButtonClassName, getButtonAttrs, getButtonLinkAttrs, isButtonBlocked } from './button';
+export { getButtonClassName, getButtonAttrs, getButtonLinkAttrs, isButtonBlocked, hasAccessibleName, ICON_ONLY_NAME_WARNING } from './button';
 export type { ButtonOptions, ButtonState, ButtonLinkState } from './button';
 export { getBadgeClassName } from './badge';
 export type { BadgeOptions } from './badge';

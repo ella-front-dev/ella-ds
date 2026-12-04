@@ -11,6 +11,7 @@
 6. 측정 목표
 7. 품질 관문 (CI)
 8. 저장소 구조
+9. 실제 적용에서 배운 것
 
 ## 1. 목표와 비목표
 
@@ -74,6 +75,8 @@ vue/react → 얇은 래퍼                    core의 결과를 렌더링하고
 - 사용자가 `class`/`className`을 붙이면 DS 클래스와 합쳐진다. 버튼 모양의 링크가 필요하면 `href`를 주거나 `buttonClassName`으로 클래스만 받아 자기 `<a>`·`<Link>`에 붙인다.
 - Input·Textarea의 `trim`은 앞뒤 공백을 뺀 값을 내보낸다. Vue는 입력할 때마다 내보내고 화면 값은 입력란을 떠날 때 정리하며, React는 떠날 때만 `onChange`로 정리한다(타이밍 차이는 알려진 한계). `counter`는 도움말 줄 오른쪽에 `n/최대`를 보여준다. 최대는 Vue `maxLength` prop, React 기본 `maxLength` 속성이고, 글자 수는 화면 표시용이라 `aria-hidden`이다.
 - 아이콘은 DS가 아이콘 세트를 싣지 않는다. `Icon`은 크기·접근성만 맡고, 그림(svg)은 슬롯으로 받는다. 앱이 쓰는 아이콘 세트(예: `@mdi/js`의 svg 경로)는 앱이 정한다.
+- `iconOnly` 버튼은 글자가 없으므로 `aria-label` 또는 `aria-labelledby`가 필수다. React는 타입 에러(유니온 타입), Vue는 `vue-tsc`로 검사하는 템플릿에서 타입 에러가 난다. 타입을 우회하거나 타입 검사를 쓰지 않는 JS 앱에서는 개발 모드에서 버튼마다 `console.warn`을 한 번 낸다(React StrictMode 개발 모드에서는 두 번). 앱 번들러가 `process.env.NODE_ENV`를 "production"으로 치환하는 프로덕션 빌드에서는 경고가 나지 않는다(테스트로 확인). 빈 문자열·공백만 있는 이름은 없는 것으로 보며, `aria-labelledby`가 가리키는 id가 실제로 있는지는 검사하지 않는다. 타입 검사는 두 패키지의 `build`(`tsc`·`vue-tsc --noEmit`)가 한다. Vue는 이 두 속성이 props로 선언되어 `$attrs`로 내려가지 않으므로 컴포넌트가 직접 붙인다.
+- `href`를 주면 `<a>`로 그린다. 빈 문자열(`href=""`)도 "준 것"으로 보아 링크로 그린다(현재 페이지로 가는 유효한 링크이고, `href={값 ?? ''}` 같은 코드가 조용히 버튼으로 바뀌지 않게 하려는 것). `loading`·`disabled`로 막히면 빈 문자열이어도 `href`를 뺀다. Vue·React 출력이 같은지 동일성 테스트로 확인한다.
 - 상태 알림은 접근성 속성으로 한다: loading은 `aria-busy`, 오류는 `aria-invalid`와 `aria-describedby`, 토글은 `aria-pressed`, 장식(Skeleton)은 `aria-hidden`.
 
 **프레임워크별로 의도적으로 다른 것**
@@ -130,3 +133,26 @@ docs/       이 문서, 공존 가이드, ADR
 ```
 
 **레이어 순서**(공존용): `@layer theme, base, eds.reset, eds.tokens, eds.components, components, utilities;` — 호스트 앱 맨 위에서 한 번 선언하면 import 순서와 무관하게 리셋 → DS → 유틸리티 순으로 고정된다. Tailwind 유틸리티 클래스는 DS 스타일을 덮어쓸 수 있다.
+
+## 9. 실제 적용에서 배운 것
+
+Vue 앱 세 개에서 다른 UI 라이브러리를 걷어내고 이 DS로 바꾸면서 드러난 것들이다. 설계를 처음 정할 때 알지 못했던 부분이라 따로 남긴다.
+
+**적용 중에 DS에 새로 생긴 것**
+- `Checkbox`: 화면마다 "다시 보지 않기" 같은 체크박스가 있어 추가했다.
+- Input·Textarea의 `trim`·`counter`·`maxLength`: 등록 폼의 글자 수 표시와 공백 정리에 필요했다.
+- 아이콘은 DS가 세트를 싣지 않고 슬롯 svg 틀만 준다는 방침(5장).
+- 버튼 모양의 링크는 `buttonClassName`으로 클래스만 받아 앱의 라우터 링크에 붙인다(ADR 0009).
+
+**리셋은 앱이 맡는다 (알려진 한계)**
+- 다른 UI 라이브러리를 빼면 그 라이브러리의 리셋(제목·문단 margin, 목록 점·padding, 폼 요소 `font`)도 같이 사라져 화면이 달라진다. DS는 리셋을 싣지 않는다. 앱이 `@layer eds.reset` 안에 최소한의 리셋을 두면 DS 컴포넌트 스타일(`eds.components`)이 그 위에서 정상적으로 덮는다.
+- 레이어 밖에 쓴 앱 CSS는 DS 레이어 스타일보다 항상 이긴다. 앱 클래스를 `.eds-button`에 겹쳐 쓰면 의도대로 덮어쓸 수 있지만, 실수로 덮는 일도 같은 이유로 생긴다.
+- DS가 기본 리셋을 제공할지는 정하지 않았다.
+
+**알려진 한계**
+- trim 타이밍이 Vue와 React에서 다르다(5장).
+- React의 비제어 입력에서 `counter`는 코드로 값을 바꾸면 글자 수가 낡을 수 있다(제어 입력은 문제없다).
+- ListItem은 클릭 핸들러 주입을 아직 지원하지 않는다(ADR 0008에서 미룸).
+
+**아직 DS에 없는 컴포넌트**
+- 앱에서 직접 만들어 쓰는 것들: Tabs, Carousel, Accordion, Empty(빈 화면), Tooltip, Menu, Link. 다음 후보이며 순서는 정하지 않았다.

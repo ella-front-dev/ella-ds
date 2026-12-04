@@ -9,7 +9,7 @@ describe('buttonClassName', () => {
   });
 
   it('옵션을 주면 EdsButton과 같은 클래스를 낸다', () => {
-    const options = { variant: 'danger', size: 'lg', fullWidth: true, iconOnly: true } as const;
+    const options = { variant: 'danger', size: 'lg', fullWidth: true, iconOnly: true, 'aria-label': '삭제' } as const;
     const w = mount(Button, { props: options });
     expect(buttonClassName(options).split(' ').sort()).toEqual(w.classes().sort());
   });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getButtonAttrs, getButtonClassName, getButtonLinkAttrs, isButtonBlocked } from './button';
+import { getButtonAttrs, getButtonClassName, getButtonLinkAttrs, hasAccessibleName, isButtonBlocked } from './button';
 
 describe('getButtonClassName', () => {
   it('기본값은 primary·md', () => {
@@ -70,5 +70,20 @@ describe('isButtonBlocked', () => {
     expect(isButtonBlocked({ loading: true })).toBe(true);
     expect(isButtonBlocked({ disabled: true })).toBe(true);
     expect(isButtonBlocked()).toBe(false);
+  });
+});
+
+describe('hasAccessibleName', () => {
+  it('aria-label 또는 aria-labelledby가 있으면 true', () => {
+    expect(hasAccessibleName({ 'aria-label': '닫기' })).toBe(true);
+    expect(hasAccessibleName({ 'aria-labelledby': 'title' })).toBe(true);
+  });
+  it('없거나 빈 문자열·공백·문자열이 아니면 false', () => {
+    expect(hasAccessibleName()).toBe(false);
+    expect(hasAccessibleName({})).toBe(false);
+    expect(hasAccessibleName({ 'aria-label': '' })).toBe(false);
+    expect(hasAccessibleName({ 'aria-label': '   ' })).toBe(false);
+    expect(hasAccessibleName({ 'aria-label': undefined })).toBe(false);
+    expect(hasAccessibleName({ 'aria-label': 1 })).toBe(false);
   });
 });

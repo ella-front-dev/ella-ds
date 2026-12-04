@@ -1,26 +1,39 @@
+import { useEffect } from 'react';
 import type { ComponentPropsWithRef, MouseEvent, ReactNode } from 'react';
-import { getButtonAttrs, getButtonClassName, getButtonLinkAttrs, isButtonBlocked } from '@ella-ds/core';
+import { getButtonAttrs, getButtonClassName, getButtonLinkAttrs, hasAccessibleName, ICON_ONLY_NAME_WARNING, isButtonBlocked } from '@ella-ds/core';
+import { devWarn } from './devWarn';
 import type { ButtonVariant, ControlSize } from './types';
 
 interface ButtonBaseProps {
   variant?: ButtonVariant;
   size?: ControlSize;
   fullWidth?: boolean;
-  iconOnly?: boolean;
   loading?: boolean;
   prefix?: ReactNode;
   suffix?: ReactNode;
 }
 
-export interface ButtonProps extends ButtonBaseProps, Omit<ComponentPropsWithRef<'button'>, 'prefix'> {
-  href?: undefined;
-}
+// iconOnly 버튼은 글자가 없으므로 접근 가능한 이름이 필수다 (타입 에러). 우회해도 개발 모드에서 경고한다
+type IconOnlyProps =
+  | { iconOnly?: false }
+  | ({ iconOnly: true } & (
+      | { 'aria-label': string; 'aria-labelledby'?: string }
+      | { 'aria-labelledby': string; 'aria-label'?: string }
+    ));
+
+export type ButtonProps = ButtonBaseProps &
+  Omit<ComponentPropsWithRef<'button'>, 'prefix'> &
+  IconOnlyProps & {
+    href?: undefined;
+  };
 
 // href를 주면 <a>로 그린다. <a>에는 disabled 속성이 없어 직접 받는다. type은 버튼 전용이라 받지 않는다 (Vue와 같게)
-export interface LinkButtonProps extends ButtonBaseProps, Omit<ComponentPropsWithRef<'a'>, 'prefix' | 'type'> {
-  href: string;
-  disabled?: boolean;
-}
+export type LinkButtonProps = ButtonBaseProps &
+  Omit<ComponentPropsWithRef<'a'>, 'prefix' | 'type'> &
+  IconOnlyProps & {
+    href: string;
+    disabled?: boolean;
+  };
 
 export { buttonClassName } from './buttonClassName';
 export type { ButtonClassNameOptions } from './buttonClassName';
@@ -29,6 +42,10 @@ export function Button(props: ButtonProps | LinkButtonProps) {
   const { variant, size, fullWidth, iconOnly, loading, disabled, className, prefix, suffix, children, onClick, href, ...rest } =
     props;
   const isLink = href !== undefined;
+  const named = hasAccessibleName(rest as Record<string, unknown>);
+  useEffect(() => {
+    if (iconOnly && !named) devWarn(ICON_ONLY_NAME_WARNING);
+  }, [iconOnly, named]);
   const state = { loading, disabled };
   const classes = [getButtonClassName({ variant, size, fullWidth, iconOnly }), className].filter(Boolean).join(' ');
   const Tag = (isLink ? 'a' : 'button') as 'button';

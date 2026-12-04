@@ -238,6 +238,12 @@ describe('Vue·React 출력 동일성', () => {
     );
   });
 
+  it("Button href=''(빈 문자열)도 링크로 그리고, 막히면 href를 뺀다", async () => {
+    expect(reactHtml(<Button href="">홈</Button>)).toBe(await vueHtml(EdsButton, { href: '' }, '홈'));
+    expect(reactHtml(<Button href="" loading>홈</Button>)).toBe(await vueHtml(EdsButton, { href: '', loading: true }, '홈'));
+    expect(reactHtml(<Button href="" disabled>홈</Button>)).toBe(await vueHtml(EdsButton, { href: '', disabled: true }, '홈'));
+  });
+
   it('Button type=submit', async () => {
     expect(reactHtml(<Button type="submit">저장</Button>)).toBe(await vueHtml(EdsButton, { type: 'submit' }, '저장'));
   });

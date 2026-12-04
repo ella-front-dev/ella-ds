@@ -61,3 +61,12 @@ export function getButtonLinkAttrs({ href, loading = false, disabled = false }: 
     'aria-busy': loading ? ('true' as const) : undefined,
   };
 }
+
+// iconOnly 버튼은 글자가 없어 접근 가능한 이름을 사용하는 쪽이 줘야 한다 (aria-label 또는 aria-labelledby)
+export function hasAccessibleName(attrs: Record<string, unknown> = {}): boolean {
+  const filled = (v: unknown) => typeof v === 'string' && v.trim() !== '';
+  return filled(attrs['aria-label']) || filled(attrs['aria-labelledby']);
+}
+
+export const ICON_ONLY_NAME_WARNING =
+  '[ella-ds] iconOnly 버튼에는 aria-label 또는 aria-labelledby가 필요합니다. 없으면 스크린리더가 버튼을 읽지 못합니다.';
