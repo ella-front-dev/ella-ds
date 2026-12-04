@@ -24,6 +24,7 @@ export type { IconOptions } from './icon';
 export { getSpinnerClassName, getSpinnerAttrs } from './spinner';
 export type { SpinnerOptions } from './spinner';
 export { getTextareaClassName } from './textarea';
+export { checkboxClassNames } from './checkbox';
 export { getListClassName, getListItemClassName, getListItemLinkAttrs } from './list';
 export type { ListItemOptions } from './list';
 export { FOCUSABLE_SELECTOR, getDialogA11y, getDialogClassName, getNextFocusIndex, getOverlayClassName, isDismissKey } from './overlay';

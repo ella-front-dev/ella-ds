@@ -14,6 +14,7 @@ import Pagination from './Pagination.vue';
 import Select from './Select.vue';
 import Spinner from './Spinner.vue';
 import Textarea from './Textarea.vue';
+import Checkbox from './Checkbox.vue';
 import Skeleton from './Skeleton.vue';
 
 // jsdom은 레이아웃·색을 계산하지 못해 color-contrast는 끈다. 대비는 토큰 단계에서 따로 검증한다
@@ -62,6 +63,8 @@ describe('axe 위반 0', () => {
   });
 
   it('Icon·Spinner·Textarea·List', async () => {
+    expect(await violations(Checkbox, { props: { label: '동의', helperText: '도움말' } })).toEqual([]);
+    expect(await violations(Checkbox, { props: { label: '동의', errorMessage: '오류' } })).toEqual([]);
     expect(await violations(Icon, { slots: { default: '<svg />' } })).toEqual([]);
     expect(await violations(Icon, { props: { label: '닫기' }, slots: { default: '<svg />' } })).toEqual([]);
     expect(await violations(Spinner, {})).toEqual([]);

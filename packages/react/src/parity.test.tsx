@@ -1,6 +1,6 @@
 // ADR-0001: Vue와 React 래퍼가 같은 입력에서 같은 HTML(태그·클래스·속성·텍스트 구조)을 내는지 비교한다.
 // 래퍼가 두 벌이라 규칙이 어긋나기 쉬운 곳을 테스트로 묶어 둔다.
-import { EdsApp, EdsBadge, EdsButton, EdsCard, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSelect, EdsSkeleton, EdsSpinner, EdsTextarea } from '@ella-ds/vue';
+import { EdsApp, EdsBadge, EdsButton, EdsCard, EdsCheckbox, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSelect, EdsSkeleton, EdsSpinner, EdsTextarea } from '@ella-ds/vue';
 import type { Component } from 'vue';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
@@ -19,6 +19,7 @@ import { Pagination } from './Pagination';
 import { Select } from './Select';
 import { Spinner } from './Spinner';
 import { Textarea } from './Textarea';
+import { Checkbox } from './Checkbox';
 import { Skeleton } from './Skeleton';
 
 // style은 표기만 다르다 (Vue SSR은 값 끝에 ;를 붙이고, 값이 없으면 style=""를 내보낸다). 선언만 뽑아 비교한다
@@ -308,5 +309,10 @@ describe('Vue·React 출력 동일성', () => {
     expect(reactHtml(<Textarea label="내용" counter value="" onChange={() => {}} />)).toBe(
       await vueHtml(EdsTextarea, { label: '내용', counter: true }),
     );
+  });
+
+  it('Checkbox 기본·도움말', async () => {
+    expect(reactHtml(<Checkbox label="동의" />)).toBe(await vueHtml(EdsCheckbox, { label: '동의' }));
+    expect(reactHtml(<Checkbox label="동의" helperText="필수" />)).toBe(await vueHtml(EdsCheckbox, { label: '동의', helperText: '필수' }));
   });
 });

@@ -1,0 +1,40 @@
+/* semantic 변수(--eds-*)만 참조한다. primitive·색 값 직접 사용 금지 */
+@layer eds.components {
+  .eds-checkbox-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: var(--eds-font-family-base);
+  }
+
+  .eds-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--eds-color-text-primary);
+    font-size: var(--eds-size-control-md-font-size);
+    cursor: pointer;
+  }
+
+  /* 기본 체크박스를 쓰고 색만 테마 강조색으로 맞춘다 (키보드·스크린리더 동작은 브라우저가 처리) */
+  .eds-checkbox-input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex: none;
+    accent-color: var(--eds-color-action-primary-bg);
+    cursor: inherit;
+  }
+  .eds-checkbox-input:focus-visible {
+    outline: 2px solid var(--eds-color-border-focus);
+    outline-offset: 2px;
+  }
+  .eds-checkbox-input[aria-invalid="true"] {
+    outline: 2px solid var(--eds-color-feedback-danger-border);
+    outline-offset: 1px;
+  }
+  .eds-checkbox:has(.eds-checkbox-input:disabled) {
+    color: var(--eds-color-text-disabled);
+    cursor: not-allowed;
+  }
+}

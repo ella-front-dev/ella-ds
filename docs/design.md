@@ -65,13 +65,14 @@ vue/react → 얇은 래퍼                    core의 결과를 렌더링하고
 
 ## 5. 컴포넌트 API
 
-**목록** (core·css·Vue·React 모두): Button, Input, Textarea, Select, Badge, Card, Skeleton, Icon, Spinner, List/ListItem, Pagination, Overlay, Dialog, Form(+`rules`), App, ColorModeToggle(+`useColorMode`).
+**목록** (core·css·Vue·React 모두): Button, Input, Textarea, Checkbox, Select, Badge, Card, Skeleton, Icon, Spinner, List/ListItem, Pagination, Overlay, Dialog, Form(+`rules`), App, ColorModeToggle(+`useColorMode`).
 
 **공통 규칙**
 - 클래스 접두사 `eds-`, 변형은 `eds-button--primary` 식 BEM.
 - 크기는 `sm | md | lg`, 변형 이름(`primary`, `secondary`, `ghost`, `danger` / 배지 `neutral`, `info`, `success`, `danger`)은 Vue와 React가 같다.
 - 두 프레임워크는 **같은 props 이름과 같은 HTML 출력**을 낸다. Vue↔React 동일성 테스트가 SSR 결과를 정규화해 비교한다(포털을 쓰는 Overlay·Dialog는 제외).
 - 사용자가 `class`/`className`을 붙이면 DS 클래스와 합쳐진다. 버튼 모양의 링크가 필요하면 `href`를 주거나 `buttonClassName`으로 클래스만 받아 자기 `<a>`·`<Link>`에 붙인다.
+- 아이콘은 DS가 아이콘 세트를 싣지 않는다. `Icon`은 크기·접근성만 맡고, 그림(svg)은 슬롯으로 받는다. 앱이 쓰는 아이콘 세트(예: `@mdi/js`의 svg 경로)는 앱이 정한다.
 - 상태 알림은 접근성 속성으로 한다: loading은 `aria-busy`, 오류는 `aria-invalid`와 `aria-describedby`, 토글은 `aria-pressed`, 장식(Skeleton)은 `aria-hidden`.
 
 **프레임워크별로 의도적으로 다른 것**

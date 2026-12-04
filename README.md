@@ -2,7 +2,7 @@
 
 토큰과 테마 계약을 기반으로, 같은 스타일과 API를 Vue 3와 React 19(Next.js 포함)에서 쓰는 디자인 시스템입니다. 런타임 스타일 비용이 없는 순수 CSS와 얇은 프레임워크 어댑터로 구성합니다.
 
-> 개발 단계입니다. 컴포넌트 15종(Button, Input, Textarea, Select, Badge, Card, Skeleton, Icon, Spinner, List, Pagination, Overlay, Dialog, Form, App)과 다크 모드 토글을 Vue·React 양쪽에 구현했습니다. 패키지는 아직 배포하지 않았습니다(`private`). 설계 설명은 [docs/design.md](docs/design.md)에 있습니다.
+> 개발 단계입니다. 컴포넌트 16종(Button, Input, Textarea, Checkbox, Select, Badge, Card, Skeleton, Icon, Spinner, List, Pagination, Overlay, Dialog, Form, App)과 다크 모드 토글을 Vue·React 양쪽에 구현했습니다. 패키지는 아직 배포하지 않았습니다(`private`). 설계 설명은 [docs/design.md](docs/design.md)에 있습니다.
 
 ## 문제 정의
 - 서비스마다 버튼·입력창 스타일을 따로 만들면 테마(브랜드)를 바꿀 때 모든 곳을 고쳐야 한다.

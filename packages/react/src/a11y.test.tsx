@@ -13,6 +13,7 @@ import { Pagination } from './Pagination';
 import { Select } from './Select';
 import { Spinner } from './Spinner';
 import { Textarea } from './Textarea';
+import { Checkbox } from './Checkbox';
 import { Skeleton } from './Skeleton';
 
 // jsdom은 레이아웃·색을 계산하지 못해 color-contrast는 끈다. 대비는 토큰 단계에서 따로 검증한다
@@ -61,6 +62,8 @@ describe('axe 위반 0', () => {
   });
 
   it('Icon·Spinner·Textarea·List', async () => {
+    expect(await violations(<Checkbox label="동의" helperText="도움말" />)).toEqual([]);
+    expect(await violations(<Checkbox label="동의" errorMessage="오류" />)).toEqual([]);
     expect(await violations(<Icon><svg /></Icon>)).toEqual([]);
     expect(await violations(<Icon label="닫기"><svg /></Icon>)).toEqual([]);
     expect(await violations(<Spinner />)).toEqual([]);
