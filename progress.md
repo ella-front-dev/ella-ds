@@ -9,8 +9,8 @@
 
 ## 요약 (5줄 이내)
 - 지금 상태: T1~T40 완료(T28은 ELLAFI 2차까지, 아래 완료 항목). 토큰(primitive 86개 + 계약 52개), 테마 2개(ella, teal), 컴포넌트 15종(Button·Input·Textarea·Select·Badge·Card·Skeleton·Icon·Spinner·List/ListItem·Pagination·Overlay·Dialog·Form·App + ColorModeToggle·useColorMode)이 core·css·Vue·React에 있고 axe·Vue↔React 동일성(포털 제외) 테스트가 있음. 테스트 core 61·vue 114·react 148. origin에는 T40까지 올라가 있고 T41 docs 커밋(810ae15)과 이후 기록 커밋은 로컬
-- 다음에 할 일(2026-12-04): ella-vue-lab 적용 B~E·접근성 수정 완료 → T41 회귀 확인 마무리 → 스타일 정리(상세는 나중에 정함) → F 배포 방식 → G 저장소 공개 전 점검 → H npm 배포 전 점검 → ADR 0006+ → reviewer(T35·T36~T39) → CLAUDE.md 구조 설명 갱신 여부 결정
-- 막힌 것·확인할 것: 없음
+- 다음에 할 일(2026-12-04 마감): ella-vue-lab 적용·접근성 수정(T45)·T41 회귀 확인·G/H 점검(읽기 전용) 완료. 방침 확정: npm 공개(@ella-ds), 저장소는 기록 그대로 공개(C안), 커밋 이메일 noreply 전환. → G 정리(금지어 목록, README 설치 안내) → H 정리(package.json: 0.1.0·private 제거·repository·publishConfig·react-dom peer, 패키지별 README·LICENSE; 계획 먼저 보여주고 승인) → 샘플 앱 브라우저 실행·React 설치 시험·npm org 확인 → 스타일 정리(상세 미정) → ADR 0006 → reviewer(T35·T36~T39) → CLAUDE.md 구조 설명 갱신 여부 결정
+- 막힌 것·확인할 것: GitHub 이메일 비공개 설정(직접), 금지어 목록 단어 정하기(직접), npm org 생성 권한(로그인 필요), 로딩 오버레이와 알림창 겹침 순서(미확인)
 
 ## 현재 목표
 토큰 + 테마 + 계약 검사 위에 Vue·React 컴포넌트를 쌓고, 실제 앱에 적용해 검증하기
