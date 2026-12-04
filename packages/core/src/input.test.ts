@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { getInputA11y, getInputClassName, getInputLabelClassName } from './input';
+import { getCounterText, getInputA11y, getInputClassName, getInputLabelClassName } from './input';
+
+describe('getCounterText', () => {
+  it('최대 글자 수가 있으면 n/max, 없으면 n', () => {
+    expect(getCounterText(3, 100)).toBe('3/100');
+    expect(getCounterText(0, 100)).toBe('0/100');
+    expect(getCounterText(7)).toBe('7');
+  });
+});
 
 describe('getInputLabelClassName', () => {
   it('기본은 보이는 라벨, hidden이면 시각적으로만 숨긴다', () => {

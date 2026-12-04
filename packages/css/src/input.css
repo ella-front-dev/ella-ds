@@ -75,6 +75,20 @@
     cursor: not-allowed;
   }
 
+  /* 도움말·에러(왼쪽)와 글자 수(오른쪽)를 한 줄에 둔다 */
+  .eds-input-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .eds-input-counter {
+    margin: 0 0 0 auto;
+    color: var(--eds-color-text-secondary);
+    font-size: var(--eds-size-control-sm-font-size);
+    font-variant-numeric: tabular-nums;
+  }
+
   .eds-input-help,
   .eds-input-error {
     margin: 0;

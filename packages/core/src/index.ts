@@ -7,7 +7,7 @@ export { getCardClassName } from './card';
 export type { CardOptions } from './card';
 export { getSkeletonClassName, getSkeletonStyle } from './skeleton';
 export type { SkeletonOptions, SkeletonSize } from './skeleton';
-export { getInputClassName, getInputLabelClassName, getInputA11y } from './input';
+export { getInputClassName, getInputLabelClassName, getInputA11y, getCounterText } from './input';
 export type { InputA11yOptions, InputA11y } from './input';
 export {
   COLOR_MODE_ATTRIBUTE,

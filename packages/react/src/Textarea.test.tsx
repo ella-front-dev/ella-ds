@@ -34,4 +34,32 @@ describe('Textarea', () => {
     render(<Textarea label="메모" aria-describedby="outer" />);
     expect(screen.getByLabelText('메모').getAttribute('aria-describedby')).toBe('outer');
   });
+
+  it('counter: 글자 수/최대 글자 수를 aria-hidden으로 보여주고 입력하면 갱신된다', () => {
+    render(<Textarea label="x" counter maxLength={10} />);
+    expect(screen.getByText('0/10').getAttribute('aria-hidden')).toBe('true');
+    fireEvent.change(screen.getByLabelText('x'), { target: { value: 'abcd' } });
+    expect(screen.getByText('4/10')).toBeTruthy();
+  });
+
+  it('counter: 제어 컴포넌트는 value 길이를 센다', () => {
+    render(<Textarea label="x" counter maxLength={5} value="abc" onChange={() => {}} />);
+    expect(screen.getByText('3/5')).toBeTruthy();
+  });
+
+  it('trim: 떠날 때 앞뒤 공백을 지우고 onChange를 부른다', () => {
+    const onChange = vi.fn();
+    render(<Textarea label="x" trim defaultValue="  a b  " onChange={onChange} />);
+    const el = screen.getByLabelText('x') as HTMLInputElement;
+    fireEvent.blur(el);
+    expect(el.value).toBe('a b');
+    expect(onChange).toHaveBeenCalled();
+  });
+
+  it('trim을 안 쓰면 떠나도 값을 바꾸지 않는다', () => {
+    render(<Textarea label="x" defaultValue=" a " />);
+    const el = screen.getByLabelText('x') as HTMLInputElement;
+    fireEvent.blur(el);
+    expect(el.value).toBe(' a ');
+  });
 });

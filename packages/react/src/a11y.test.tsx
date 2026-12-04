@@ -67,6 +67,7 @@ describe('axe 위반 0', () => {
     expect(await violations(<Textarea label="메모" />)).toEqual([]);
     expect(await violations(<Textarea label="메모" hideLabel helperText="도움말" />)).toEqual([]);
     expect(await violations(<Textarea label="메모" errorMessage="오류" />)).toEqual([]);
+    expect(await violations(<Textarea label="메모" counter maxLength={200} helperText="도움말" />)).toEqual([]);
     expect(
       await violations(
         <List divided aria-label="목록">
@@ -96,6 +97,7 @@ describe('axe 위반 0', () => {
 
   it('Input 기본·도움말·에러·disabled', async () => {
     expect(await violations(<Input label="이메일" />)).toEqual([]);
+    expect(await violations(<Input label="제목" counter maxLength={100} trim />)).toEqual([]);
     expect(await violations(<Input label="이메일" helperText="회사 메일" />)).toEqual([]);
     expect(await violations(<Input label="이메일" errorMessage="형식이 올바르지 않습니다" />)).toEqual([]);
     expect(await violations(<Input label="이메일" disabled />)).toEqual([]);

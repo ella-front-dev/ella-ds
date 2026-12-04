@@ -297,4 +297,16 @@ describe('Vue·React 출력 동일성', () => {
   it('비교 방식이 실제로 차이를 잡는지: 다른 variant는 다르게 나온다', async () => {
     expect(reactHtml(<Button variant="ghost">저장</Button>)).not.toBe(await vueHtml(EdsButton, {}, '저장'));
   });
+
+  it('Input counter·도움말·maxLength', async () => {
+    expect(reactHtml(<Input label="제목" helperText="도움말" counter maxLength={100} value="" onChange={() => {}} />)).toBe(
+      await vueHtml(EdsInput, { label: '제목', helperText: '도움말', counter: true, maxLength: 100 }),
+    );
+  });
+
+  it('Textarea counter만', async () => {
+    expect(reactHtml(<Textarea label="내용" counter value="" onChange={() => {}} />)).toBe(
+      await vueHtml(EdsTextarea, { label: '내용', counter: true }),
+    );
+  });
 });

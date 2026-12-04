@@ -9,6 +9,11 @@ export function getInputLabelClassName({ hidden = false }: { hidden?: boolean } 
   return hidden ? 'eds-input-label eds-input-label--hidden' : 'eds-input-label';
 }
 
+// 글자 수 표시. 최대 글자 수가 없으면 현재 글자 수만 보여준다. 화면 표시용이라 스크린리더에는 읽히지 않는다 (aria-hidden)
+export function getCounterText(length: number, max?: number): string {
+  return max === undefined ? String(length) : `${length}/${max}`;
+}
+
 export interface InputA11yOptions {
   id: string;
   helperText?: string;
