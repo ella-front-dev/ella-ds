@@ -72,6 +72,7 @@ vue/react → 얇은 래퍼                    core의 결과를 렌더링하고
 - 크기는 `sm | md | lg`, 변형 이름(`primary`, `secondary`, `ghost`, `danger` / 배지 `neutral`, `info`, `success`, `danger`)은 Vue와 React가 같다.
 - 두 프레임워크는 **같은 props 이름과 같은 HTML 출력**을 낸다. Vue↔React 동일성 테스트가 SSR 결과를 정규화해 비교한다(포털을 쓰는 Overlay·Dialog는 제외).
 - 사용자가 `class`/`className`을 붙이면 DS 클래스와 합쳐진다. 버튼 모양의 링크가 필요하면 `href`를 주거나 `buttonClassName`으로 클래스만 받아 자기 `<a>`·`<Link>`에 붙인다.
+- Input·Textarea의 `trim`은 앞뒤 공백을 뺀 값을 내보낸다. Vue는 입력할 때마다 내보내고 화면 값은 입력란을 떠날 때 정리하며, React는 떠날 때만 `onChange`로 정리한다(타이밍 차이는 알려진 한계). `counter`는 도움말 줄 오른쪽에 `n/최대`를 보여준다. 최대는 Vue `maxLength` prop, React 기본 `maxLength` 속성이고, 글자 수는 화면 표시용이라 `aria-hidden`이다.
 - 아이콘은 DS가 아이콘 세트를 싣지 않는다. `Icon`은 크기·접근성만 맡고, 그림(svg)은 슬롯으로 받는다. 앱이 쓰는 아이콘 세트(예: `@mdi/js`의 svg 경로)는 앱이 정한다.
 - 상태 알림은 접근성 속성으로 한다: loading은 `aria-busy`, 오류는 `aria-invalid`와 `aria-describedby`, 토글은 `aria-pressed`, 장식(Skeleton)은 `aria-hidden`.
 

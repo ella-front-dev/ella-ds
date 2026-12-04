@@ -16,7 +16,7 @@ const props = withDefaults(
     helperText?: string;
     errorMessage?: string;
     size?: ControlSize;
-    // 앞뒤 공백을 뺀 값을 내보낸다. 입력란을 떠날 때 화면의 값도 정리한다
+    // 내보내는 값은 입력할 때마다 앞뒤 공백을 뺀다. 화면에 보이는 값은 입력란을 떠날 때 정리한다 (React는 떠날 때만 onChange로 정리한다)
     trim?: boolean;
     // 입력란 아래 오른쪽에 글자 수를 보여준다 (화면 표시만, 스크린리더에는 읽히지 않는다)
     counter?: boolean;
