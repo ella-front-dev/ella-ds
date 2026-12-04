@@ -9,7 +9,7 @@
 
 ## 요약 (5줄 이내)
 - 지금 상태: T1~T40 완료(T28은 ELLAFI 2차까지, 아래 완료 항목). 토큰(primitive 86개 + 계약 52개), 테마 2개(ella, teal), 컴포넌트 15종(Button·Input·Textarea·Select·Badge·Card·Skeleton·Icon·Spinner·List/ListItem·Pagination·Overlay·Dialog·Form·App + ColorModeToggle·useColorMode)이 core·css·Vue·React에 있고 axe·Vue↔React 동일성(포털 제외) 테스트가 있음. 테스트 core 61·vue 114·react 148. origin에는 T40까지 올라가 있고 T41 docs 커밋(810ae15)과 이후 기록 커밋은 로컬
-- 다음에 할 일(2026-12-04): ella-vue-lab 적용 B~E·접근성 수정 완료 → T41 화면 미리보기·시각 검토 → F 배포 방식 → G 저장소 공개 전 점검 → H npm 배포 전 점검 → ADR 0006+ → reviewer(T35·T36~T39) → CLAUDE.md 구조 설명 갱신 여부 결정
+- 다음에 할 일(2026-12-04): ella-vue-lab 적용 B~E·접근성 수정 완료 → T41 회귀 확인 마무리 → 스타일 정리(상세는 나중에 정함) → F 배포 방식 → G 저장소 공개 전 점검 → H npm 배포 전 점검 → ADR 0006+ → reviewer(T35·T36~T39) → CLAUDE.md 구조 설명 갱신 여부 결정
 - 막힌 것·확인할 것: 없음
 
 ## 현재 목표
@@ -49,6 +49,7 @@
 - [x] 색 대비 자동 검사: `scripts/check-contrast.mjs`가 tokens 빌드에서 글자 4.5:1·UI 경계/포커스 링 3:1을 4개 테마·모드 조합(76쌍)으로 계산한다. 글자·배경 짝 목록은 스크립트 안에서 관리(컴포넌트가 새 색 짝을 쓰면 추가 필요). 첫 실행에서 목록 항목의 bg.subtle 위 보조 글자(3.77~4.01)·포커스 링(2.9)이 미달이라 list.css를 고침. text.disabled는 기준 제외라 검사하지 않음
 - [x] 접근성 수정(T45): iconOnly 버튼에 aria-label·aria-labelledby가 없으면 타입 에러(React 유니온 타입, Vue vue-tsc 템플릿 검사) + 개발 모드 경고(core `hasAccessibleName`, 래퍼 `devWarn`), `href=""`는 링크로 그리고 막히면 href를 뺀다(Vue·React 동일성 테스트). design.md 5장 규칙과 9장 "실제 적용에서 배운 것" 추가. core 65·Vue 138·React 170 통과
 - [ ] T41 화면 미리보기와 시각 검토 (색 대비 수치·테스트는 "기준 통과"만 보장하므로 색감·조화·간격은 눈으로 본다). 방향: 정적 HTML 한 장(`docs/preview.html`, 빌드된 토큰·컴포넌트 CSS만 사용)에 ella·teal × 라이트·다크 전환과 4개 나란히 보기, 컴포넌트 15종을 상태별로(Button 변형·크기·loading·disabled, Input 오류·도움말, Badge 4종, Card, Dialog·Pagination·List 정적 마크업, 색 팔레트·토큰 값). 정적이라 동작(포커스·Esc)은 못 보며 그건 테스트·소비 앱으로 확인. 완료 기준: 4개 조합을 브라우저로 직접 보고, 어색한 곳(대비·간격·테마 간 차이)을 정리해 고치거나 한계로 기록. 선택지: React 앱(동작까지 보지만 파일·의존성 증가), Storybook(ADR-0008의 보류 항목). 배포 방식 결정보다 앞에 둔다 → 2026-12-04 변경: Vue 적용(A~E)을 먼저 하고, 앱 화면에서 못 본 것(teal 테마, 상태별 모음, 4개 조합 나란히)만 T41에서 본다. **T41은 배포 방식(F)보다 앞**이다(배포·병합 전에 DS 값을 고쳐야 앱 의존을 다시 바꾸지 않는다)
+- [ ] 스타일 정리 (상세는 나중에 정한다. F보다 앞: 배포 뒤에 테마 값을 바꾸면 버전이 갈린다)
 - [ ] DS 배포 방식 결정(git 의존성·private 레지스트리 등)과 ELLAFI·career-hub·ella-vue-lab 의존성 전환 (병합 전 필수, ella-vue-lab의 F 단계. **T41 뒤**)
 - [ ] G. 저장소 공개 전 점검(하나씩 점검해 표로 보고, 문제가 있으면 고치기 전에 먼저 알림): git 기록 전체의 민감한 내용(progress.md 예전 버전, `.notes/` 커밋 여부, 회사명·내부 용어·개인 일정·면접 관련 문구, `git log -p`·`git grep`; 기록에 남아 있으면 지우지 말고 알린 뒤 공개용 저장소를 새로 만들지 함께 결정), README 첫 화면(무엇인지·설치·사용 예·테마 전환), CI 녹색, LICENSE
 - [ ] H. npm 배포 전 점검(표로 보고, 문제는 먼저 알림): 각 package.json의 name·version 0.1.0·license·repository·files(dist만)·exports·types·sideEffects·publishConfig.access public·peerDependencies(vue·react 범위), `workspace:*`가 배포 시 실제 버전으로 바뀌는지, `pnpm -r build` 뒤 패키지마다 `npm pack --dry-run`으로 소스·테스트·`.notes`가 안 들어가는지, 샘플 Vue 앱에 `.tgz`로 설치해 빌드·실행, npm에서 `@ella-ds` 이름(org) 사용 가능 여부. F(배포 방식 결정)와 함께 본다
