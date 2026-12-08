@@ -23,6 +23,19 @@ docs/       설계 문서(design.md), 공존 가이드, 결정 기록(adr/)
 
 흐름: `tokens`가 테마 CSS 변수(`--eds-*`)를 만들고, `css`가 그 변수만 써서 모양을 정하며, `core`가 어떤 상태에 어떤 클래스·aria를 붙일지 정하고, `vue`·`react`가 그 결과를 렌더링한다.
 
+## 설치
+> 아직 npm에 배포하지 않았다. 아래는 `@ella-ds`로 배포한 뒤의 설치 방법이다.
+
+토큰·CSS는 공통이고, 쓰는 프레임워크의 래퍼 하나만 더 설치한다. `core`는 배포하지 않으며 래퍼 번들에 들어 있다.
+```bash
+# Vue 3 (vue ^3.3.4 필요)
+pnpm add @ella-ds/tokens @ella-ds/css @ella-ds/vue
+
+# React 19 / Next.js (react ^19 필요)
+pnpm add @ella-ds/tokens @ella-ds/css @ella-ds/react
+```
+npm이나 yarn으로도 설치할 수 있다. 이 저장소를 개발할 때만 pnpm을 쓴다. 설치한 뒤 [사용](#사용)처럼 테마 CSS와 컴포넌트 CSS를 한 번씩 import한다. Tailwind·Vuetify와 같이 쓰면 레이어 순서를 먼저 정해야 한다([공존 가이드](docs/coexistence.md)).
+
 ## 사용
 ```html
 <html data-theme="teal"> <!-- 다크: data-mode="dark" -->
