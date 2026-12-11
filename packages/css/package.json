@@ -1,7 +1,15 @@
 {
   "name": "@ella-ds/css",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
+  "description": "ella-ds 컴포넌트 CSS (@layer eds.components, semantic 토큰만 참조)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ella-front-dev/ella-ds.git",
+    "directory": "packages/css"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "src"
   ],

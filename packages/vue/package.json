@@ -1,14 +1,22 @@
 {
   "name": "@ella-ds/vue",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
+  "description": "ella-ds Vue 3 컴포넌트",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ella-front-dev/ella-ds.git",
+    "directory": "packages/vue"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "dist/index.js",
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "vue-tsc --noEmit && vite build && vue-tsc -p tsconfig.build.json",
+    "build": "vue-tsc --noEmit && vite build && vue-tsc -p tsconfig.build.json && tsc -p ../core/tsconfig.types.json --outDir dist/types/_core && node ../../scripts/bundle-core-types.mjs",
     "test": "vitest run"
   },
   "peerDependencies": {

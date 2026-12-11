@@ -2,12 +2,12 @@
 
 토큰과 테마 계약을 기반으로, 같은 스타일과 API를 Vue 3와 React 19(Next.js 포함)에서 쓰는 디자인 시스템입니다. 런타임 스타일 비용이 없는 순수 CSS와 얇은 프레임워크 어댑터로 구성합니다.
 
-> 개발 단계입니다. 컴포넌트 16종(Button, Input, Textarea, Checkbox, Select, Badge, Card, Skeleton, Icon, Spinner, List, Pagination, Overlay, Dialog, Form, App)과 다크 모드 토글을 Vue·React 양쪽에 구현했습니다. 패키지는 아직 배포하지 않았습니다(`private`). 설계 설명은 [docs/design.md](docs/design.md)에 있습니다.
+> 개발 단계입니다. 컴포넌트 16종(Button, Input, Textarea, Checkbox, Select, Badge, Card, Skeleton, Icon, Spinner, List, Pagination, Overlay, Dialog, Form, App)과 다크 모드 토글을 Vue·React 양쪽에 구현했습니다. 패키지는 npm 배포를 준비하고 있습니다(0.1.0, 아직 배포 전). 설계 설명은 [docs/design.md](docs/design.md)에 있습니다.
 
 ## 문제 정의
 - 서비스마다 버튼·입력창 스타일을 따로 만들면 테마(브랜드)를 바꿀 때 모든 곳을 고쳐야 한다.
 - 같은 디자인을 Vue와 React에서 쓰려면 규칙(클래스, aria)을 두 번 구현하고 어긋나기 쉽다.
-- 이미 쓰는 UI 라이브러리의 전역 스타일과 충돌하면 서비스 팀이 채택하지 못한다.
+- 기존 서비스는 이미 다른 UI 라이브러리(예: Vuetify)를 쓰고 있다. 새 컴포넌트의 CSS가 기존 화면의 스타일을 바꾸거나, 기존 전역 스타일이 새 컴포넌트를 덮어쓰면 기존 화면을 깨뜨릴 위험 때문에 도입할 수 없다.
 
 ## 구조
 ```
@@ -89,7 +89,7 @@ ADR 번호 0006은 비어 있다. 아직 구현하지 않은 결정(SSR 테마, 
 측정하지 않은 것: Next RSC 번들 크기 영향, Vuetify를 쓰는 다른 화면에 미치는 영향, 최신 컴포넌트(Dialog·Select·Form 등)의 Vue 앱 적용, ColorModeToggle·Dialog·Pagination·List의 실제 화면 확인, 다크 모드 그림자의 시각 비교.
 
 ## 알려진 한계
-- 적용 시험은 로컬 tarball을 `--no-save`로 설치해서 했다. 소비하는 프로젝트의 `package.json`에는 `@ella-ds` 의존성이 선언되지 않아 `npm ci`로 다시 설치하면 사라진다. 패키지 배포 전에는 다른 환경에서 재현되지 않는다.
+- 적용 시험은 로컬 tarball을 `--no-save`로 설치해서 했다. 그래서 적용한 서비스의 `package.json`에는 `@ella-ds` 의존성이 기록되지 않았고, `npm ci`로 다시 설치하면 사라진다. 패키지를 배포하기 전까지는 다른 환경에서 같은 결과를 재현할 수 없다.
 - ELLAFI(`feat/ella-ds` 브랜치)도 로컬 tarball(`file:.ds-packs/...`)을 가리킨다. 병합 전에 배포 방식(git 의존성, private 레지스트리 등)으로 바꿔야 한다.
 - Select는 브라우저 `<select>` 기반이라 옵션 모양 꾸미기·다중 선택·검색이 안 된다. Vuetify의 `v-form` `v-model`(실시간 valid 상태), 레이아웃 컴포넌트(`v-main`, `v-app-bar`), 토스트는 없다.
 - 패키지를 아직 npm에 올리지 않았다. 타입 선언(`.d.ts`)은 빌드로 생성하며, Vue 쪽은 `vue-tsc`가 TypeScript 5를 요구해 `packages/vue`에만 TypeScript 5를 따로 둔다(루트는 7).

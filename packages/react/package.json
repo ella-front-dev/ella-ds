@@ -1,7 +1,15 @@
 {
   "name": "@ella-ds/react",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
+  "description": "ella-ds React 19 컴포넌트 (Next.js 서버 진입점 포함)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ella-front-dev/ella-ds.git",
+    "directory": "packages/react"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "dist/index.js",
   "module": "dist/index.js",
@@ -20,11 +28,12 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc --noEmit && vite build && tsc -p tsconfig.build.json && node ../../scripts/check-use-client.mjs",
+    "build": "tsc --noEmit && vite build && tsc -p tsconfig.build.json && tsc -p ../core/tsconfig.types.json --outDir dist/types/_core && node ../../scripts/bundle-core-types.mjs && node ../../scripts/check-use-client.mjs",
     "test": "vitest run"
   },
   "peerDependencies": {
-    "react": "^19.0.0"
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@ella-ds/core": "workspace:*",

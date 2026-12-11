@@ -1,0 +1,13 @@
+{
+  // vue·react 빌드가 core 타입 선언을 각자 dist/types/_core에 넣을 때 쓴다 (outDir은 호출하는 쪽이 넘긴다)
+  // core는 배포하지 않으므로, 배포 패키지의 타입 선언이 @ella-ds/core를 가리키면 설치한 앱에서 타입이 깨진다
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rootDir": "src"
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts"]
+}
