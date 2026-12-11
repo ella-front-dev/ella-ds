@@ -16,7 +16,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "vue-tsc --noEmit && vite build && vue-tsc -p tsconfig.build.json && tsc -p ../core/tsconfig.types.json --outDir dist/types/_core && node ../../scripts/bundle-core-types.mjs",
+    "build": "vue-tsc --noEmit && vite build && vue-tsc -p tsconfig.build.json && tsc -p ../core/tsconfig.types.json --outDir dist/types/_core && node ../../scripts/fix-dist-types.mjs",
     "test": "vitest run"
   },
   "peerDependencies": {

@@ -28,7 +28,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc --noEmit && vite build && tsc -p tsconfig.build.json && tsc -p ../core/tsconfig.types.json --outDir dist/types/_core && node ../../scripts/bundle-core-types.mjs && node ../../scripts/check-use-client.mjs",
+    "build": "tsc --noEmit && vite build && tsc -p tsconfig.build.json && tsc -p ../core/tsconfig.types.json --outDir dist/types/_core && node ../../scripts/fix-dist-types.mjs && node ../../scripts/check-use-client.mjs",
     "test": "vitest run"
   },
   "peerDependencies": {
