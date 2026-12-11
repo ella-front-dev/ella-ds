@@ -8,8 +8,8 @@
 -->
 
 ## 요약 (5줄 이내)
-- 지금 상태: T1~T40 완료(T28은 ELLAFI 2차까지, 아래 완료 항목). 토큰(primitive 86개 + 계약 52개), 테마 2개(ella, teal), 컴포넌트 15종(Button·Input·Textarea·Select·Badge·Card·Skeleton·Icon·Spinner·List/ListItem·Pagination·Overlay·Dialog·Form·App + ColorModeToggle·useColorMode)이 core·css·Vue·React에 있고 axe·Vue↔React 동일성(포털 제외) 테스트가 있음. 테스트 core 61·vue 114·react 148. origin에는 T40까지 올라가 있고 T41 docs 커밋(810ae15)과 이후 기록 커밋은 로컬
-- 다음에 할 일(2026-12-04 마감): ella-vue-lab 적용·접근성 수정(T45)·T41 회귀 확인·G/H 점검(읽기 전용) 완료. 방침 확정: npm 공개(@ella-ds), 저장소는 기록 그대로 공개(C안), 커밋 이메일 noreply 전환. → G 정리(금지어 목록, README 설치 안내) → H 정리(package.json: 0.1.0·private 제거·repository·publishConfig·react-dom peer, 패키지별 README·LICENSE; 계획 먼저 보여주고 승인) → 샘플 앱 브라우저 실행·React 설치 시험·npm org 확인 → 스타일 정리(상세 미정) → ADR 0006 → reviewer(T35·T36~T39) → CLAUDE.md 구조 설명 갱신 여부 결정
+- 지금 상태: T1~T47 완료(T28은 ELLAFI 2차까지, 아래 완료 항목). 토큰(primitive 86개 + 계약 52개), 테마 2개(ella, teal), 컴포넌트 16종(Checkbox 포함) + ColorModeToggle·useColorMode가 core·css·Vue·React에 있고 axe·Vue↔React 동일성(포털 제외) 테스트가 있음. 테스트 core 65·vue 139·react 171. 패키지 0.1.0(배포 전). origin에는 0d6ecf5까지, 735e334·T46·T47은 로컬
+- 다음에 할 일(2026-12-11 마감): G 정리(README 설치 안내)·H 정리(T46 package.json·README·LICENSE, core 타입 포함)·T47(nodenext 타입) 완료. → push·CI 확인 → 샘플 앱 브라우저 실행·React 설치 시험·npm org 확인 → 스타일 정리(상세 미정) → ADR 0006 → reviewer(T35·T36~T39) → CLAUDE.md 구조 설명 갱신 여부 결정
 - 막힌 것·확인할 것: GitHub 이메일 비공개 설정(직접), 금지어 목록 단어 정하기(직접), npm org 생성 권한(로그인 필요), 로딩 오버레이와 알림창 겹침 순서(미확인)
 
 ## 현재 목표
@@ -53,7 +53,7 @@
 - [ ] DS 배포 방식 결정(git 의존성·private 레지스트리 등)과 ELLAFI·career-hub·ella-vue-lab 의존성 전환 (병합 전 필수, ella-vue-lab의 F 단계. **T41 뒤**)
 - 2026-12-04 G·H 점검(읽기 전용, 고친 것 없음) 결과: 사용자에게 표로 보고함. 결정 대기: 기록 노출(작성자 이메일, 예전 progress 버전의 개인·서비스 표현, ella-vue-lab 테마 원본값)과 새 이력 여부, package.json 보강(version 0.1.0·private 제거·repository·publishConfig·react-dom peer·패키지별 README/LICENSE), 금지어 목록 작성
 - [ ] G. 저장소 공개 전 점검(하나씩 점검해 표로 보고, 문제가 있으면 고치기 전에 먼저 알림): git 기록 전체의 민감한 내용(progress.md 예전 버전, `.notes/` 커밋 여부, 회사명·내부 용어·개인 일정·면접 관련 문구, `git log -p`·`git grep`; 기록에 남아 있으면 지우지 말고 알린 뒤 공개용 저장소를 새로 만들지 함께 결정), README 첫 화면(무엇인지·설치·사용 예·테마 전환), CI 녹색, LICENSE
-- [ ] H. npm 배포 전 점검(표로 보고, 문제는 먼저 알림): 각 package.json의 name·version 0.1.0·license·repository·files(dist만)·exports·types·sideEffects·publishConfig.access public·peerDependencies(vue·react 범위), `workspace:*`가 배포 시 실제 버전으로 바뀌는지, `pnpm -r build` 뒤 패키지마다 `npm pack --dry-run`으로 소스·테스트·`.notes`가 안 들어가는지, 샘플 Vue 앱에 `.tgz`로 설치해 빌드·실행, npm에서 `@ella-ds` 이름(org) 사용 가능 여부. F(배포 방식 결정)와 함께 본다
+- [ ] H. npm 배포 전 점검(T46·T47로 package.json·타입·tarball 내용 확인 완료, 남은 것: 샘플 Vue 앱 tgz 설치·실행, npm org)(표로 보고, 문제는 먼저 알림): 각 package.json의 name·version 0.1.0·license·repository·files(dist만)·exports·types·sideEffects·publishConfig.access public·peerDependencies(vue·react 범위), `workspace:*`가 배포 시 실제 버전으로 바뀌는지, `pnpm -r build` 뒤 패키지마다 `npm pack --dry-run`으로 소스·테스트·`.notes`가 안 들어가는지, 샘플 Vue 앱에 `.tgz`로 설치해 빌드·실행, npm에서 `@ella-ds` 이름(org) 사용 가능 여부. F(배포 방식 결정)와 함께 본다
 - [x] Vue 프로젝트 적용 A 단계(ella-vue-lab `ds-trial`, 2026-12-04): Vuetify가 남은 front·mobile·admin 화면에 Form·Input·Select·Textarea·Button·List·Pagination·Dialog·Overlay·Spinner 적용, lint·테스트·build·브라우저 확인·reviewer. 못 본 것: 다크 모드·공고 수정 경로. 단계 상세는 ella-vue-lab `progress.md`
 - [x] B. Input·Textarea `trim`·`counter`(+`maxLength`, 카운터는 시각 표시만) 추가: core 형식 함수, css 카운터 줄(오류는 왼쪽·카운터는 오른쪽), vue·react, axe·parity·단위 테스트, design.md·README 갱신. 라우터 링크는 DS 변경 없이 `buttonClassName`+`<router-link>`로 풀고(ella-vue-lab 호출부 교체), 핸들러 주입은 보류, 목록 항목(`JobList`)은 임시 처리 유지([ADR-0009](docs/adr/0009-internal-link-navigation.md), 다시 열 조건 기록). 끝나면 ella-vue-lab의 trim·counter 임시 처리 제거
 - [x] C. Checkbox 추가, 아이콘 공급 방식 결정(지금은 mdi 폰트, DS Icon은 svg 틀) → 결정: 아이콘은 슬롯 svg, 앱이 `@mdi/js` 사용(T44, ella-vue-lab AppIcon)
@@ -64,6 +64,8 @@
 - [ ] ADR 0006 이후: SSR 테마·빌드/배포·RSC 경계 등 기능 구현 때 작성 (0002~0005는 작성함)
 
 ## 완료
+- T47 nodenext 앱 타입 지원: 앱이 moduleResolution node16·nodenext이면 dist/types의 확장자 없는 상대 경로를 못 읽고, skipLibCheck가 켜져 있으면 조용히 any가 됨(T46 이전부터 있던 문제). 소스는 bundler 기준이라 그대로 두고, `scripts/fix-dist-types.mjs`(T46 스크립트 이름 변경)가 빌드 결과물의 상대 경로에 .js·/index.js·.vue.js를 붙이고 가리키는 선언이 없거나 확장자 없는 경로가 남으면 빌드 실패. 방법 B(소스 210곳에 .js)는 변경이 크고 .vue import에 못 써서 제외. 검증: pnpm pack tarball을 빈 앱에 풀어 nodenext·bundler 모두 core 타입(rules 등) 확인, libcheck 켠 nodenext에서 @ella-ds 경로 오류 0. reviewer: 중간 1건('.'·'..' 경로 누락) 반영, 나머지 낮음(declare module·require 형태 미지원, 주석 안 예시도 검사, .json import 시 빌드 실패)은 주석·현행 유지
+- T46 npm 배포 준비(H 정리): css·tokens·vue·react 0.1.0, private 제거, repository(directory)·publishConfig public, react에 react-dom peer, 패키지별 README·LICENSE(MIT). core는 비공개 유지 결정(방법 (나)): 배포 .d.ts가 '@ella-ds/core'를 가리켜 설치한 앱에서 타입이 깨지므로, 빌드 끝에 core 선언을 dist/types/_core에 만들고 경로를 바꿈(`packages/core/tsconfig.types.json`). (가) core 공개는 core 빌드 추가·external 전환·버전 묶음·공개 API 부담이 있고, 나중에 (나)→(가)는 앱 영향이 작지만 (가)→(나)는 core를 직접 쓰는 앱이 깨져서 (나)로 시작. README 문제 정의·알려진 한계 문장 정리
 - T36 색 대비 검사(check-contrast.mjs, 76쌍), T37 docs/design.md, T38 README 갱신. 목록 hover의 대비 미달을 고침
 - T39 @ella-ds/react/server 진입점: buttonClassName·colorModeInitScript·rules를 "use client" 없이 제공. 이유: career-hub 적용 중 서버 컴포넌트(Hero)에서 buttonClassName을 호출하면 "client function을 서버에서 호출" 오류가 났음(ELLAFI는 클라이언트 컴포넌트에서만 써서 안 드러남). check-use-client가 server·공유 chunk의 지시어·react import 없음을 검사
 - T40 소비 앱 적용: ELLAFI(feat/ella-ds, push됨, 6커밋)·ella-yoon-career-hub(feat/ella-ds, 로컬 3커밋, 빌드·화면 확인). 둘 다 로컬 tarball(file:.ds-packs) 의존이라 **병합 전에 배포 방식 전환 필요**(git 의존성/레지스트리). career-hub는 다크 고정(data-mode="dark"), 색 변수는 DS 토큰에 연결, 테스트 없음. 미확인: 한국어 페이지·블로그 화면, 색이 DS 값으로 달라진 정도(signal·up·down은 옅은 색으로 바뀜). ELLAFI의 .ds-packs는 T39 이전 tarball
