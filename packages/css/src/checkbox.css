@@ -22,7 +22,7 @@
     height: 18px;
     margin: 0;
     flex: none;
-    accent-color: var(--eds-color-action-primary-bg);
+    accent-color: var(--eds-color-border-focus);
     cursor: inherit;
   }
   .eds-checkbox-input:focus-visible {

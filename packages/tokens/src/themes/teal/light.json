@@ -55,7 +55,7 @@
       },
       "focus": {
         "$type": "color",
-        "$value": "{color.teal.600}"
+        "$value": "{color.teal.700}"
       }
     },
     "action": {
@@ -106,7 +106,7 @@
         },
         "border": {
           "$type": "color",
-          "$value": "{color.red.500}"
+          "$value": "{color.red.600}"
         },
         "bg": {
           "$type": "color",

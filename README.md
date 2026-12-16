@@ -58,6 +58,11 @@ import { App, Button, Dialog, Form, Input, Select } from '@ella-ds/react';
 ```
 다크 모드는 `<html data-mode="dark">`가 정하며, `useColorMode`·`ColorModeToggle`이 저장·시스템 설정·탭 간 동기화를 처리한다. 첫 화면 깜빡임을 막으려면 `colorModeInitScript`를 `<head>`에 인라인으로 넣는다.
 
+Next.js 서버 컴포넌트에서는 `"use client"`가 없는 `@ella-ds/react/server`를 쓴다 (`buttonClassName`, `colorModeInitScript`, `rules`만 제공).
+```tsx
+import { buttonClassName, colorModeInitScript } from '@ella-ds/react/server';
+```
+
 ## 주요 결정
 - [ADR-0001](docs/adr/0001-multi-framework-strategy.md) 공통 CSS + core 로직 + 프레임워크별 얇은 래퍼
 - [ADR-0002](docs/adr/0002-loading-uses-aria-busy.md) loading은 disabled가 아니라 aria-busy
@@ -81,7 +86,7 @@ ADR 번호 0006은 비어 있다. 아직 구현하지 않은 결정(SSR 테마, 
 | 컴포넌트 CSS | 약 17.2KB (gzip 약 7.8KB), 컴포넌트 15종 전체 |
 | Vue 번들 | 약 25KB (gzip 약 7KB), `vue` 제외, core 포함 |
 | React 번들 | 약 22KB (gzip 약 6KB), `react` 제외, core 포함 |
-| 색 대비 | 글자 4.5:1·UI 3:1, 4개 테마·모드 조합 76쌍 통과 (tokens 빌드에서 계산) |
+| 색 대비 | 글자 4.5:1·UI 3:1, 4개 테마·모드 조합 96쌍 통과 (tokens 빌드에서 계산) |
 | 테스트 | core 61개 + vue 114개 + react 147개 (axe 위반 0, Vue·React 출력 동일성 포함) |
 | 적용 시험 (Vue) | 실제 Vue 프로젝트의 로그인 화면 1곳: 추가 10줄·삭제 7줄(+ Vuetify 공존용 CSS 8줄), 기존 테스트 227개 통과. 컴포넌트가 늘기 전(Button·Input 시점)의 시험이다 |
 | 적용 시험 (React) | ELLAFI(Next 16 + Tailwind 4) 전 화면을 DS로 교체: `tsc`·`lint`·테스트 35개·`next build` 통과. 로컬 tarball 연결 |

@@ -19,10 +19,17 @@ if (!themes.includes(defaultTheme)) {
   process.exit(1);
 }
 
-const selectors = (theme) => ({
-  light: theme === defaultTheme ? `:where(:root), [data-theme="${theme}"]` : `[data-theme="${theme}"]`,
-  dark: `[data-theme="${theme}"][data-mode="dark"]`,
-});
+// 하위 다크 선택자는 :where()로 특이도를 (0,1,0)에 맞춘다. 그래서 <html data-mode="dark"> 안의 <App theme="x">는
+// (라이트 규칙보다 뒤에 나오므로) 다크가 되고, 같은 요소에 data-mode="light"를 단 영역은 (0,2,0) 라이트 규칙이 이긴다.
+// 한계: 라이트 영역은 data-theme과 data-mode="light"를 같은 요소에 달아야 한다 (그 안에 또 테마를 바꾼 영역은 다시 다크가 된다)
+const selectors = (theme) => {
+  const t = `[data-theme="${theme}"]`;
+  const light = `${t}, ${t}[data-mode="light"]`;
+  return {
+    light: theme === defaultTheme ? `:where(:root), ${light}` : light,
+    dark: `${t}[data-mode="dark"], :where([data-mode="dark"]) ${t}`,
+  };
+};
 
 async function buildMode(theme, mode, selector) {
   const sd = new StyleDictionary({

@@ -1,6 +1,10 @@
 // 테마 토큰 값으로 글자·배경 색 대비(WCAG 2.x)를 계산해 기준 미달이면 빌드를 실패시킨다.
 // jsdom 기반 axe 테스트는 색을 계산하지 못해 color-contrast를 끄고 있으므로, 이 스크립트가 그 자리를 맡는다.
 // 글자 4.5:1(AA), 글자가 아닌 UI 경계·포커스 링 3:1(AA 1.4.11). text.disabled는 기준 제외 대상이라 검사하지 않는다.
+// 제외한 것:
+// - 스피너 원호와 트랙(border.default): 상태는 role=status와 라벨로 전달하고, 그림은 장식이라 1.4.11 대상이 아니라고 본다.
+// - bg.subtle 위의 입력 테두리·오류선: subtle 배경은 비활성 입력(WCAG 제외 대상)과 목록 hover에만 쓰고, 그 위에 입력창을 두지 않는다.
+// - 체크박스 안의 체크 표시: accent-color에 맞춰 브라우저가 색을 정하므로 토큰으로 검사할 수 없다.
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
@@ -57,9 +61,14 @@ const pairs = [
   ['color.feedback.success.text', 'color.feedback.success.bg', TEXT, 'success 배지'],
   ['color.feedback.danger.text', 'color.feedback.danger.bg', TEXT, 'danger 배지'],
   ['color.feedback.danger.text', 'color.bg.surface', TEXT, '입력 오류 문구'],
-  ['color.border.focus', 'color.bg.canvas', UI, '포커스 링'],
-  ['color.border.focus', 'color.bg.surface', UI, '포커스 링(입력창·카드 안)'],
+  ['color.border.focus', 'color.bg.canvas', UI, '포커스 링·체크박스 선택 색(accent-color)'],
+  ['color.border.focus', 'color.bg.surface', UI, '포커스 링·체크박스 선택 색(입력창·카드 안)'],
   ['color.feedback.danger.border', 'color.bg.surface', UI, '오류 입력창 테두리'],
+  ['color.feedback.danger.border', 'color.bg.canvas', UI, '오류 체크박스·입력창 외곽선(페이지 배경 위)'],
+  ['color.feedback.danger.text', 'color.bg.canvas', TEXT, '입력 오류 문구(페이지 배경 위)'],
+  ['color.border.strong', 'color.bg.surface', UI, '입력창·Select·Textarea 테두리'],
+  ['color.border.strong', 'color.bg.canvas', UI, '입력창 테두리(페이지 배경 위)'],
+  ['color.border.focus', 'color.bg.subtle', UI, '포커스 링(목록 hover·비활성 입력 위)'],
 ];
 
 const modes = ['light', 'dark'];

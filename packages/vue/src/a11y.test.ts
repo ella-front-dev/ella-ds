@@ -16,6 +16,7 @@ import Spinner from './Spinner.vue';
 import Textarea from './Textarea.vue';
 import Checkbox from './Checkbox.vue';
 import Skeleton from './Skeleton.vue';
+import App from './App.vue';
 
 // jsdom은 레이아웃·색을 계산하지 못해 color-contrast는 끈다. 대비는 토큰 단계에서 따로 검증한다
 async function violations(component: object, options: object) {
@@ -119,5 +120,10 @@ describe('axe 위반 0', () => {
     const result = await axe.run(el, { rules: { 'color-contrast': { enabled: false } } });
     el.remove();
     expect(result.violations.length).toBeGreaterThan(0);
+  });
+
+  it('App 기본·theme', async () => {
+    expect(await violations(App, { slots: { default: () => h(Button, null, () => '저장') } })).toEqual([]);
+    expect(await violations(App, { props: { theme: 'teal' }, slots: { default: () => h(Button, null, () => '저장') } })).toEqual([]);
   });
 });

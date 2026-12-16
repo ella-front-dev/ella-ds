@@ -15,6 +15,7 @@ import { Spinner } from './Spinner';
 import { Textarea } from './Textarea';
 import { Checkbox } from './Checkbox';
 import { Skeleton } from './Skeleton';
+import { App } from './App';
 
 // jsdom은 레이아웃·색을 계산하지 못해 color-contrast는 끈다. 대비는 토큰 단계에서 따로 검증한다
 async function violations(ui: ReactElement) {
@@ -112,5 +113,10 @@ describe('axe 위반 0', () => {
     const result = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } });
     unmount();
     expect(result.violations.length).toBeGreaterThan(0);
+  });
+
+  it('App 기본·theme', async () => {
+    expect(await violations(<App><Button>저장</Button></App>)).toEqual([]);
+    expect(await violations(<App theme="teal"><Button>저장</Button></App>)).toEqual([]);
   });
 });

@@ -31,7 +31,7 @@
   .eds-input {
     box-sizing: border-box;
     width: 100%;
-    border: 1px solid var(--eds-color-border-default);
+    border: 1px solid var(--eds-color-border-strong);
     border-radius: var(--eds-radius-control);
     background-color: var(--eds-color-bg-surface);
     color: var(--eds-color-text-primary);
@@ -43,7 +43,7 @@
     color: var(--eds-color-text-secondary);
   }
   .eds-input:hover:not(:disabled) {
-    border-color: var(--eds-color-border-strong);
+    border-color: var(--eds-color-text-secondary);
   }
   .eds-input:focus-visible {
     border-color: var(--eds-color-border-focus);

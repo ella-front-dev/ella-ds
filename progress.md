@@ -8,9 +8,9 @@
 -->
 
 ## 요약 (5줄 이내)
-- 지금 상태: T1~T47 완료(T28은 ELLAFI 2차까지, 아래 완료 항목). 토큰(primitive 86개 + 계약 52개), 테마 2개(ella, teal), 컴포넌트 16종(Checkbox 포함) + ColorModeToggle·useColorMode가 core·css·Vue·React에 있고 axe·Vue↔React 동일성(포털 제외) 테스트가 있음. 테스트 core 65·vue 139·react 171. 패키지 0.1.0(배포 전). origin에는 0d6ecf5까지, 735e334·T46·T47은 로컬
-- 다음에 할 일(2026-12-11 마감): G 정리(README 설치 안내)·H 정리(T46 package.json·README·LICENSE, core 타입 포함)·T47(nodenext 타입) 완료. → push·CI 확인 → 샘플 앱 브라우저 실행·React 설치 시험·npm org 확인 → 스타일 정리(상세 미정) → ADR 0006 → reviewer(T35·T36~T39) → CLAUDE.md 구조 설명 갱신 여부 결정
-- 막힌 것·확인할 것: GitHub 이메일 비공개 설정(직접), 금지어 목록 단어 정하기(직접), npm org 생성 권한(로그인 필요), 로딩 오버레이와 알림창 겹침 순서(미확인)
+- 지금 상태: T1~T48 완료. css·tokens·vue·react **0.1.0 npm 공개(2026-12-11)**, npm 설치로 Vue·React 빈 앱 빌드·화면 확인. 토큰(primitive 86 + 계약 52), 테마 2개(ella, teal), 컴포넌트 16종 + ColorModeToggle·useColorMode. 테스트 core 65·vue 140·react 173
+- 다음에 할 일(0.2.0까지 순서): 서비스 3곳 시범 적용(디자인 변경이 많을 것으로 예상, 로컬 tarball로 빠르게 반복) → 스타일 정리·T41 시각 검토 → GitHub Actions 배포(Trusted Publishing) → ADR 0006 → CLAUDE.md 구조 설명 갱신 여부 결정 → **0.2.0 배포** → 서비스를 ^0.2.0으로 한 번에 전환, 0.1.0 deprecate
+- 막힌 것·확인할 것: GitHub 이메일 비공개 설정(직접), 금지어 목록 단어 정하기(직접), 로딩 오버레이와 알림창 겹침 순서(미확인), 직접 배포는 패키지마다 npm 2FA 승인이 필요(CI 배포로 해결 예정)
 
 ## 현재 목표
 토큰 + 테마 + 계약 검사 위에 Vue·React 컴포넌트를 쌓고, 실제 앱에 적용해 검증하기
@@ -25,6 +25,7 @@
 ## 판단 기준
 상황마다 무엇을 기준으로 골랐는지 남긴다. 나중에 "왜 그렇게 했는지"를 설명할 근거가 된다.
 - CHANGELOG.md 유지 여부 → 삭제 — 작업 상태·결정은 progress.md에 기록하고, 버전별 변경 기록은 패키지 배포 시 Changesets가 생성한다. 훅이 읽는 곳이 없어 이중 기록만 늘어남
+- 0.1.0을 스타일 정리보다 먼저 배포(2026-12-11) → 마감 때문에 원래 순서(스타일 정리·T41 → 배포)를 바꿈. 0.x에서 ^0.1.0은 0.2.0으로 자동으로 올라가지 않아 서비스 화면이 몰래 바뀌지 않음. 비용: 정리 전 값이 npm에 남음(72시간 뒤 삭제 불가, 0.2.0 후 deprecate), 서비스를 두 번 옮길 수 있음 → 서비스는 0.1.0으로 옮기지 않고 0.2.0에서 한 번만 전환
 
 ## 결정 사항
 - T8: `scripts/check-primitive-refs.mjs`는 허용 목록 방식(contract에서 만든 변수 이름만 허용, `--eds-` 없는 변수도 실패)이며 색 리터럴(hex, rgb(, color-mix( 등)도 막는다. css `build`에 연결. 루트 `pnpm build`는 Windows에서 패키지 동시 실행 시 spawn 오류(os error 5)가 나서 `--workspace-concurrency=1`로 순차 실행한다(원인 미확정, 임시방편이며 Linux CI에서는 불필요). vue 코드 검사는 T10 이후 범위 확장 필요, 이름 있는 색(red 등)과 문자열 속 hex 오탐은 미처리
@@ -59,11 +60,14 @@
 - [x] C. Checkbox 추가, 아이콘 공급 방식 결정(지금은 mdi 폰트, DS Icon은 svg 틀) → 결정: 아이콘은 슬롯 svg, 앱이 `@mdi/js` 사용(T44, ella-vue-lab AppIcon)
 - [x] D. ella-vue-lab에서 `v-app`을 App으로 교체하고 Vuetify 의존성 제거
 - [x] E. ella-vue-lab `src/ds/` 중 겹치는 5개(Button·Chip·Dialog·Card·TextField) 교체, Link(4곳)·Menu(3곳) 등 DS 편입 여부 결정(Tabs·Carousel·Tooltip은 소비처 한 곳이라 보류)
-- [ ] reviewer 검토: T35 App, T36~T39(색 대비 쌍 목록 누락, /server 진입점). 설명 체크 Q&A도 T36~T40 묶음이 남음
+- [x] reviewer 검토: T35 App, T36~T39 → T48로 반영. 설명 체크 Q&A는 T36~T40 묶음이 남음
+- [ ] 결정 대기(시범 적용 화면 보고 결정): 입력 hover 테두리가 text.secondary를 빌림(다크 기본 테두리 대비 1.30으로 약함) → color.border.hover 계약 추가 여부, 체크박스 accent가 border.focus를 빌림 → color.control.checked 추가 여부. 2026-12-16 사용자 결정: 지금은 그대로 두고 화면 보며 정함
 - [ ] 모든 작업 후 공개용 `docs/design.md` 최종 갱신 (현재 구현 기준 초안은 T37에서 작성함)
 - [ ] ADR 0006 이후: SSR 테마·빌드/배포·RSC 경계 등 기능 구현 때 작성 (0002~0005는 작성함)
 
 ## 완료
+- T48 T35~T39 리뷰 반영: 대비 미달 수정(라이트 입력 테두리 gray.300→border.strong, 오류 테두리 red.500→600, 포커스 ella amber.800·teal teal.700, 체크박스 accent를 border.focus로), 대비 검사 96쌍(오류선·입력 테두리·회색 배경 위 포커스 추가, 제외 항목 주석), 테마 선택자 개선(다크 html 안의 [data-theme] 영역도 다크, 같은 요소에 data-mode="light"를 주면 라이트, :where()로 특이도 맞춤), App 다크 상속 테스트·axe 테스트, README /server 안내, design.md 갱신. 색은 비교 화면으로 사용자 확인
+- 0.1.0 npm 배포(2026-12-11): @ella-ds org 생성, pnpm publish -r(core는 private라 제외). 2FA가 패스키 방식이라 `!` 명령(비대화형)에서는 실패, 일반 터미널에서 패키지마다 브라우저 승인. react는 승인 대기 중 0.0.0-stage 임시 버전이 latest로 보였다가 승인 뒤 0.1.0. npmjs.com 검색 반영은 늦지만 설치는 바로 됨. README에 0.x 안내 추가
 - T47 nodenext 앱 타입 지원: 앱이 moduleResolution node16·nodenext이면 dist/types의 확장자 없는 상대 경로를 못 읽고, skipLibCheck가 켜져 있으면 조용히 any가 됨(T46 이전부터 있던 문제). 소스는 bundler 기준이라 그대로 두고, `scripts/fix-dist-types.mjs`(T46 스크립트 이름 변경)가 빌드 결과물의 상대 경로에 .js·/index.js·.vue.js를 붙이고 가리키는 선언이 없거나 확장자 없는 경로가 남으면 빌드 실패. 방법 B(소스 210곳에 .js)는 변경이 크고 .vue import에 못 써서 제외. 검증: pnpm pack tarball을 빈 앱에 풀어 nodenext·bundler 모두 core 타입(rules 등) 확인, libcheck 켠 nodenext에서 @ella-ds 경로 오류 0. reviewer: 중간 1건('.'·'..' 경로 누락) 반영, 나머지 낮음(declare module·require 형태 미지원, 주석 안 예시도 검사, .json import 시 빌드 실패)은 주석·현행 유지
 - T46 npm 배포 준비(H 정리): css·tokens·vue·react 0.1.0, private 제거, repository(directory)·publishConfig public, react에 react-dom peer, 패키지별 README·LICENSE(MIT). core는 비공개 유지 결정(방법 (나)): 배포 .d.ts가 '@ella-ds/core'를 가리켜 설치한 앱에서 타입이 깨지므로, 빌드 끝에 core 선언을 dist/types/_core에 만들고 경로를 바꿈(`packages/core/tsconfig.types.json`). (가) core 공개는 core 빌드 추가·external 전환·버전 묶음·공개 API 부담이 있고, 나중에 (나)→(가)는 앱 영향이 작지만 (가)→(나)는 core를 직접 쓰는 앱이 깨져서 (나)로 시작. README 문제 정의·알려진 한계 문장 정리
 - T36 색 대비 검사(check-contrast.mjs, 76쌍), T37 docs/design.md, T38 README 갱신. 목록 hover의 대비 미달을 고침
