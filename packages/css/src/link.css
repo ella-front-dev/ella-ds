@@ -1,0 +1,60 @@
+/* semantic 변수(--eds-*)만 참조한다. primitive·색 값 직접 사용 금지 */
+@layer eds.components {
+  /* default는 밑줄이 hover에만 생겨 본문과 색으로 구분되지 않는다. 내비게이션용이며, 본문 속 링크는 accent나 underline="always"를 쓴다 */
+  .eds-link {
+    border-radius: 2px;
+    color: var(--eds-color-text-primary);
+    text-decoration-line: none;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    /* 밑줄은 장식이라 대비 기준이 없어 강조색(버튼 배경)을 빌린다 */
+    text-decoration-color: var(--eds-color-action-primary-bg);
+    transition: color var(--eds-motion-duration-control);
+    cursor: pointer;
+  }
+
+  /* 아이콘이 있으면 글자와 세로 가운데 맞춤 */
+  .eds-link:has(> svg, > .eds-icon) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .eds-link--muted {
+    color: var(--eds-color-text-secondary);
+  }
+  /* current는 muted 메뉴의 현재 위치를 진하게 보이는 용도다(다른 tone에서는 색이 그대로) */
+  .eds-link--muted:hover,
+  .eds-link--muted.eds-link--current {
+    color: var(--eds-color-text-primary);
+  }
+
+  /* 강조 링크: 색만으로 구분되지 않도록 굵게 */
+  .eds-link--accent {
+    color: var(--eds-color-text-link);
+    font-weight: 600;
+  }
+
+  .eds-link--underline-always,
+  .eds-link--underline-hover:hover {
+    text-decoration-line: underline;
+  }
+
+  .eds-link:focus-visible {
+    outline: 2px solid var(--eds-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  /* 새 탭 안내: 시각적으로만 숨긴다 (스크린리더는 읽는다) */
+  .eds-link__hint {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}

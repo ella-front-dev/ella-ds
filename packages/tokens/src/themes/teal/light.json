@@ -42,6 +42,10 @@
       "onAction": {
         "$type": "color",
         "$value": "{color.gray.50}"
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{color.teal.700}"
       }
     },
     "border": {

@@ -1,6 +1,9 @@
-export type { BadgeVariant, ButtonVariant, CardShadow, ColorMode, ControlSize, ResolvedColorMode, Rule, SkeletonVariant } from './types';
+export type { BadgeVariant, ButtonVariant, CardShadow, ColorMode, ControlSize, ResolvedColorMode, Rule, SkeletonVariant, LinkTone, LinkUnderline } from './types';
 export { buttonClassName } from './buttonClassName';
 export type { ButtonClassNameOptions } from './buttonClassName';
+export { linkClassName } from './linkClassName';
+export type { LinkClassNameOptions } from './linkClassName';
+export { default as EdsLink } from './Link.vue';
 export { default as EdsBadge } from './Badge.vue';
 export { default as EdsButton } from './Button.vue';
 export { default as EdsCard } from './Card.vue';

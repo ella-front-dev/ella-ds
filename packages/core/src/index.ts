@@ -1,4 +1,4 @@
-export type { BadgeVariant, ButtonVariant, CardShadow, ControlSize, SkeletonVariant } from './types';
+export type { BadgeVariant, ButtonVariant, CardShadow, ControlSize, SkeletonVariant, LinkTone, LinkUnderline } from './types';
 export { getButtonClassName, getButtonAttrs, getButtonLinkAttrs, isButtonBlocked, hasAccessibleName, ICON_ONLY_NAME_WARNING } from './button';
 export type { ButtonOptions, ButtonState, ButtonLinkState } from './button';
 export { getBadgeClassName } from './badge';
@@ -34,3 +34,5 @@ export { rules, runRules } from './validation';
 export type { Rule } from './validation';
 export { getSelectClassName } from './select';
 export { getAppClassName } from './app';
+export { getLinkClassName, getLinkAttrs, EXTERNAL_LINK_HINT } from './link';
+export type { LinkOptions, LinkState } from './link';

@@ -1,6 +1,6 @@
 // ADR-0001: Vue와 React 래퍼가 같은 입력에서 같은 HTML(태그·클래스·속성·텍스트 구조)을 내는지 비교한다.
 // 래퍼가 두 벌이라 규칙이 어긋나기 쉬운 곳을 테스트로 묶어 둔다.
-import { EdsApp, EdsBadge, EdsButton, EdsCard, EdsCheckbox, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSelect, EdsSkeleton, EdsSpinner, EdsTextarea } from '@ella-ds/vue';
+import { EdsApp, EdsBadge, EdsLink, EdsButton, EdsCard, EdsCheckbox, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSelect, EdsSkeleton, EdsSpinner, EdsTextarea } from '@ella-ds/vue';
 import type { Component } from 'vue';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
@@ -9,6 +9,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { App } from './App';
 import { Badge } from './Badge';
+import { Link } from './Link';
 import { Button } from './Button';
 import { Card } from './Card';
 import { ColorModeToggle } from './ColorModeToggle';
@@ -144,6 +145,22 @@ describe('Vue·React 출력 동일성', () => {
   it('App 기본·theme', async () => {
     expect(reactHtml(<App>내용</App>)).toBe(await vueHtml(EdsApp, {}, '내용'));
     expect(reactHtml(<App theme="teal">내용</App>)).toBe(await vueHtml(EdsApp, { theme: 'teal' }, '내용'));
+  });
+
+  it('Link 기본·외부·current·tone', async () => {
+    expect(reactHtml(<Link href="/a">이동</Link>)).toBe(await vueHtml(EdsLink, { href: '/a' }, '이동'));
+    expect(reactHtml(<Link href="https://example.com" external tone="accent">GitHub</Link>)).toBe(
+      await vueHtml(EdsLink, { href: 'https://example.com', external: true, tone: 'accent' }, 'GitHub'),
+    );
+    expect(reactHtml(<Link href="/" current tone="muted" underline="none">홈</Link>)).toBe(
+      await vueHtml(EdsLink, { href: '/', current: true, tone: 'muted', underline: 'none' }, '홈'),
+    );
+  });
+
+  it('Link externalHint', async () => {
+    expect(reactHtml(<Link href="https://e.com" external externalHint="(new tab)">E</Link>)).toBe(
+      await vueHtml(EdsLink, { href: 'https://e.com', external: true, externalHint: '(new tab)' }, 'E'),
+    );
   });
 
   it('Badge 기본·variant', async () => {

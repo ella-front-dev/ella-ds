@@ -2,7 +2,7 @@
 
 토큰과 테마 계약을 기반으로, 같은 스타일과 API를 Vue 3와 React 19(Next.js 포함)에서 쓰는 디자인 시스템입니다. 런타임 스타일 비용이 없는 순수 CSS와 얇은 프레임워크 어댑터로 구성합니다.
 
-> 개발 단계입니다. 컴포넌트 16종(Button, Input, Textarea, Checkbox, Select, Badge, Card, Skeleton, Icon, Spinner, List, Pagination, Overlay, Dialog, Form, App)과 다크 모드 토글을 Vue·React 양쪽에 구현했습니다. 패키지 버전은 0.x입니다. 1.0 전에는 마이너 버전(0.1 → 0.2)에서 테마 값과 API가 바뀔 수 있습니다. 설계 설명은 [docs/design.md](docs/design.md)에 있습니다.
+> 개발 단계입니다. 컴포넌트 17종(Button, Link, Input, Textarea, Checkbox, Select, Badge, Card, Skeleton, Icon, Spinner, List, Pagination, Overlay, Dialog, Form, App)과 다크 모드 토글을 Vue·React 양쪽에 구현했습니다. 패키지 버전은 0.x입니다. 1.0 전에는 마이너 버전(0.1 → 0.2)에서 테마 값과 API가 바뀔 수 있습니다. 설계 설명은 [docs/design.md](docs/design.md)에 있습니다.
 
 ## 문제 정의
 - 서비스마다 버튼·입력창 스타일을 따로 만들면 테마(브랜드)를 바꿀 때 모든 곳을 고쳐야 한다.
@@ -75,18 +75,18 @@ import { buttonClassName, colorModeInitScript } from '@ella-ds/react/server';
 
 ADR 번호 0006은 비어 있다. 아직 구현하지 않은 결정(SSR 테마, 빌드·배포, RSC 경계 등)은 해당 기능을 구현할 때 이어서 작성한다.
 
-핵심 규칙: 컴포넌트는 semantic 토큰만 참조하고, 모든 테마는 계약(52개 이름)을 전부 정의해야 하며(누락 시 빌드 실패), 토큰과 컴포넌트 CSS는 `@layer`에 넣어 서비스 스타일이 `!important` 없이 덮어쓸 수 있게 한다.
+핵심 규칙: 컴포넌트는 semantic 토큰만 참조하고, 모든 테마는 계약(53개 이름)을 전부 정의해야 하며(누락 시 빌드 실패), 토큰과 컴포넌트 CSS는 `@layer`에 넣어 서비스 스타일이 `!important` 없이 덮어쓸 수 있게 한다.
 
 ## 측정값 (2026-12-02 기준)
 | 항목 | 값 |
 |---|---|
 | 테마 | 2개 (ella, teal), 각 라이트·다크 |
-| 계약 | semantic 토큰 52개, 테마 4파일 모두 52/52 |
+| 계약 | semantic 토큰 53개, 테마 4파일 모두 53/53 |
 | 테마 CSS | 약 4.6KB, 라이트+다크 포함 |
 | 컴포넌트 CSS | 약 17.2KB (gzip 약 7.8KB), 컴포넌트 15종 전체 |
 | Vue 번들 | 약 25KB (gzip 약 7KB), `vue` 제외, core 포함 |
 | React 번들 | 약 22KB (gzip 약 6KB), `react` 제외, core 포함 |
-| 색 대비 | 글자 4.5:1·UI 3:1, 4개 테마·모드 조합 96쌍 통과 (tokens 빌드에서 계산) |
+| 색 대비 | 글자 4.5:1·UI 3:1, 4개 테마·모드 조합 104쌍 통과 (tokens 빌드에서 계산) |
 | 테스트 | core 61개 + vue 114개 + react 147개 (axe 위반 0, Vue·React 출력 동일성 포함) |
 | 적용 시험 (Vue) | 실제 Vue 프로젝트의 로그인 화면 1곳: 추가 10줄·삭제 7줄(+ Vuetify 공존용 CSS 8줄), 기존 테스트 227개 통과. 컴포넌트가 늘기 전(Button·Input 시점)의 시험이다 |
 | 적용 시험 (React) | ELLAFI(Next 16 + Tailwind 4) 전 화면을 DS로 교체: `tsc`·`lint`·테스트 35개·`next build` 통과. 로컬 tarball 연결 |

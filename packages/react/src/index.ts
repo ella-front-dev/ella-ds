@@ -1,8 +1,12 @@
-export type { BadgeVariant, ButtonVariant, CardShadow, ColorMode, ControlSize, ResolvedColorMode, Rule, SkeletonVariant } from './types';
+export type { BadgeVariant, ButtonVariant, CardShadow, ColorMode, ControlSize, ResolvedColorMode, Rule, SkeletonVariant, LinkTone, LinkUnderline } from './types';
 export { Badge } from './Badge';
 export type { BadgeProps } from './Badge';
 export { Button, buttonClassName } from './Button';
 export type { ButtonClassNameOptions, ButtonProps, LinkButtonProps } from './Button';
+export { Link } from './Link';
+export type { LinkProps } from './Link';
+export { linkClassName } from './linkClassName';
+export type { LinkClassNameOptions } from './linkClassName';
 export { Card } from './Card';
 export type { CardProps } from './Card';
 export { Input } from './Input';

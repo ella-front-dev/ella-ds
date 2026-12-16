@@ -2,5 +2,7 @@
 // 컴포넌트·훅은 클라이언트 번들(@ella-ds/react)에 있고, 서버에서는 이 파일의 함수만 호출한다. react를 import하지 않는다
 export { buttonClassName } from './buttonClassName';
 export type { ButtonClassNameOptions } from './buttonClassName';
+export { linkClassName } from './linkClassName';
+export type { LinkClassNameOptions } from './linkClassName';
 export { colorModeInitScript } from './colorModeInitScript';
 export { rules } from '@ella-ds/core';

@@ -8,7 +8,7 @@
 -->
 
 ## 요약 (5줄 이내)
-- 지금 상태: T1~T48 완료. css·tokens·vue·react **0.1.0 npm 공개(2026-12-11)**, npm 설치로 Vue·React 빈 앱 빌드·화면 확인. 토큰(primitive 86 + 계약 52), 테마 2개(ella, teal), 컴포넌트 16종 + ColorModeToggle·useColorMode. 테스트 core 65·vue 140·react 173
+- 지금 상태: T1~T50 완료. css·tokens·vue·react **0.1.0 npm 공개(2026-12-11)**, npm 설치로 Vue·React 빈 앱 빌드·화면 확인. 토큰(primitive 86 + 계약 53), 테마 2개(ella, teal), 컴포넌트 17종 + ColorModeToggle·useColorMode. 테스트 core 70·vue 146·react 183
 - 다음에 할 일(0.2.0까지 순서): 서비스 3곳 시범 적용(디자인 변경이 많을 것으로 예상, 로컬 tarball로 빠르게 반복) → 스타일 정리·T41 시각 검토 → GitHub Actions 배포(Trusted Publishing) → ADR 0006 → CLAUDE.md 구조 설명 갱신 여부 결정 → **0.2.0 배포** → 서비스를 ^0.2.0으로 한 번에 전환, 0.1.0 deprecate
 - 막힌 것·확인할 것: GitHub 이메일 비공개 설정(직접), 금지어 목록 단어 정하기(직접), 로딩 오버레이와 알림창 겹침 순서(미확인), 직접 배포는 패키지마다 npm 2FA 승인이 필요(CI 배포로 해결 예정)
 
@@ -61,11 +61,14 @@
 - [x] D. ella-vue-lab에서 `v-app`을 App으로 교체하고 Vuetify 의존성 제거
 - [x] E. ella-vue-lab `src/ds/` 중 겹치는 5개(Button·Chip·Dialog·Card·TextField) 교체, Link(4곳)·Menu(3곳) 등 DS 편입 여부 결정(Tabs·Carousel·Tooltip은 소비처 한 곳이라 보류)
 - [x] reviewer 검토: T35 App, T36~T39 → T48로 반영. 설명 체크 Q&A는 T36~T40 묶음이 남음
+- 시범 적용 중 서비스 코드에서 발견한 것은 각 서비스의 `progress.md`에 적는다 (career-hub: 2026-12-16 새로 만듦)
 - [ ] 결정 대기(시범 적용 화면 보고 결정): 입력 hover 테두리가 text.secondary를 빌림(다크 기본 테두리 대비 1.30으로 약함) → color.border.hover 계약 추가 여부, 체크박스 accent가 border.focus를 빌림 → color.control.checked 추가 여부. 2026-12-16 사용자 결정: 지금은 그대로 두고 화면 보며 정함
 - [ ] 모든 작업 후 공개용 `docs/design.md` 최종 갱신 (현재 구현 기준 초안은 T37에서 작성함)
 - [ ] ADR 0006 이후: SSR 테마·빌드/배포·RSC 경계 등 기능 구현 때 작성 (0002~0005는 작성함)
 
 ## 완료
+- T50 pack-local 스크립트(`pnpm pack:local <career-hub|ellafi|ella-vue-lab|all> [--install]`): 빌드 → 버전을 잠시 0.2.0-dev로 pack → 서비스 .ds-packs에 고정 이름(ella-ds-<pkg>.tgz)으로 복사, 서비스 package.json의 file: 경로를 고정 이름으로. --install은 lock 파일로 npm/pnpm을 고르고 tarball 경로를 직접 지정(같은 이름·버전이면 npm이 lock의 옛 해시로 캐시를 써서 새 tarball을 안 읽음). 처음에 npm 서비스(career-hub)에 pnpm install을 돌려 pnpm-lock이 생겼던 것을 지우고 고침. 개발 서버 실행 중 재설치하면 Next가 빈 패키지를 읽어 오류가 나므로 서버를 다시 켤 것
+- T49 Link: 계약 color.text.link(52→53, ella amber.800/amber.400, teal teal.700/teal.400, 대비 쌍 104), core getLinkClassName·getLinkAttrs, link.css(tone default·muted·accent, underline hover·always·none, current는 muted에서만 진하게, accent는 굵게, 밑줄 1px은 action.primary.bg 빌림), React Link·linkClassName(/server에도), Vue EdsLink·linkClassName, external(새 탭·rel·숨긴 안내, externalHint로 문구 변경). 색은 비교 화면으로 사용자 결정(라이트에서 밝은 강조색 글자는 대비 불가 → 진한 강조색+굵게+얇은 밑줄). reviewer 반영: current가 accent에 묻히던 것, 안내 문구 다국어, Vue가 props 전체를 core에 넘기던 것, 임시 폴더 정리. 남은 것: default는 본문 링크로 쓰면 색으로 구분 안 됨(주석으로 용도 명시), radius·gap 하드코딩. career-hub에 적용(사이드바·메뉴·연락처·푸터·블로그 Read more), 서버 컴포넌트는 linkClassName을 /server에서 가져와야 함(T39와 같은 오류를 다시 겪음)
 - T48 T35~T39 리뷰 반영: 대비 미달 수정(라이트 입력 테두리 gray.300→border.strong, 오류 테두리 red.500→600, 포커스 ella amber.800·teal teal.700, 체크박스 accent를 border.focus로), 대비 검사 96쌍(오류선·입력 테두리·회색 배경 위 포커스 추가, 제외 항목 주석), 테마 선택자 개선(다크 html 안의 [data-theme] 영역도 다크, 같은 요소에 data-mode="light"를 주면 라이트, :where()로 특이도 맞춤), App 다크 상속 테스트·axe 테스트, README /server 안내, design.md 갱신. 색은 비교 화면으로 사용자 확인
 - 0.1.0 npm 배포(2026-12-11): @ella-ds org 생성, pnpm publish -r(core는 private라 제외). 2FA가 패스키 방식이라 `!` 명령(비대화형)에서는 실패, 일반 터미널에서 패키지마다 브라우저 승인. react는 승인 대기 중 0.0.0-stage 임시 버전이 latest로 보였다가 승인 뒤 0.1.0. npmjs.com 검색 반영은 늦지만 설치는 바로 됨. README에 0.x 안내 추가
 - T47 nodenext 앱 타입 지원: 앱이 moduleResolution node16·nodenext이면 dist/types의 확장자 없는 상대 경로를 못 읽고, skipLibCheck가 켜져 있으면 조용히 any가 됨(T46 이전부터 있던 문제). 소스는 bundler 기준이라 그대로 두고, `scripts/fix-dist-types.mjs`(T46 스크립트 이름 변경)가 빌드 결과물의 상대 경로에 .js·/index.js·.vue.js를 붙이고 가리키는 선언이 없거나 확장자 없는 경로가 남으면 빌드 실패. 방법 B(소스 210곳에 .js)는 변경이 크고 .vue import에 못 써서 제외. 검증: pnpm pack tarball을 빈 앱에 풀어 nodenext·bundler 모두 core 타입(rules 등) 확인, libcheck 켠 nodenext에서 @ella-ds 경로 오류 0. reviewer: 중간 1건('.'·'..' 경로 누락) 반영, 나머지 낮음(declare module·require 형태 미지원, 주석 안 예시도 검사, .json import 시 빌드 실패)은 주석·현행 유지

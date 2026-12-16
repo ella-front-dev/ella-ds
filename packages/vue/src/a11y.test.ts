@@ -3,6 +3,7 @@ import { mount } from '@vue/test-utils';
 import { h } from 'vue';
 import { describe, expect, it } from 'vitest';
 import Badge from './Badge.vue';
+import Link from './Link.vue';
 import Button from './Button.vue';
 import Card from './Card.vue';
 import ColorModeToggle from './ColorModeToggle.vue';
@@ -42,6 +43,12 @@ describe('axe 위반 0', () => {
     expect(await violations(Button, { props: { href: '/a' }, slots: { default: '이동' } })).toEqual([]);
     expect(await violations(Button, { props: { href: '/a', disabled: true }, slots: { default: '이동' } })).toEqual([]);
     expect(await violations(Button, { props: { href: '/a', loading: true }, slots: { default: '이동 중' } })).toEqual([]);
+  });
+
+  it('Link 기본·외부·current·tone', async () => {
+    expect(await violations(Link, { props: { href: '/a' }, slots: { default: '이동' } })).toEqual([]);
+    expect(await violations(Link, { props: { href: 'https://example.com', external: true, tone: 'accent' }, slots: { default: 'GitHub' } })).toEqual([]);
+    expect(await violations(Link, { props: { href: '/', current: true, tone: 'muted', underline: 'always' }, slots: { default: '홈' } })).toEqual([]);
   });
 
   it('Badge 모든 variant', async () => {

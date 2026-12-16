@@ -3,6 +3,7 @@ import axe from 'axe-core';
 import type { ReactElement } from 'react';
 import { describe, expect, it } from 'vitest';
 import { Badge } from './Badge';
+import { Link } from './Link';
 import { Button } from './Button';
 import { Card } from './Card';
 import { ColorModeToggle } from './ColorModeToggle';
@@ -41,6 +42,12 @@ describe('axe 위반 0', () => {
     expect(await violations(<Button href="/a">이동</Button>)).toEqual([]);
     expect(await violations(<Button href="/a" disabled>이동</Button>)).toEqual([]);
     expect(await violations(<Button href="/a" loading>이동 중</Button>)).toEqual([]);
+  });
+
+  it('Link 기본·외부·current·tone', async () => {
+    expect(await violations(<Link href="/a">이동</Link>)).toEqual([]);
+    expect(await violations(<Link href="https://example.com" external tone="accent">GitHub</Link>)).toEqual([]);
+    expect(await violations(<Link href="/" current tone="muted" underline="always">홈</Link>)).toEqual([]);
   });
 
   it('Badge 모든 variant', async () => {

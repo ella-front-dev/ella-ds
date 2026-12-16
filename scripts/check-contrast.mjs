@@ -52,6 +52,8 @@ const pairs = [
   ['color.text.primary', 'color.action.secondary.bgHover', TEXT, 'secondary 버튼 hover'],
   ['color.text.secondary', 'color.bg.canvas', TEXT, '보조 글자'],
   ['color.text.secondary', 'color.bg.surface', TEXT, '보조 글자·도움말·placeholder'],
+  ['color.text.link', 'color.bg.canvas', TEXT, '링크'],
+  ['color.text.link', 'color.bg.surface', TEXT, '카드 안 링크'],
   ['color.text.onAction', 'color.action.primary.bg', TEXT, 'primary 버튼'],
   ['color.text.onAction', 'color.action.primary.bgHover', TEXT, 'primary 버튼 hover'],
   ['color.text.onAction', 'color.action.primary.bgPressed', TEXT, 'primary 버튼 pressed'],
