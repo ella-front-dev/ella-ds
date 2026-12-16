@@ -42,6 +42,48 @@
         "$value": "#0B0E14"
       }
     },
+    "stone": {
+      "50": {
+        "$type": "color",
+        "$value": "#F6F6F5"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#EDEBE8"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#D7D3CE"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#B9B2AA"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#A3998E"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#918579"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#6F655B"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#453F38"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#272320"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#11100E"
+      }
+    },
     "blue": {
       "50": {
         "$type": "color",
@@ -407,6 +449,26 @@
       "$type": "shadow",
       "$value": {
         "color": "#0B0E1433",
+        "offsetX": "0px",
+        "offsetY": "4px",
+        "blur": "12px",
+        "spread": "0px"
+      }
+    },
+    "smStone": {
+      "$type": "shadow",
+      "$value": {
+        "color": "#11100E26",
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "2px",
+        "spread": "0px"
+      }
+    },
+    "mdStone": {
+      "$type": "shadow",
+      "$value": {
+        "color": "#11100E33",
         "offsetX": "0px",
         "offsetY": "4px",
         "blur": "12px",

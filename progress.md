@@ -8,7 +8,7 @@
 -->
 
 ## 요약 (5줄 이내)
-- 지금 상태: T1~T50 완료. css·tokens·vue·react **0.1.0 npm 공개(2026-12-11)**, npm 설치로 Vue·React 빈 앱 빌드·화면 확인. 토큰(primitive 86 + 계약 53), 테마 2개(ella, teal), 컴포넌트 17종 + ColorModeToggle·useColorMode. 테스트 core 70·vue 146·react 183
+- 지금 상태: T1~T51 완료. css·tokens·vue·react **0.1.0 npm 공개(2026-12-11)**, npm 설치로 Vue·React 빈 앱 빌드·화면 확인. 토큰(primitive 98 + 계약 53), 테마 2개(ella, teal), 컴포넌트 17종 + ColorModeToggle·useColorMode. 테스트 core 70·vue 146·react 183
 - 다음에 할 일(0.2.0까지 순서): 서비스 3곳 시범 적용(디자인 변경이 많을 것으로 예상, 로컬 tarball로 빠르게 반복) → 스타일 정리·T41 시각 검토 → GitHub Actions 배포(Trusted Publishing) → ADR 0006 → CLAUDE.md 구조 설명 갱신 여부 결정 → **0.2.0 배포** → 서비스를 ^0.2.0으로 한 번에 전환, 0.1.0 deprecate
 - 막힌 것·확인할 것: GitHub 이메일 비공개 설정(직접), 금지어 목록 단어 정하기(직접), 로딩 오버레이와 알림창 겹침 순서(미확인), 직접 배포는 패키지마다 npm 2FA 승인이 필요(CI 배포로 해결 예정)
 
@@ -67,6 +67,7 @@
 - [ ] ADR 0006 이후: SSR 테마·빌드/배포·RSC 경계 등 기능 구현 때 작성 (0002~0005는 작성함)
 
 ## 완료
+- T51 ella 회색을 stone으로: career-hub 화면에서 "전체 톤이 차갑다"(푸른 회색 + 호박색 강조가 안 맞음) → 비교 화면(지금·중립·stone·sand)에서 사용자가 stone 선택. primitive color.stone 10단계(gray와 HSL 밝기 같게, 색상 30°·채도 10%)와 shadow.smStone·mdStone(stone.900 알파) 추가(86→98), ella light·dark의 gray 참조 14개씩 교체, teal은 gray 유지. 대비 104쌍 통과. reviewer: 라이트 그림자가 gray hex라 푸른 기가 남던 것 반영. 남은 것(검사 밖 짝, 원래부터 3:1 미만): 라이트 테두리 1.94·스켈레톤 1.25~1.38로 약간 낮아짐 → 스타일 정리(T41) 때 화면으로 확인. 이제 ella의 text.onAction은 stone.900
 - T50 pack-local 스크립트(`pnpm pack:local <career-hub|ellafi|ella-vue-lab|all> [--install]`): 빌드 → 버전을 잠시 0.2.0-dev로 pack → 서비스 .ds-packs에 고정 이름(ella-ds-<pkg>.tgz)으로 복사, 서비스 package.json의 file: 경로를 고정 이름으로. --install은 lock 파일로 npm/pnpm을 고르고 tarball 경로를 직접 지정(같은 이름·버전이면 npm이 lock의 옛 해시로 캐시를 써서 새 tarball을 안 읽음). 처음에 npm 서비스(career-hub)에 pnpm install을 돌려 pnpm-lock이 생겼던 것을 지우고 고침. 개발 서버 실행 중 재설치하면 Next가 빈 패키지를 읽어 오류가 나므로 서버를 다시 켤 것
 - T49 Link: 계약 color.text.link(52→53, ella amber.800/amber.400, teal teal.700/teal.400, 대비 쌍 104), core getLinkClassName·getLinkAttrs, link.css(tone default·muted·accent, underline hover·always·none, current는 muted에서만 진하게, accent는 굵게, 밑줄 1px은 action.primary.bg 빌림), React Link·linkClassName(/server에도), Vue EdsLink·linkClassName, external(새 탭·rel·숨긴 안내, externalHint로 문구 변경). 색은 비교 화면으로 사용자 결정(라이트에서 밝은 강조색 글자는 대비 불가 → 진한 강조색+굵게+얇은 밑줄). reviewer 반영: current가 accent에 묻히던 것, 안내 문구 다국어, Vue가 props 전체를 core에 넘기던 것, 임시 폴더 정리. 남은 것: default는 본문 링크로 쓰면 색으로 구분 안 됨(주석으로 용도 명시), radius·gap 하드코딩. career-hub에 적용(사이드바·메뉴·연락처·푸터·블로그 Read more), 서버 컴포넌트는 linkClassName을 /server에서 가져와야 함(T39와 같은 오류를 다시 겪음)
 - T48 T35~T39 리뷰 반영: 대비 미달 수정(라이트 입력 테두리 gray.300→border.strong, 오류 테두리 red.500→600, 포커스 ella amber.800·teal teal.700, 체크박스 accent를 border.focus로), 대비 검사 96쌍(오류선·입력 테두리·회색 배경 위 포커스 추가, 제외 항목 주석), 테마 선택자 개선(다크 html 안의 [data-theme] 영역도 다크, 같은 요소에 data-mode="light"를 주면 라이트, :where()로 특이도 맞춤), App 다크 상속 테스트·axe 테스트, README /server 안내, design.md 갱신. 색은 비교 화면으로 사용자 확인

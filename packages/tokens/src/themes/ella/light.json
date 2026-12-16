@@ -3,23 +3,23 @@
     "bg": {
       "canvas": {
         "$type": "color",
-        "$value": "{color.gray.100}"
+        "$value": "{color.stone.100}"
       },
       "surface": {
         "$type": "color",
-        "$value": "{color.gray.50}"
+        "$value": "{color.stone.50}"
       },
       "subtle": {
         "$type": "color",
-        "$value": "{color.gray.200}"
+        "$value": "{color.stone.200}"
       },
       "skeleton": {
         "$type": "color",
-        "$value": "{color.gray.200}"
+        "$value": "{color.stone.200}"
       },
       "skeletonHighlight": {
         "$type": "color",
-        "$value": "{color.gray.100}"
+        "$value": "{color.stone.100}"
       },
       "scrim": {
         "$type": "color",
@@ -29,19 +29,19 @@
     "text": {
       "primary": {
         "$type": "color",
-        "$value": "{color.gray.900}"
+        "$value": "{color.stone.900}"
       },
       "secondary": {
         "$type": "color",
-        "$value": "{color.gray.600}"
+        "$value": "{color.stone.600}"
       },
       "disabled": {
         "$type": "color",
-        "$value": "{color.gray.400}"
+        "$value": "{color.stone.400}"
       },
       "onAction": {
         "$type": "color",
-        "$value": "{color.gray.900}"
+        "$value": "{color.stone.900}"
       },
       "link": {
         "$type": "color",
@@ -51,11 +51,11 @@
     "border": {
       "default": {
         "$type": "color",
-        "$value": "{color.gray.300}"
+        "$value": "{color.stone.300}"
       },
       "strong": {
         "$type": "color",
-        "$value": "{color.gray.500}"
+        "$value": "{color.stone.500}"
       },
       "focus": {
         "$type": "color",
@@ -80,15 +80,15 @@
       "secondary": {
         "bg": {
           "$type": "color",
-          "$value": "{color.gray.50}"
+          "$value": "{color.stone.50}"
         },
         "bgHover": {
           "$type": "color",
-          "$value": "{color.gray.200}"
+          "$value": "{color.stone.200}"
         },
         "border": {
           "$type": "color",
-          "$value": "{color.gray.400}"
+          "$value": "{color.stone.400}"
         }
       },
       "danger": {
@@ -255,11 +255,11 @@
     "card": {
       "sm": {
         "$type": "shadow",
-        "$value": "{shadow.sm}"
+        "$value": "{shadow.smStone}"
       },
       "md": {
         "$type": "shadow",
-        "$value": "{shadow.md}"
+        "$value": "{shadow.mdStone}"
       }
     }
   }
