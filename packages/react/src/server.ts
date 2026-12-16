@@ -4,5 +4,5 @@ export { buttonClassName } from './buttonClassName';
 export type { ButtonClassNameOptions } from './buttonClassName';
 export { linkClassName } from './linkClassName';
 export type { LinkClassNameOptions } from './linkClassName';
-export { colorModeInitScript } from './colorModeInitScript';
+export { colorModeInitScript, createColorModeInitScript } from './colorModeInitScript';
 export { rules } from '@ella-ds/core';

@@ -43,6 +43,20 @@ describe('ColorModeToggle', () => {
     expect(screen.getByRole('button', { name: '다크 모드' }).getAttribute('aria-pressed')).toBe('true');
   });
 
+  it('defaultMode: 저장값이 없으면 시스템 설정 대신 기본 모드, 저장값이 있으면 저장값', async () => {
+    stubSystem(false);
+    const { ColorModeToggle } = await load();
+    const { unmount } = render(<ColorModeToggle defaultMode="dark" />);
+    expect(mode()).toBe('dark');
+    expect(screen.getByRole('button', { name: '다크 모드' }).getAttribute('aria-pressed')).toBe('true');
+    unmount();
+
+    localStorage.setItem('eds-color-mode', 'light');
+    const again = await load();
+    render(<again.ColorModeToggle defaultMode="dark" />);
+    expect(mode()).toBe('light');
+  });
+
   it('누르면 반대 모드로 바꾸고 저장한다', async () => {
     stubSystem(false);
     const { ColorModeToggle } = await load();

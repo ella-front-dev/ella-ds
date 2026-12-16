@@ -16,11 +16,13 @@ const mode = ref<ColorMode>('system');
 const systemDark = ref(false);
 let started = false;
 
+let defaultMode: ColorMode = 'system';
+
 function readStored(): ColorMode {
   try {
-    return parseColorMode(localStorage.getItem(COLOR_MODE_STORAGE_KEY));
+    return parseColorMode(localStorage.getItem(COLOR_MODE_STORAGE_KEY), defaultMode);
   } catch {
-    return 'system';
+    return defaultMode;
   }
 }
 
@@ -49,7 +51,17 @@ function start() {
   );
 }
 
-export function useColorMode() {
+export interface ColorModeOptions {
+  // 저장된 선택이 없을 때의 모드(기본 system). colorModeInitScript를 만들 때와 같은 값을 준다
+  defaultMode?: ColorMode;
+}
+
+export function useColorMode(options: ColorModeOptions = {}) {
+  // 상태를 앱 전체가 공유하므로 시작 전에 처음 받은 기본값을 쓴다 (모든 사용처가 같은 값을 주는 것을 전제)
+  if (!started && options.defaultMode) {
+    defaultMode = options.defaultMode;
+    mode.value = defaultMode;
+  }
   onMounted(start);
   const resolved = computed(() => resolveColorMode(mode.value, systemDark.value));
 
@@ -69,3 +81,8 @@ export function useColorMode() {
 
 // <head>에 인라인 <script>로 넣는다 (첫 페인트 전에 data-mode를 정해 깜빡임을 막는다)
 export const colorModeInitScript = getColorModeInitScript();
+
+// 저장된 선택이 없을 때 기본 모드를 정한다 (예: 다크 기본 사이트는 createColorModeInitScript('dark'))
+export function createColorModeInitScript(next: ColorMode): string {
+  return getColorModeInitScript(next);
+}

@@ -16,12 +16,12 @@ let memoryMode: ColorMode | null = null;
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((listener) => listener());
 
-function readMode(): ColorMode {
+function readMode(defaultMode: ColorMode): ColorMode {
   if (memoryMode) return memoryMode;
   try {
-    return parseColorMode(localStorage.getItem(COLOR_MODE_STORAGE_KEY));
+    return parseColorMode(localStorage.getItem(COLOR_MODE_STORAGE_KEY), defaultMode);
   } catch {
-    return 'system';
+    return defaultMode;
   }
 }
 
@@ -50,6 +50,11 @@ function subscribeSystem(onChange: () => void) {
   return () => query.removeEventListener('change', onChange);
 }
 
+export interface ColorModeOptions {
+  // 저장된 선택이 없을 때의 모드(기본 system). colorModeInitScript를 만들 때와 같은 값을 준다
+  defaultMode?: ColorMode;
+}
+
 export interface ColorModeState {
   // 사용자가 고른 값 (system 포함)
   mode: ColorMode;
@@ -60,8 +65,9 @@ export interface ColorModeState {
 }
 
 // <html data-mode>를 이 훅이 관리한다. 서버에서는 system·light로 시작하고, 첫 페인트 전 깜빡임은 colorModeInitScript가 막는다
-export function useColorMode(): ColorModeState {
-  const mode = useSyncExternalStore(subscribeMode, readMode, () => 'system' as const);
+export function useColorMode({ defaultMode = 'system' }: ColorModeOptions = {}): ColorModeState {
+  const getMode = useCallback(() => readMode(defaultMode), [defaultMode]);
+  const mode = useSyncExternalStore(subscribeMode, getMode, () => defaultMode);
   const systemDark = useSyncExternalStore(subscribeSystem, readSystemDark, () => false);
   const resolved = resolveColorMode(mode, systemDark);
 
@@ -85,4 +91,4 @@ export function useColorMode(): ColorModeState {
 }
 
 // <head>에 인라인 <script>로 넣는다: <script dangerouslySetInnerHTML={{ __html: colorModeInitScript }} />
-export { colorModeInitScript } from './colorModeInitScript';
+export { colorModeInitScript, createColorModeInitScript } from './colorModeInitScript';

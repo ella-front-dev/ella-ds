@@ -2,11 +2,14 @@ import type { ReactNode } from 'react';
 import { Button } from './Button';
 import type { ButtonProps } from './Button';
 import { useColorMode } from './useColorMode';
+import type { ColorMode } from './types';
 
 export interface ColorModeToggleProps extends Omit<ButtonProps, 'onClick' | 'variant' | 'iconOnly' | 'children' | 'href'> {
   // 접근성 이름. 상태(눌림 여부)는 aria-pressed로 따로 알린다
   label?: string;
   icon?: { light: ReactNode; dark: ReactNode };
+  // 저장된 선택이 없을 때의 모드. createColorModeInitScript에 준 값과 같게 둔다
+  defaultMode?: ColorMode;
 }
 
 const sun = (
@@ -23,8 +26,8 @@ const moon = (
 );
 
 // 다크 모드면 눌린 상태(aria-pressed=true). 아이콘은 현재 모드를 보여준다
-export function ColorModeToggle({ label = '다크 모드', icon, ...rest }: ColorModeToggleProps) {
-  const { resolved, toggle } = useColorMode();
+export function ColorModeToggle({ label = '다크 모드', icon, defaultMode, ...rest }: ColorModeToggleProps) {
+  const { resolved, toggle } = useColorMode({ defaultMode });
   const icons = icon ?? { light: sun, dark: moon };
   return (
     <Button {...rest} variant="ghost" iconOnly aria-label={label} aria-pressed={resolved === 'dark'} onClick={toggle}>

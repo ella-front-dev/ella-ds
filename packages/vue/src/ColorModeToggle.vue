@@ -2,11 +2,13 @@
 import Button from './Button.vue';
 import { useColorMode } from './useColorMode';
 
-withDefaults(defineProps<{ label?: string }>(), { label: '다크 모드' });
+import type { ColorMode } from './types';
+
+const props = withDefaults(defineProps<{ label?: string; defaultMode?: ColorMode }>(), { label: '다크 모드', defaultMode: undefined });
 
 // 다크 모드면 눌린 상태(aria-pressed=true). 슬롯으로 아이콘을 바꿀 수 있고, 기본은 현재 모드를 보여주는 해·달
 // (템플릿 맨 위에 주석을 두면 루트가 여러 개가 되어 속성이 Button으로 전달되지 않는다)
-const { resolved, toggle } = useColorMode();
+const { resolved, toggle } = useColorMode({ defaultMode: props.defaultMode });
 </script>
 
 <template>

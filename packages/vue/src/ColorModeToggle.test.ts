@@ -47,6 +47,22 @@ describe('EdsColorModeToggle', () => {
     expect(w.attributes('aria-label')).toBe('다크 모드');
   });
 
+  it('defaultMode: 저장값이 없으면 시스템 설정 대신 기본 모드, 저장값이 있으면 저장값', async () => {
+    stubSystem(false);
+    const first = await load();
+    const w = first.mount(first.Toggle, { props: { defaultMode: 'dark' } });
+    await tick();
+    expect(mode()).toBe('dark');
+    expect(w.attributes('aria-pressed')).toBe('true');
+    w.unmount();
+
+    localStorage.setItem('eds-color-mode', 'light');
+    const second = await load();
+    second.mount(second.Toggle, { props: { defaultMode: 'dark' } });
+    await tick();
+    expect(mode()).toBe('light');
+  });
+
   it('누르면 반대 모드로 바꾸고 저장한다', async () => {
     stubSystem(false);
     const { Toggle, mount } = await load();
