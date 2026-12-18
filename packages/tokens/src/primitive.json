@@ -42,6 +42,10 @@
         "$value": "#0B0E14"
       }
     },
+    "white": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
     "stone": {
       "50": {
         "$type": "color",

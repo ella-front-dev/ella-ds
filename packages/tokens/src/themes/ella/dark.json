@@ -102,6 +102,12 @@
         }
       }
     },
+    "accent": {
+      "decorative": {
+        "$type": "color",
+        "$value": "{color.amber.500}"
+      }
+    },
     "feedback": {
       "danger": {
         "text": {

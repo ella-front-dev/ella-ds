@@ -7,8 +7,8 @@
     text-decoration-line: none;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
-    /* 밑줄은 장식이라 대비 기준이 없어 강조색(버튼 배경)을 빌린다 */
-    text-decoration-color: var(--eds-color-action-primary-bg);
+    /* 밑줄은 장식이라 대비 기준이 없어 밝은 장식용 강조색을 쓴다 */
+    text-decoration-color: var(--eds-color-accent-decorative);
     transition: color var(--eds-motion-duration-control);
     cursor: pointer;
   }

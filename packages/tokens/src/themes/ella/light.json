@@ -7,7 +7,7 @@
       },
       "surface": {
         "$type": "color",
-        "$value": "{color.stone.50}"
+        "$value": "{color.white}"
       },
       "subtle": {
         "$type": "color",
@@ -41,7 +41,7 @@
       },
       "onAction": {
         "$type": "color",
-        "$value": "{color.stone.900}"
+        "$value": "{color.white}"
       },
       "link": {
         "$type": "color",
@@ -66,21 +66,21 @@
       "primary": {
         "bg": {
           "$type": "color",
-          "$value": "{color.amber.500}"
+          "$value": "{color.amber.800}"
         },
         "bgHover": {
           "$type": "color",
-          "$value": "{color.amber.400}"
+          "$value": "{color.amber.900}"
         },
         "bgPressed": {
           "$type": "color",
-          "$value": "{color.amber.600}"
+          "$value": "{color.amber.900}"
         }
       },
       "secondary": {
         "bg": {
           "$type": "color",
-          "$value": "{color.stone.50}"
+          "$value": "{color.white}"
         },
         "bgHover": {
           "$type": "color",
@@ -94,12 +94,18 @@
       "danger": {
         "bg": {
           "$type": "color",
-          "$value": "{color.red.500}"
+          "$value": "{color.red.700}"
         },
         "bgHover": {
           "$type": "color",
-          "$value": "{color.red.400}"
+          "$value": "{color.red.800}"
         }
+      }
+    },
+    "accent": {
+      "decorative": {
+        "$type": "color",
+        "$value": "{color.amber.500}"
       }
     },
     "feedback": {

@@ -102,6 +102,12 @@
         }
       }
     },
+    "accent": {
+      "decorative": {
+        "$type": "color",
+        "$value": "{color.teal.400}"
+      }
+    },
     "feedback": {
       "danger": {
         "text": {

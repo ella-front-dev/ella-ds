@@ -8,7 +8,7 @@
 -->
 
 ## 요약 (5줄 이내)
-- 지금 상태: T1~T52 완료. css·tokens·vue·react **0.1.0 npm 공개(2026-12-11)**, npm 설치로 Vue·React 빈 앱 빌드·화면 확인. 토큰(primitive 98 + 계약 53), 테마 2개(ella, teal), 컴포넌트 17종 + ColorModeToggle·useColorMode. 테스트 core 72·vue 147·react 184
+- 지금 상태: T1~T53 완료. css·tokens·vue·react **0.1.0 npm 공개(2026-12-11)**, npm 설치로 Vue·React 빈 앱 빌드·화면 확인. 토큰(primitive 98 + 계약 54), 테마 2개(ella, teal), 컴포넌트 17종 + ColorModeToggle·useColorMode. 테스트 core 72·vue 147·react 184
 - 다음에 할 일(0.2.0까지 순서): 서비스 3곳 시범 적용(디자인 변경이 많을 것으로 예상, 로컬 tarball로 빠르게 반복) → 스타일 정리·T41 시각 검토 → GitHub Actions 배포(Trusted Publishing) → ADR 0006 → CLAUDE.md 구조 설명 갱신 여부 결정 → **0.2.0 배포** → 서비스를 ^0.2.0으로 한 번에 전환, 0.1.0 deprecate
 - 막힌 것·확인할 것: GitHub 이메일 비공개 설정(직접), 금지어 목록 단어 정하기(직접), 로딩 오버레이와 알림창 겹침 순서(미확인), 직접 배포는 패키지마다 npm 2FA 승인이 필요(CI 배포로 해결 예정)
 
@@ -67,6 +67,7 @@
 - [ ] ADR 0006 이후: SSR 테마·빌드/배포·RSC 경계 등 기능 구현 때 작성 (0002~0005는 작성함)
 
 ## 완료
+- T53 ella 라이트 대비·장식색: ELLAFI 라이트가 "아무것도 눈에 안 들어온다"(회색 위 회색, 포인트 색 부족) → 실제 화면 미리보기로 사용자 결정. 라이트 bg.surface·action.secondary.bg를 새 primitive color.white로, action.primary amber.500→800(hover·pressed 900)·text.onAction white, 그 때문에 danger 흰 글자 대비 미달(3.42) → danger red.700/800(teal과 같게). 계약 color.accent.decorative 추가(53→54, 장식 전용이라 대비 검사 제외, ella amber.500·teal teal.700/400), link.css 밑줄이 사용. 대비 104쌍 통과. reviewer 반영: secondary.bg 흰색, design.md 개수·decorative 설명. 남은 것: primary hover와 pressed가 같은 amber.900(더 진한 단계 없음) → T41
 - T52 색 모드 기본값(defaultMode): career-hub가 저장값이 없을 때 시스템 대신 다크로 시작하도록. 우선순위 저장값 > defaultMode > system. core parseColorMode(raw, fallback)·getColorModeInitScript(defaultMode), React·Vue useColorMode({ defaultMode })·ColorModeToggle defaultMode·createColorModeInitScript(React는 /server에도). reviewer 반영: 초기화 스크립트에 들어가는 defaultMode를 세 값으로 검사(타입 없는 호출의 스크립트 주입 방지)·테스트. 남은 것(낮음): Vue는 모듈 공유 상태라 첫 호출의 defaultMode만 반영, SSR·parity 테스트에 defaultMode 경우 없음
 - T51 ella 회색을 stone으로: career-hub 화면에서 "전체 톤이 차갑다"(푸른 회색 + 호박색 강조가 안 맞음) → 비교 화면(지금·중립·stone·sand)에서 사용자가 stone 선택. primitive color.stone 10단계(gray와 HSL 밝기 같게, 색상 30°·채도 10%)와 shadow.smStone·mdStone(stone.900 알파) 추가(86→98), ella light·dark의 gray 참조 14개씩 교체, teal은 gray 유지. 대비 104쌍 통과. reviewer: 라이트 그림자가 gray hex라 푸른 기가 남던 것 반영. 남은 것(검사 밖 짝, 원래부터 3:1 미만): 라이트 테두리 1.94·스켈레톤 1.25~1.38로 약간 낮아짐 → 스타일 정리(T41) 때 화면으로 확인. 이제 ella의 text.onAction은 stone.900
 - T50 pack-local 스크립트(`pnpm pack:local <career-hub|ellafi|ella-vue-lab|all> [--install]`): 빌드 → 버전을 잠시 0.2.0-dev로 pack → 서비스 .ds-packs에 고정 이름(ella-ds-<pkg>.tgz)으로 복사, 서비스 package.json의 file: 경로를 고정 이름으로. --install은 lock 파일로 npm/pnpm을 고르고 tarball 경로를 직접 지정(같은 이름·버전이면 npm이 lock의 옛 해시로 캐시를 써서 새 tarball을 안 읽음). 처음에 npm 서비스(career-hub)에 pnpm install을 돌려 pnpm-lock이 생겼던 것을 지우고 고침. 개발 서버 실행 중 재설치하면 Next가 빈 패키지를 읽어 오류가 나므로 서버를 다시 켤 것
