@@ -13,7 +13,7 @@ const DEV_VERSION = '0.2.0-dev';
 const services = {
   'career-hub': { dir: '../ella-yoon-career-hub', packages: ['tokens', 'css', 'react'] },
   ellafi: { dir: '../ellafi', packages: ['tokens', 'css', 'react'] },
-  'ella-vue-lab': { dir: '../ella-vue-lab/apps/front', packages: ['tokens', 'css', 'vue'] },
+  'ella-vue-lab': { dir: '../ella-vue-lab', packages: ['tokens', 'css', 'vue'] },
   'react-lab': { dir: '../ella-react-lab', packages: ['tokens', 'css', 'react'] },
 };
 
