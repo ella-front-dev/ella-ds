@@ -68,6 +68,7 @@
 - [ ] ADR 0006 이후: SSR 테마·빌드/배포·RSC 경계 등 기능 구현 때 작성 (0002~0005는 작성함)
 
 ## 완료
+- T58 DateInput: 브라우저 input type=date를 Input으로 감쌈(Vue는 EdsInput, React는 Input 재사용, core getDateInputClassName·DATE_INPUT_CLASS_NAME), label·helperText·errorMessage·hideLabel·size·rules·min·max, 값은 YYYY-MM-DD 문자열(Vue v-model, React value·onChange 이벤트). date-input.css는 조상 data-mode=dark면 color-scheme dark(달력 아이콘). 토큰 추가 없음. 테스트 core 79·vue 161·react 200. 미해결: 달력 팝업 모양·언어는 브라우저 몫, React onChange는 문자열이 아니라 이벤트(Input과 같게), color-scheme은 테마 CSS와 달리 다크 안 라이트 안 다크(3중 중첩)는 처리 안 함, 실제 브라우저에서 아이콘 대비 미확인
 - T57 Table: 시맨틱 table(caption·thead·th scope=col), columns(key·header·align start|center|end·width)·rows, 셀 커스텀(Vue cell-<key> 슬롯 {row,value,index}·React column.render), caption 필수·hideCaption, emptyText(+Vue empty 슬롯), density default|compact, 데이터 행 hover(bg.subtle), end 열 고정폭 숫자, 가로 넘침은 래퍼 스크롤(role=region·tabindex=0·aria-label=caption). 토큰 추가 없음. 테스트 core 78·vue 155·react 193. 미해결: 래퍼가 넘치지 않아도 항상 탭 정지, 정렬·선택·페이지네이션 없음, 화면 확인 안 함
 - T56 teal 라이트 흰 카드: ella-vue-lab 로그인 전 화면에서 "카드가 바탕과 구분이 안 된다"(bg.surface gray.50 #f4f5f7 vs canvas #e8eaed) → 사용자가 테마 수정 선택. teal 라이트 bg.surface·action.secondary.bg를 color.white로(T53 ella와 같은 방식). 다크는 그대로. teal 쓰는 화면 전체에 반영됨
 - T54·T55 pack:local: react-lab 추가, ella-vue-lab 경로를 저장소 루트로

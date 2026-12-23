@@ -14,6 +14,7 @@ import ListItem from './ListItem.vue';
 import Pagination from './Pagination.vue';
 import Select from './Select.vue';
 import Table from './Table.vue';
+import DateInput from './DateInput.vue';
 import Spinner from './Spinner.vue';
 import Textarea from './Textarea.vue';
 import Checkbox from './Checkbox.vue';
@@ -141,5 +142,12 @@ describe('axe 위반 0', () => {
     expect(await violations(Table, { props: { columns, rows, caption: '주문' } })).toEqual([]);
     expect(await violations(Table, { props: { columns, rows, caption: '주문', hideCaption: true, density: 'compact' } })).toEqual([]);
     expect(await violations(Table, { props: { columns, rows: [], caption: '주문' } })).toEqual([]);
+  });
+
+  it('DateInput 기본·도움말·에러·disabled', async () => {
+    expect(await violations(DateInput, { props: { label: '시작일' } })).toEqual([]);
+    expect(await violations(DateInput, { props: { label: '시작일', helperText: '오늘 이후', min: '2026-01-01' } })).toEqual([]);
+    expect(await violations(DateInput, { props: { label: '시작일', errorMessage: '오류', hideLabel: true } })).toEqual([]);
+    expect(await violations(DateInput, { props: { label: '시작일' }, attrs: { disabled: true } })).toEqual([]);
   });
 });

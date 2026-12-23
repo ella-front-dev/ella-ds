@@ -42,3 +42,5 @@ export { App } from './App';
 export type { AppProps } from './App';
 export { Table } from './Table';
 export type { TableColumn, TableProps } from './Table';
+export { DateInput } from './DateInput';
+export type { DateInputProps } from './DateInput';

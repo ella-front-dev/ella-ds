@@ -27,3 +27,4 @@ export { default as EdsSelect } from './Select.vue';
 export { default as EdsApp } from './App.vue';
 export { default as EdsTable } from './Table.vue';
 export type { TableColumn } from './Table.vue';
+export { default as EdsDateInput } from './DateInput.vue';

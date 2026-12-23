@@ -8,9 +8,10 @@ pnpm add @ella-ds/tokens @ella-ds/css @ella-ds/react
 ```tsx
 import '@ella-ds/tokens/themes/ella.css';
 import '@ella-ds/css/index.css';
-import { Button, Input, Table } from '@ella-ds/react';
+import { Button, DateInput, Input, Table } from '@ella-ds/react';
 
 <Input label="이메일" />
+<DateInput label="시작일" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
 <Button variant="primary" loading={saving}>저장</Button>
 <Table columns={[{ key: 'name', header: '상품' }, { key: 'amount', header: '금액', align: 'end' }]} rows={orders} caption="주문 목록" />
 ```

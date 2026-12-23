@@ -46,3 +46,4 @@ export {
   getTableWrapperAttrs,
 } from './table';
 export type { TableColumn } from './table';
+export { DATE_INPUT_CLASS_NAME, getDateInputClassName } from './date-input';

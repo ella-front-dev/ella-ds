@@ -13,6 +13,7 @@ import { List, ListItem } from './List';
 import { Pagination } from './Pagination';
 import { Select } from './Select';
 import { Table } from './Table';
+import { DateInput } from './DateInput';
 import { Spinner } from './Spinner';
 import { Textarea } from './Textarea';
 import { Checkbox } from './Checkbox';
@@ -134,5 +135,12 @@ describe('axe 위반 0', () => {
     expect(await violations(<Table columns={columns} rows={rows} caption="주문" />)).toEqual([]);
     expect(await violations(<Table columns={columns} rows={rows} caption="주문" hideCaption density="compact" />)).toEqual([]);
     expect(await violations(<Table columns={columns} rows={[]} caption="주문" />)).toEqual([]);
+  });
+
+  it('DateInput 기본·도움말·에러·disabled', async () => {
+    expect(await violations(<DateInput label="시작일" />)).toEqual([]);
+    expect(await violations(<DateInput label="시작일" helperText="오늘 이후" min="2026-01-01" />)).toEqual([]);
+    expect(await violations(<DateInput label="시작일" errorMessage="오류" hideLabel />)).toEqual([]);
+    expect(await violations(<DateInput label="시작일" disabled />)).toEqual([]);
   });
 });

@@ -1,0 +1,20 @@
+/* semantic 변수(--eds-*)만 참조한다. 모양은 input.css의 .eds-input 규칙을 그대로 쓴다 */
+@layer eds.components {
+  /* 브라우저 기본 달력 아이콘·팝업 색은 color-scheme을 따른다. 다크 영역에서 아이콘이 배경에 묻히지 않게 맞춘다
+     (테마 CSS와 같은 기준: 조상에 data-mode="dark"가 있으면 다크, 그 안에 data-mode="light" 영역이 있으면 라이트) */
+  .eds-date-input {
+    color-scheme: light;
+  }
+  :where([data-mode="dark"]) .eds-date-input {
+    color-scheme: dark;
+  }
+  :where([data-mode="dark"] [data-mode="light"]) .eds-date-input {
+    color-scheme: light;
+  }
+  .eds-date-input::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+  }
+  .eds-date-input:disabled::-webkit-calendar-picker-indicator {
+    cursor: not-allowed;
+  }
+}

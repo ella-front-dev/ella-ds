@@ -8,10 +8,11 @@ pnpm add @ella-ds/tokens @ella-ds/css @ella-ds/vue
 ```js
 import '@ella-ds/tokens/themes/ella.css';
 import '@ella-ds/css/index.css';
-import { EdsButton, EdsInput, EdsTable } from '@ella-ds/vue';
+import { EdsButton, EdsDateInput, EdsInput, EdsTable } from '@ella-ds/vue';
 ```
 ```vue
 <eds-input v-model="email" label="이메일" />
+<eds-date-input v-model="startDate" label="시작일" min="2026-01-01" />
 <eds-button variant="primary" :loading="saving">저장</eds-button>
 <eds-table :columns="columns" :rows="orders" caption="주문 목록">
   <template #cell-amount="{ value }">{{ value.toLocaleString() }}원</template>

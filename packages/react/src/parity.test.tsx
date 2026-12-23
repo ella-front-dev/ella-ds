@@ -1,6 +1,6 @@
 // ADR-0001: Vue와 React 래퍼가 같은 입력에서 같은 HTML(태그·클래스·속성·텍스트 구조)을 내는지 비교한다.
 // 래퍼가 두 벌이라 규칙이 어긋나기 쉬운 곳을 테스트로 묶어 둔다.
-import { EdsApp, EdsBadge, EdsLink, EdsButton, EdsCard, EdsCheckbox, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSelect, EdsSkeleton, EdsSpinner, EdsTextarea, EdsTable } from '@ella-ds/vue';
+import { EdsApp, EdsBadge, EdsLink, EdsButton, EdsCard, EdsCheckbox, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSelect, EdsSkeleton, EdsSpinner, EdsTextarea, EdsTable, EdsDateInput } from '@ella-ds/vue';
 import type { Component } from 'vue';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
@@ -19,6 +19,7 @@ import { List, ListItem } from './List';
 import { Pagination } from './Pagination';
 import { Select } from './Select';
 import { Table } from './Table';
+import { DateInput } from './DateInput';
 import { Spinner } from './Spinner';
 import { Textarea } from './Textarea';
 import { Checkbox } from './Checkbox';
@@ -362,5 +363,16 @@ describe('Vue·React 출력 동일성', () => {
     expect(reactHtml(<Table columns={custom} rows={rows} caption="주문" />)).toBe(
       await vueHtml(EdsTable, { columns: columns.slice(0, 2), rows, caption: '주문' }, undefined, { 'cell-name': '바꿈' }),
     );
+  });
+
+  it('DateInput 기본·값·min/max·에러·크기', async () => {
+    expect(reactHtml(<DateInput label="시작일" />)).toBe(await vueHtml(EdsDateInput, { label: '시작일' }));
+    expect(reactHtml(<DateInput label="시작일" value="2026-12-23" onChange={() => {}} min="2026-01-01" max="2026-12-31" size="lg" />)).toBe(
+      await vueHtml(EdsDateInput, { label: '시작일', modelValue: '2026-12-23', min: '2026-01-01', max: '2026-12-31', size: 'lg' }),
+    );
+    expect(reactHtml(<DateInput label="시작일" helperText="오늘 이후" hideLabel disabled />)).toBe(
+      await vueHtml(EdsDateInput, { label: '시작일', helperText: '오늘 이후', hideLabel: true, disabled: true }),
+    );
+    expect(reactHtml(<DateInput label="시작일" errorMessage="오류" />)).toBe(await vueHtml(EdsDateInput, { label: '시작일', errorMessage: '오류' }));
   });
 });
