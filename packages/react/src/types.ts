@@ -10,3 +10,5 @@ export type LinkUnderline = 'hover' | 'always' | 'none';
 export type ColorMode = 'light' | 'dark' | 'system';
 export type ResolvedColorMode = 'light' | 'dark';
 export type Rule = (value: string) => true | string;
+export type TableAlign = 'start' | 'center' | 'end';
+export type TableDensity = 'default' | 'compact';

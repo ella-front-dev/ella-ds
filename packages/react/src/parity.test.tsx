@@ -1,6 +1,6 @@
 // ADR-0001: Vue와 React 래퍼가 같은 입력에서 같은 HTML(태그·클래스·속성·텍스트 구조)을 내는지 비교한다.
 // 래퍼가 두 벌이라 규칙이 어긋나기 쉬운 곳을 테스트로 묶어 둔다.
-import { EdsApp, EdsBadge, EdsLink, EdsButton, EdsCard, EdsCheckbox, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSelect, EdsSkeleton, EdsSpinner, EdsTextarea } from '@ella-ds/vue';
+import { EdsApp, EdsBadge, EdsLink, EdsButton, EdsCard, EdsCheckbox, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSelect, EdsSkeleton, EdsSpinner, EdsTextarea, EdsTable } from '@ella-ds/vue';
 import type { Component } from 'vue';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
@@ -18,6 +18,7 @@ import { Input } from './Input';
 import { List, ListItem } from './List';
 import { Pagination } from './Pagination';
 import { Select } from './Select';
+import { Table } from './Table';
 import { Spinner } from './Spinner';
 import { Textarea } from './Textarea';
 import { Checkbox } from './Checkbox';
@@ -337,5 +338,29 @@ describe('Vue·React 출력 동일성', () => {
   it('Checkbox 기본·도움말', async () => {
     expect(reactHtml(<Checkbox label="동의" />)).toBe(await vueHtml(EdsCheckbox, { label: '동의' }));
     expect(reactHtml(<Checkbox label="동의" helperText="필수" />)).toBe(await vueHtml(EdsCheckbox, { label: '동의', helperText: '필수' }));
+  });
+
+  it('Table 기본·정렬·너비·숨긴 caption·compact·빈 상태·셀 커스텀', async () => {
+    const columns = [
+      { key: 'name', header: '이름' },
+      { key: 'amount', header: '금액', align: 'end' as const, width: 120 },
+      { key: 'memo', header: '메모', align: 'center' as const, width: '20%' },
+    ];
+    const rows = [
+      { id: 'a', name: '사과', amount: 1200, memo: null },
+      { id: 'b', name: '배', amount: 0, memo: '메모' },
+    ];
+    expect(reactHtml(<Table columns={columns} rows={rows} caption="주문" />)).toBe(await vueHtml(EdsTable, { columns, rows, caption: '주문' }));
+    expect(reactHtml(<Table columns={columns} rows={rows} caption="주문" hideCaption density="compact" rowKey="id" className="mine" />)).toBe(
+      await vueHtml(EdsTable, { columns, rows, caption: '주문', hideCaption: true, density: 'compact', rowKey: 'id', class: 'mine' }),
+    );
+    expect(reactHtml(<Table columns={columns} rows={[]} caption="주문" />)).toBe(await vueHtml(EdsTable, { columns, rows: [], caption: '주문' }));
+    expect(reactHtml(<Table columns={columns} rows={[]} caption="주문" emptyText="없음" />)).toBe(
+      await vueHtml(EdsTable, { columns, rows: [], caption: '주문', emptyText: '없음' }),
+    );
+    const custom = [{ ...columns[0]!, render: () => '바꿈' }, columns[1]!];
+    expect(reactHtml(<Table columns={custom} rows={rows} caption="주문" />)).toBe(
+      await vueHtml(EdsTable, { columns: columns.slice(0, 2), rows, caption: '주문' }, undefined, { 'cell-name': '바꿈' }),
+    );
   });
 });

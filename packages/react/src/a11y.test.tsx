@@ -12,6 +12,7 @@ import { Input } from './Input';
 import { List, ListItem } from './List';
 import { Pagination } from './Pagination';
 import { Select } from './Select';
+import { Table } from './Table';
 import { Spinner } from './Spinner';
 import { Textarea } from './Textarea';
 import { Checkbox } from './Checkbox';
@@ -125,5 +126,13 @@ describe('axe 위반 0', () => {
   it('App 기본·theme', async () => {
     expect(await violations(<App><Button>저장</Button></App>)).toEqual([]);
     expect(await violations(<App theme="teal"><Button>저장</Button></App>)).toEqual([]);
+  });
+
+  it('Table 기본·숨긴 caption·빈 상태', async () => {
+    const columns = [{ key: 'name', header: '이름' }, { key: 'amount', header: '금액', align: 'end' as const }];
+    const rows = [{ name: '사과', amount: 1200 }];
+    expect(await violations(<Table columns={columns} rows={rows} caption="주문" />)).toEqual([]);
+    expect(await violations(<Table columns={columns} rows={rows} caption="주문" hideCaption density="compact" />)).toEqual([]);
+    expect(await violations(<Table columns={columns} rows={[]} caption="주문" />)).toEqual([]);
   });
 });

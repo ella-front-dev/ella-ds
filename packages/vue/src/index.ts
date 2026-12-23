@@ -1,4 +1,4 @@
-export type { BadgeVariant, ButtonVariant, CardShadow, ColorMode, ControlSize, ResolvedColorMode, Rule, SkeletonVariant, LinkTone, LinkUnderline } from './types';
+export type { BadgeVariant, ButtonVariant, CardShadow, ColorMode, ControlSize, ResolvedColorMode, Rule, SkeletonVariant, LinkTone, LinkUnderline, TableAlign, TableDensity } from './types';
 export { buttonClassName } from './buttonClassName';
 export type { ButtonClassNameOptions } from './buttonClassName';
 export { linkClassName } from './linkClassName';
@@ -25,3 +25,5 @@ export { default as EdsForm } from './Form.vue';
 export { rules } from '@ella-ds/core';
 export { default as EdsSelect } from './Select.vue';
 export { default as EdsApp } from './App.vue';
+export { default as EdsTable } from './Table.vue';
+export type { TableColumn } from './Table.vue';

@@ -1,4 +1,4 @@
-export type { BadgeVariant, ButtonVariant, CardShadow, ColorMode, ControlSize, ResolvedColorMode, Rule, SkeletonVariant, LinkTone, LinkUnderline } from './types';
+export type { BadgeVariant, ButtonVariant, CardShadow, ColorMode, ControlSize, ResolvedColorMode, Rule, SkeletonVariant, LinkTone, LinkUnderline, TableAlign, TableDensity } from './types';
 export { Badge } from './Badge';
 export type { BadgeProps } from './Badge';
 export { Button, buttonClassName } from './Button';
@@ -40,3 +40,5 @@ export { Select } from './Select';
 export type { SelectOption, SelectProps } from './Select';
 export { App } from './App';
 export type { AppProps } from './App';
+export { Table } from './Table';
+export type { TableColumn, TableProps } from './Table';

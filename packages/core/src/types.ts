@@ -5,3 +5,5 @@ export type CardShadow = 'none' | 'sm' | 'md';
 export type SkeletonVariant = 'text' | 'rect' | 'circle';
 export type LinkTone = 'default' | 'muted' | 'accent';
 export type LinkUnderline = 'hover' | 'always' | 'none';
+export type TableAlign = 'start' | 'center' | 'end';
+export type TableDensity = 'default' | 'compact';

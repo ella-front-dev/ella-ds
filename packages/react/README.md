@@ -8,10 +8,11 @@ pnpm add @ella-ds/tokens @ella-ds/css @ella-ds/react
 ```tsx
 import '@ella-ds/tokens/themes/ella.css';
 import '@ella-ds/css/index.css';
-import { Button, Input } from '@ella-ds/react';
+import { Button, Input, Table } from '@ella-ds/react';
 
 <Input label="이메일" />
 <Button variant="primary" loading={saving}>저장</Button>
+<Table columns={[{ key: 'name', header: '상품' }, { key: 'amount', header: '금액', align: 'end' }]} rows={orders} caption="주문 목록" />
 ```
 
 번들 맨 위에 `"use client"`가 있다. Next.js 서버 컴포넌트에서는 `@ella-ds/react/server`의 `buttonClassName`·`colorModeInitScript`·`rules`를 쓴다.

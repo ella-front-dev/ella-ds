@@ -13,6 +13,7 @@ import List from './List.vue';
 import ListItem from './ListItem.vue';
 import Pagination from './Pagination.vue';
 import Select from './Select.vue';
+import Table from './Table.vue';
 import Spinner from './Spinner.vue';
 import Textarea from './Textarea.vue';
 import Checkbox from './Checkbox.vue';
@@ -132,5 +133,13 @@ describe('axe 위반 0', () => {
   it('App 기본·theme', async () => {
     expect(await violations(App, { slots: { default: () => h(Button, null, () => '저장') } })).toEqual([]);
     expect(await violations(App, { props: { theme: 'teal' }, slots: { default: () => h(Button, null, () => '저장') } })).toEqual([]);
+  });
+
+  it('Table 기본·숨긴 caption·빈 상태', async () => {
+    const columns = [{ key: 'name', header: '이름' }, { key: 'amount', header: '금액', align: 'end' }];
+    const rows = [{ name: '사과', amount: 1200 }];
+    expect(await violations(Table, { props: { columns, rows, caption: '주문' } })).toEqual([]);
+    expect(await violations(Table, { props: { columns, rows, caption: '주문', hideCaption: true, density: 'compact' } })).toEqual([]);
+    expect(await violations(Table, { props: { columns, rows: [], caption: '주문' } })).toEqual([]);
   });
 });

@@ -1,0 +1,84 @@
+/* semantic 변수(--eds-*)만 참조한다. primitive·색 값 직접 사용 금지 */
+@layer eds.components {
+  /* 가로로 넘치면 표 대신 래퍼가 스크롤한다 (페이지 전체가 옆으로 밀리지 않게) */
+  .eds-table-wrapper {
+    position: relative;
+    max-width: 100%;
+    overflow-x: auto;
+    font-family: var(--eds-font-family-base);
+  }
+  .eds-table-wrapper:focus-visible {
+    outline: 2px solid var(--eds-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  .eds-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--eds-color-bg-surface);
+    color: var(--eds-color-text-primary);
+    font-size: var(--eds-size-control-md-font-size);
+    line-height: 1.4;
+  }
+
+  .eds-table__caption {
+    padding-bottom: var(--eds-size-control-sm-padding-y);
+    color: var(--eds-color-text-primary);
+    font-weight: 600;
+    text-align: start;
+  }
+  /* 시각적으로만 숨긴다 (스크린리더는 표 이름으로 읽는다) */
+  .eds-table__caption--hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .eds-table__header,
+  .eds-table__cell {
+    padding: var(--eds-size-control-md-padding-y) var(--eds-size-control-md-padding-x);
+    border-bottom: 1px solid var(--eds-color-border-default);
+    text-align: start;
+    vertical-align: middle;
+  }
+  .eds-table__header {
+    border-bottom-color: var(--eds-color-border-strong);
+    color: var(--eds-color-text-secondary);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* density */
+  .eds-table--compact {
+    font-size: var(--eds-size-control-sm-font-size);
+  }
+  .eds-table--compact .eds-table__header,
+  .eds-table--compact .eds-table__cell {
+    padding: var(--eds-size-control-sm-padding-y) var(--eds-size-control-sm-padding-x);
+  }
+
+  /* 정렬. 숫자 열(end)은 자릿수가 맞도록 고정폭 숫자를 쓴다 */
+  .eds-table__cell--end {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+  .eds-table__cell--center {
+    text-align: center;
+  }
+
+  /* 행 hover. 빈 상태 행은 보조 글자라 bg.subtle 위에서 대비가 모자라 제외한다 */
+  .eds-table__row:hover {
+    background-color: var(--eds-color-bg-subtle);
+  }
+
+  .eds-table__empty {
+    color: var(--eds-color-text-secondary);
+    text-align: center;
+  }
+}

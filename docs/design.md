@@ -67,7 +67,7 @@ vue/react → 얇은 래퍼                    core의 결과를 렌더링하고
 
 ## 5. 컴포넌트 API
 
-**목록** (core·css·Vue·React 모두): Button, Input, Textarea, Checkbox, Select, Badge, Card, Skeleton, Icon, Spinner, List/ListItem, Pagination, Overlay, Dialog, Form(+`rules`), App, ColorModeToggle(+`useColorMode`).
+**목록** (core·css·Vue·React 모두): Button, Input, Textarea, Checkbox, Select, Table, Badge, Card, Skeleton, Icon, Spinner, List/ListItem, Pagination, Overlay, Dialog, Form(+`rules`), App, ColorModeToggle(+`useColorMode`).
 
 **공통 규칙**
 - 클래스 접두사 `eds-`, 변형은 `eds-button--primary` 식 BEM.
@@ -89,6 +89,8 @@ vue/react → 얇은 래퍼                    core의 결과를 렌더링하고
 **Form과 검증**: 규칙은 `(값) => true | 오류문자열` 함수다(`rules.required`, `minLength`, `maxLength`, `pattern`). 입력란은 blur와 제출 때 검사하고, 제출하면 첫 오류 입력란으로 포커스를 옮긴다. 입력란은 Form에 context(React)·provide/inject(Vue)로 등록한다.
 
 **Select**: 브라우저 `<select>`를 감싼다. 키보드·스크린리더·모바일 선택창이 이미 안정적이라 접근성 위험이 작다. 옵션 모양 꾸미기, 다중 선택, 검색은 지원하지 않는다.
+
+**Table**: 시맨틱 `<table>`(`<caption>`, `<thead>`, `<th scope="col">`)로 그린다. `columns`(key·header·align `start|center|end`·width)와 `rows`를 받고, 셀은 Vue `cell-<key>` 슬롯(`{ row, value, index }`)·React `column.render(row, index)`로 바꾼다. `caption`은 필수(표의 접근성 이름)이고 `hideCaption`으로 화면에서만 숨긴다. 빈 상태는 `emptyText`(Vue는 `empty` 슬롯도), 밀도는 `density`(`default|compact`). `end` 열은 고정폭 숫자로 오른쪽 정렬한다. 가로로 넘치면 래퍼가 스크롤하며, 래퍼는 caption 이름의 `role="region"`·`tabindex="0"`이라 키보드로도 스크롤된다(넘침 여부는 DOM을 재야 알 수 있어 항상 포커스를 받는다). 정렬·선택·페이지네이션은 넣지 않았다.
 
 ## 6. 측정 목표
 
