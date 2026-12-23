@@ -8,14 +8,15 @@
 -->
 
 ## 요약 (5줄 이내)
-- 지금 상태: T1~T56 완료. css·tokens·vue·react **0.1.0 npm 공개(2026-12-11)**, npm 설치로 Vue·React 빈 앱 빌드·화면 확인. 토큰(primitive 98 + 계약 54), 테마 2개(ella, teal), 컴포넌트 17종 + ColorModeToggle·useColorMode. 테스트 core 72·vue 147·react 184
-- 다음에 할 일(0.2.0까지 순서): 서비스 3곳 시범 적용(디자인 변경이 많을 것으로 예상, 로컬 tarball로 빠르게 반복) → 스타일 정리·T41 시각 검토 → GitHub Actions 배포(Trusted Publishing) → ADR 0006 → CLAUDE.md 구조 설명 갱신 여부 결정 → **0.2.0 배포** → 서비스를 ^0.2.0으로 한 번에 전환, 0.1.0 deprecate
+- 지금 상태: T1~T59 완료(T57 Table, T58 DateInput, T59 color.scheme 토큰). 0.1.0 npm 공개(2026-12-11). 토큰 primitive 98 + 계약 55, 테마 2개, 컴포넌트 19종. 테스트 core 79·vue 161·react 200. 2026-12-23 커밋 메일 noreply로 기록 재작성·강제 푸시
+- 다음에 할 일: T60 Table·DateInput 리뷰 나머지(스크롤 영역은 넘칠 때만, Vue Table 제네릭, caption 경고, 미사용 getDateInputClassName) → accent 배지 → pack:local 경로 설정화 → progress 공개용 정리 → T41·ADR 0006·CHANGELOG → **0.2.0 배포** → 연습장 2곳 ^0.2.0 전환 → README·LICENSE → 3개 저장소 공개
 - 막힌 것·확인할 것: GitHub 이메일 비공개 설정(직접), 금지어 목록 단어 정하기(직접), 로딩 오버레이와 알림창 겹침 순서(미확인), 직접 배포는 패키지마다 npm 2FA 승인이 필요(CI 배포로 해결 예정)
 
 ## 현재 목표
 토큰 + 테마 + 계약 검사 위에 Vue·React 컴포넌트를 쌓고, 실제 앱에 적용해 검증하기
 
 ## 다음 세션에서 이어갈 것
+- 연습장은 새 저장소 ella-vue-lab(pnpm, TS 전환 완료)·ella-react-lab(teal, MUI 제거 중)에서만 작업. 옛 ats-lab·sale-eApp-support는 보관용. backup/* 브랜치는 푸시 금지
 - 설계 정본은 `.notes/`(git 제외)에 있다
 - 테마 구도: ella(기본) 강조색 amber·다크 중심, teal 강조색 청록·라이트 중심(계약 32개 정의)
 - 두 번째 테마는 기존 서비스의 이름·변수·값을 복사하지 않고 방향만 참고한다
