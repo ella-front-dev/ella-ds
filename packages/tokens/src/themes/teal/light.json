@@ -7,7 +7,7 @@
       },
       "surface": {
         "$type": "color",
-        "$value": "{color.gray.50}"
+        "$value": "{color.white}"
       },
       "subtle": {
         "$type": "color",
@@ -80,7 +80,7 @@
       "secondary": {
         "bg": {
           "$type": "color",
-          "$value": "{color.gray.50}"
+          "$value": "{color.white}"
         },
         "bgHover": {
           "$type": "color",
