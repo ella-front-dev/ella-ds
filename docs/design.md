@@ -59,7 +59,7 @@ vue/react → 얇은 래퍼                    core의 결과를 렌더링하고
 **계층**: primitive(원시 값: 색 스케일, 그림자, 시간) → semantic(역할: `color.text.primary`) → component(꼭 필요할 때만, 지금은 없음).
 
 - 컴포넌트 CSS와 래퍼는 **semantic만 참조한다.** primitive 직접 참조는 빌드가 막는다(`check-primitive-refs`).
-- **계약**(`packages/tokens/contract.json`)은 모든 테마가 정의해야 하는 semantic 이름 목록이다(54개). 테마 4파일(ella·teal × 라이트·다크) 중 하나라도 빠지면 빌드가 실패한다(`check-contract`). 그래서 새 테마를 추가해도 컴포넌트가 깨지지 않는다.
+- **계약**(`packages/tokens/contract.json`)은 모든 테마가 정의해야 하는 semantic 이름 목록이다(55개). 테마 4파일(ella·teal × 라이트·다크) 중 하나라도 빠지면 빌드가 실패한다(`check-contract`). 그래서 새 테마를 추가해도 컴포넌트가 깨지지 않는다.
 - `color.accent.decorative`는 **장식 전용** 강조색이다(링크 밑줄 등). 정보를 전달하지 않아 대비 검사에서 뺀다. 아이콘·테두리처럼 의미 있는 비텍스트 요소에는 쓰지 않는다(그 경우 3:1 기준이 필요).
 - **테마 CSS**: 라이트는 `:where(:root), [data-theme="x"]`, 다크는 `[data-theme="x"][data-mode="dark"], :where([data-mode="dark"]) [data-theme="x"]`. 하위 선택자 덕분에 `<html data-mode="dark">` 안의 `<App theme="x">`도 다크가 된다. 다크 페이지 안에 라이트 영역을 두려면 같은 요소에 `data-theme`과 `data-mode="light"`를 함께 단다. `:where`로 특이도를 0으로 낮춰 서비스가 덮어쓰기 쉽게 한다.
 - **색 대비**: `check-contrast`가 tokens 빌드에서 글자 4.5:1, 글자가 아닌 UI(입력 테두리·포커스 링·오류 테두리·체크박스 선택 색) 3:1을 4개 테마·모드 조합으로 계산해 미달이면 빌드를 실패시킨다. jsdom의 axe는 색을 계산하지 못해 color-contrast를 꺼 두었으므로 이 검사가 그 자리를 맡는다. `text.disabled`는 WCAG 기준 제외라 검사하지 않고, 스피너 원호는 상태를 라벨로 전달하는 장식으로 보아 제외한다. 검사할 글자·배경 쌍은 스크립트 안의 목록으로 관리하며 CSS에서 자동으로 뽑지는 않는다.
@@ -98,7 +98,7 @@ vue/react → 얇은 래퍼                    core의 결과를 렌더링하고
 
 | 항목 | 값 (2026-12-03 기준) |
 |---|---|
-| 계약 | semantic 토큰 54개, 4개 테마 파일 모두 정의 |
+| 계약 | semantic 토큰 55개, 4개 테마 파일 모두 정의 |
 | 컴포넌트 CSS | 약 17KB (gzip 약 8KB) |
 | Vue·React 번들 | 각 25KB·22KB 안팎 (gzip 6~7KB), 프레임워크 제외·core 포함 |
 | 테스트 | core 61 · vue 114 · react 147 (axe 위반 0, Vue↔React 동일성 포함) |
