@@ -1,6 +1,6 @@
 {
   "name": "@ella-ds/react",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "ella-ds React 19 컴포넌트 (Next.js 서버 진입점 포함)",
   "repository": {
     "type": "git",

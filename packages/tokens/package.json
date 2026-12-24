@@ -1,6 +1,6 @@
 {
   "name": "@ella-ds/tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "ella-ds 디자인 토큰과 테마 CSS (ella, teal, 라이트·다크)",
   "repository": {
     "type": "git",

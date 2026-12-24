@@ -1,6 +1,6 @@
 {
   "name": "@ella-ds/css",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "ella-ds 컴포넌트 CSS (@layer eds.components, semantic 토큰만 참조)",
   "repository": {
     "type": "git",
