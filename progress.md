@@ -9,7 +9,7 @@
 
 ## 요약 (5줄 이내)
 - 지금 상태: T1~T65 완료. 0.2.0 npm 배포(2026-12-24), 연습장 2곳·ELLAFI·커리어 사이트 모두 npm ^0.2.0으로 main 적용. 토큰 primitive 98 + 계약 55, 테마 2개, 컴포넌트 19종. 테스트 core 83·vue 166·react 204. README 공개용 갱신(T65), 하네스 템플릿 기록 재작성(noreply·이름 치환). 2026-12-24 ella-ds·ella-vue-lab·ella-react-lab·agent-harness-starter 공개 전환(연습장은 라이선스 없음, ella-ds·하네스는 MIT)
-- 다음에 할 일: Trusted Publishing 전환 → 실험 기록에 고민 과정 → progress 전체 공개용 정리 → ELLAFI 공개(2027-01~02) 때 README 링크·CI(pnpm 11·Node 22) 정리
+- 다음에 할 일: 다음 배포(0.2.1) 때 release.yml 첫 실행 확인(staged 승인, provenance, 건너뛰기 확인) → 실험 기록에 고민 과정 → progress 전체 공개용 정리 → ELLAFI 공개(2027-01~02) 때 README 링크·CI(pnpm 11·Node 22) 정리
 - 막힌 것·확인할 것: 로딩 오버레이와 알림창 겹침 순서(미확인), 커리어 사이트 배포 설정이 pnpm 전환과 맞는지(사용자 확인), 하네스 check-setup.mjs lint 경고 12개(커리어 사이트에서 보임)
 
 ## 현재 목표
