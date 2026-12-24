@@ -14,6 +14,7 @@ describe('EdsBadge', () => {
     expect(mount(Badge, { props: { variant: 'info' } }).classes()).toContain('eds-badge--info');
     expect(mount(Badge, { props: { variant: 'success' } }).classes()).toContain('eds-badge--success');
     expect(mount(Badge, { props: { variant: 'danger' } }).classes()).toContain('eds-badge--danger');
+    expect(mount(Badge, { props: { variant: 'accent' } }).classes()).toContain('eds-badge--accent');
   });
 
   it('class와 속성을 그대로 전달한다', () => {

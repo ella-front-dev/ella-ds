@@ -170,6 +170,7 @@ describe('Vue·React 출력 동일성', () => {
     expect(reactHtml(<Badge variant="info">정보</Badge>)).toBe(await vueHtml(EdsBadge, { variant: 'info' }, '정보'));
     expect(reactHtml(<Badge variant="success">완료</Badge>)).toBe(await vueHtml(EdsBadge, { variant: 'success' }, '완료'));
     expect(reactHtml(<Badge variant="danger">오류</Badge>)).toBe(await vueHtml(EdsBadge, { variant: 'danger' }, '오류'));
+    expect(reactHtml(<Badge variant="accent">추천</Badge>)).toBe(await vueHtml(EdsBadge, { variant: 'accent' }, '추천'));
   });
 
   it('Card 기본·shadow·divided', async () => {

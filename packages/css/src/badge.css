@@ -34,4 +34,10 @@
     background-color: var(--eds-color-feedback-danger-bg);
     color: var(--eds-color-feedback-danger-text);
   }
+  /* 강조 배지: 테두리만 장식용 강조색, 글자는 본문색이라 테마와 상관없이 대비를 지킨다 */
+  .eds-badge--accent {
+    border-color: var(--eds-color-accent-decorative);
+    background-color: var(--eds-color-bg-surface);
+    color: var(--eds-color-text-primary);
+  }
 }
