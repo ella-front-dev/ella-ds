@@ -43,7 +43,11 @@ export {
   getTableCellText,
   getTableClassName,
   getTableColumnStyle,
+  getTableCellValue,
+  getTableCaptionWarning,
+  TABLE_EMPTY_CAPTION_WARNING,
   getTableWrapperAttrs,
+  isTableOverflowing,
 } from './table';
 export type { TableColumn } from './table';
-export { DATE_INPUT_CLASS_NAME, getDateInputClassName } from './date-input';
+export { DATE_INPUT_CLASS_NAME } from './date-input';

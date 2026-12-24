@@ -5,7 +5,11 @@ import {
   getTableCellText,
   getTableClassName,
   getTableColumnStyle,
+  getTableCellValue,
+  getTableCaptionWarning,
+  TABLE_EMPTY_CAPTION_WARNING,
   getTableWrapperAttrs,
+  isTableOverflowing,
 } from './table';
 
 describe('table', () => {
@@ -33,7 +37,25 @@ describe('table', () => {
     expect(getTableCellText(0)).toBe('0');
     expect(getTableCellText('a')).toBe('a');
   });
-  it('래퍼는 caption을 이름으로 쓰는 영역', () => {
-    expect(getTableWrapperAttrs('매출')).toEqual({ class: 'eds-table-wrapper', role: 'region', 'aria-label': '매출' });
+  it('넘치지 않는 래퍼는 영역·탭 정지가 없다', () => {
+    expect(getTableWrapperAttrs('매출')).toEqual({ class: 'eds-table-wrapper', role: undefined, 'aria-label': undefined, tabindex: undefined });
+  });
+  it('넘치는 래퍼는 caption을 이름으로 쓰는 포커스 가능한 영역', () => {
+    expect(getTableWrapperAttrs('매출', true)).toEqual({ class: 'eds-table-wrapper', role: 'region', 'aria-label': '매출', tabindex: 0 });
+  });
+  it('스크롤 폭이 보이는 폭보다 클 때만 넘친다', () => {
+    expect(isTableOverflowing(500, 300)).toBe(true);
+    expect(isTableOverflowing(300, 300)).toBe(false);
+  });
+  it('interface 행에서도 key로 값을 읽는다', () => {
+    interface Order { id: number; name: string }
+    const row: Order = { id: 1, name: 'a' };
+    expect(getTableCellValue(row, 'name')).toBe('a');
+    expect(getTableCellValue(row, 'none')).toBeUndefined();
+  });
+  it('빈·공백 caption이면 경고 문구', () => {
+    expect(getTableCaptionWarning('')).toBe(TABLE_EMPTY_CAPTION_WARNING);
+    expect(getTableCaptionWarning('   ')).toBe(TABLE_EMPTY_CAPTION_WARNING);
+    expect(getTableCaptionWarning('매출')).toBeUndefined();
   });
 });

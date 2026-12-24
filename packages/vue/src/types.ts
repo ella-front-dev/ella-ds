@@ -12,3 +12,12 @@ export type ResolvedColorMode = 'light' | 'dark';
 export type Rule = (value: string) => true | string;
 export type TableAlign = 'start' | 'center' | 'end';
 export type TableDensity = 'default' | 'compact';
+// 표 열 정의 (core TableColumn과 같은 모양. types.test.ts가 확인한다). 셀 모양은 cell-<key> 슬롯으로 바꾼다
+export interface TableColumn {
+  key: string;
+  header: string;
+  // 숫자 열은 end (오른쪽 정렬, 고정폭 숫자)
+  align?: TableAlign;
+  // 숫자는 px, 문자열은 그대로 (예: '20%')
+  width?: number | string;
+}

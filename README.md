@@ -58,6 +58,8 @@ import { App, Button, Dialog, Form, Input, Select } from '@ella-ds/react';
 ```
 다크 모드는 `<html data-mode="dark">`가 정하며, `useColorMode`·`ColorModeToggle`이 저장·시스템 설정·탭 간 동기화를 처리한다. 첫 화면 깜빡임을 막으려면 `colorModeInitScript`를 `<head>`에 인라인으로 넣는다.
 
+Table의 숫자 열(금액·수량)은 `align: 'end'`로 지정한다. 오른쪽 정렬과 고정폭 숫자로 자릿수가 맞춰진다.
+
 Next.js 서버 컴포넌트에서는 `"use client"`가 없는 `@ella-ds/react/server`를 쓴다 (`buttonClassName`, `colorModeInitScript`, `rules`만 제공).
 ```tsx
 import { buttonClassName, colorModeInitScript } from '@ella-ds/react/server';

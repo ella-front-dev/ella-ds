@@ -10,6 +10,17 @@ export interface TableColumn {
   width?: number | string;
 }
 
+// 행은 interface 타입도 받도록 object로 둔다. 열 key로 값을 읽을 때만 인덱스 접근으로 캐스트한다
+export function getTableCellValue(row: object, key: string): unknown {
+  return (row as Record<string, unknown>)[key];
+}
+
+// caption은 표의 접근성 이름이라 비면 안 된다. 비었으면 개발 모드 경고 문구를, 아니면 undefined를 돌려준다
+export const TABLE_EMPTY_CAPTION_WARNING = '[ella-ds] Table: caption이 비어 있습니다. 표의 접근성 이름이 되므로 내용을 넣으세요 (화면에서 숨기려면 hideCaption).';
+export function getTableCaptionWarning(caption: string | undefined): string | undefined {
+  return caption === undefined || caption.trim() === '' ? TABLE_EMPTY_CAPTION_WARNING : undefined;
+}
+
 export const TABLE_EMPTY_TEXT = '표시할 데이터가 없습니다';
 
 export function getTableClassName({ density = 'default' }: { density?: TableDensity } = {}): string {
@@ -35,8 +46,14 @@ export function getTableCellText(value: unknown): string {
   return value === null || value === undefined ? '' : String(value);
 }
 
-// 가로로 넘치면 스크롤하는 래퍼. 키보드로도 스크롤할 수 있게 포커스를 받고, 영역 이름은 caption을 쓴다
-// (넘침 여부는 DOM을 재야 알 수 있어 항상 포커스 가능하게 둔다)
-export function getTableWrapperAttrs(caption: string) {
-  return { class: 'eds-table-wrapper', role: 'region' as const, 'aria-label': caption };
+// 가로로 넘치면 스크롤하는 래퍼. 실제로 넘칠 때만 키보드로 스크롤할 수 있게 포커스를 받고, 영역 이름은 caption을 쓴다
+// (넘치지 않는 표에 탭 정지·영역을 만들지 않는다. 넘침 여부는 래퍼가 DOM을 재서 넘긴다)
+export function getTableWrapperAttrs(caption: string, overflowing = false) {
+  if (!overflowing) return { class: 'eds-table-wrapper', role: undefined, 'aria-label': undefined, tabindex: undefined };
+  return { class: 'eds-table-wrapper', role: 'region' as const, 'aria-label': caption, tabindex: 0 };
+}
+
+/** 래퍼가 가로로 넘치는지 (스크롤 폭이 보이는 폭보다 크면) */
+export function isTableOverflowing(scrollWidth: number, clientWidth: number): boolean {
+  return scrollWidth > clientWidth;
 }

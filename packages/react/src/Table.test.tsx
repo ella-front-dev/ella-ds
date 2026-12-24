@@ -1,9 +1,16 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Table } from './Table';
 import type { TableColumn } from './Table';
 
 type Row = { id: string; name: string; amount: number | null };
+// jsdom은 레이아웃이 없어 scrollWidth·clientWidth가 0이다. 넘침을 흉내 내려면 값을 덮어쓴다
+function mockOverflow(scrollWidth: number, clientWidth: number) {
+  const s = vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(scrollWidth);
+  const c = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(clientWidth);
+  return () => { s.mockRestore(); c.mockRestore(); };
+}
+
 const columns: TableColumn<Row>[] = [
   { key: 'name', header: '이름' },
   { key: 'amount', header: '금액', align: 'end', width: 120 },
@@ -34,11 +41,22 @@ describe('Table', () => {
     expect(container.querySelectorAll('tbody tr')[0]!.querySelectorAll('td')[1]!.className).toBe('eds-table__cell eds-table__cell--end');
   });
 
-  it('래퍼는 caption 이름의 포커스 가능한 영역이고 className을 받는다', () => {
-    render(<Table columns={columns} rows={rows} caption="주문" className="mine" />);
-    const region = screen.getByRole('region', { name: '주문' });
-    expect(region.className).toBe('eds-table-wrapper mine');
-    expect(region.tabIndex).toBe(0);
+  it('넘치지 않으면 래퍼에 영역·탭 정지가 없고 className을 받는다', () => {
+    const { container } = render(<Table columns={columns} rows={rows} caption="주문" className="mine" />);
+    const wrap = container.firstElementChild as HTMLElement;
+    expect(wrap.className).toBe('eds-table-wrapper mine');
+    expect(wrap.getAttribute('role')).toBeNull();
+    expect(wrap.getAttribute('tabindex')).toBeNull();
+  });
+
+  it('가로로 넘치면 래퍼는 caption 이름의 포커스 가능한 영역', () => {
+    const restore = mockOverflow(800, 300);
+    try {
+      render(<Table columns={columns} rows={rows} caption="주문" />);
+      expect(screen.getByRole('region', { name: '주문' }).tabIndex).toBe(0);
+    } finally {
+      restore();
+    }
   });
 
   it('hideCaption·density', () => {
@@ -60,5 +78,28 @@ describe('Table', () => {
     expect(td.getAttribute('colspan')).toBe('2');
     rerender(<Table columns={columns} rows={[]} caption="주문" emptyText={<em>비었음</em>} />);
     expect(container.querySelector('tbody em')!.textContent).toBe('비었음');
+  });
+
+  describe('caption 경고', () => {
+    afterEach(() => vi.restoreAllMocks());
+    it('빈·공백 caption이면 개발 모드에서 경고한다', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      render(<Table columns={columns} rows={rows} caption="  " />);
+      expect(warn).toHaveBeenCalled();
+      expect(String(warn.mock.calls[0]?.[0])).toContain('caption');
+    });
+    it('caption이 있으면 경고하지 않는다', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      render(<Table columns={columns} rows={rows} caption="주문" />);
+      expect(warn).not.toHaveBeenCalled();
+    });
+  });
+
+  it('interface 행 타입도 받는다', () => {
+    interface Item { id: string; label: string }
+    const items: Item[] = [{ id: 'x', label: '항목' }];
+    const cols: TableColumn<Item>[] = [{ key: 'label', header: '라벨' }];
+    const { container } = render(<Table columns={cols} rows={items} caption="항목" rowKey="id" />);
+    expect(container.querySelector('tbody td')!.textContent).toBe('항목');
   });
 });

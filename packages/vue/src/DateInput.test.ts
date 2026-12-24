@@ -55,4 +55,11 @@ describe('EdsDateInput', () => {
     expect(w.text()).toContain('날짜를 고르세요');
     w.unmount();
   });
+
+  it('Input 전용 속성(counter·maxLength·type)은 전달하지 않는다', () => {
+    const w = mount(DateInput, { props: { label: '시작일' }, attrs: { counter: true, maxLength: 3, type: 'text' } });
+    expect(w.get('input').attributes('type')).toBe('date');
+    expect(w.get('input').attributes('maxlength')).toBeUndefined();
+    expect(w.find('.eds-input-meta').exists()).toBe(false);
+  });
 });

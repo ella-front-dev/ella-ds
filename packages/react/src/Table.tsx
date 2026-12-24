@@ -1,16 +1,21 @@
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import {
   TABLE_EMPTY_TEXT,
   getTableCaptionClassName,
   getTableCellClassName,
   getTableCellText,
+  getTableCellValue,
+  getTableCaptionWarning,
   getTableClassName,
   getTableColumnStyle,
   getTableWrapperAttrs,
+  isTableOverflowing,
 } from '@ella-ds/core';
+import { devWarn } from './devWarn';
 import type { TableAlign, TableDensity } from './types';
 
-export interface TableColumn<Row extends Record<string, unknown> = Record<string, unknown>> {
+export interface TableColumn<Row extends object = Record<string, unknown>> {
   key: string;
   header: string;
   // 숫자 열은 end (오른쪽 정렬, 고정폭 숫자)
@@ -21,7 +26,7 @@ export interface TableColumn<Row extends Record<string, unknown> = Record<string
   render?: (row: Row, index: number) => ReactNode;
 }
 
-export interface TableProps<Row extends Record<string, unknown> = Record<string, unknown>> {
+export interface TableProps<Row extends object = Record<string, unknown>> {
   columns: readonly TableColumn<Row>[];
   rows: readonly Row[];
   // 표의 접근성 이름 (필수). hideCaption이면 화면에서만 숨긴다
@@ -35,8 +40,26 @@ export interface TableProps<Row extends Record<string, unknown> = Record<string,
   className?: string;
 }
 
+// 래퍼가 가로로 넘치는지 잰다. 크기가 바뀌면 다시 잰다 (ResizeObserver가 없는 환경은 처음 한 번만)
+function useTableOverflow() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [value, setValue] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => setValue(isTableOverflowing(el.scrollWidth, el.clientWidth));
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    if (el.firstElementChild) observer.observe(el.firstElementChild);
+    return () => observer.disconnect();
+  }, []);
+  return { ref, value };
+}
+
 // 데이터 표. 정렬·선택·페이지네이션은 없다
-export function Table<Row extends Record<string, unknown>>({
+export function Table<Row extends object>({
   columns,
   rows,
   caption,
@@ -46,9 +69,12 @@ export function Table<Row extends Record<string, unknown>>({
   rowKey,
   className,
 }: TableProps<Row>) {
-  const { class: wrapperClass, ...wrapper } = getTableWrapperAttrs(caption);
+  const captionWarning = getTableCaptionWarning(caption);
+  if (captionWarning) devWarn(captionWarning);
+  const overflowing = useTableOverflow();
+  const { class: wrapperClass, tabindex, ...wrapper } = getTableWrapperAttrs(caption, overflowing.value);
   return (
-    <div {...wrapper} className={[wrapperClass, className].filter(Boolean).join(' ')} tabIndex={0}>
+    <div ref={overflowing.ref} {...wrapper} className={[wrapperClass, className].filter(Boolean).join(' ')} tabIndex={tabindex}>
       <table className={getTableClassName({ density })}>
         <caption className={getTableCaptionClassName({ hidden: hideCaption })}>{caption}</caption>
         <thead>
@@ -69,10 +95,10 @@ export function Table<Row extends Record<string, unknown>>({
             </tr>
           )}
           {rows.map((row, index) => (
-            <tr key={rowKey === undefined ? index : String(row[rowKey])} className="eds-table__row">
+            <tr key={rowKey === undefined ? index : String(getTableCellValue(row, rowKey))} className="eds-table__row">
               {columns.map((column) => (
                 <td key={column.key} className={getTableCellClassName({ align: column.align })}>
-                  {column.render ? column.render(row, index) : getTableCellText(row[column.key])}
+                  {column.render ? column.render(row, index) : getTableCellText(getTableCellValue(row, column.key))}
                 </td>
               ))}
             </tr>
