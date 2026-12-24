@@ -2,7 +2,7 @@
 
 ## 프로젝트
 - 한 줄 설명: 토큰·테마 계약을 기반으로 Vue 3(이후 React/Next)에서 같은 스타일과 API로 동작하는 디자인 시스템
-- 스택: TypeScript, pnpm workspace, Style Dictionary(DTCG 토큰), 순수 CSS(`@layer`), Vue 3 (React는 12월 이후)
+- 스택: TypeScript, pnpm workspace, Style Dictionary(DTCG 토큰), 순수 CSS(`@layer`), Vue 3, React 19
 - 패키지 매니저: pnpm — 다른 매니저(npm, yarn)로 설치하지 말 것
 
 ## 명령어
@@ -12,10 +12,10 @@
 
 ## 구조
 - `packages/tokens`: 토큰 JSON, 테마, 계약 목록, 빌드 스크립트 (테마 CSS 생성)
-- `packages/css`: 컴포넌트 CSS (`@layer eds.components`, Button·Input)
+- `packages/css`: 컴포넌트 CSS (`@layer eds.components`, 컴포넌트 19종)
 - `packages/core`: 순수 TypeScript. 클래스·aria 규칙 (DOM·프레임워크 금지, tsconfig `lib`에서 DOM 제외). 번들에는 vue·react 래퍼가 포함한다
-- `packages/vue`: Vue 3 래퍼 (`EdsButton`, `EdsInput`), Vite 라이브러리 빌드, axe 테스트
-- `packages/react`: React 19 래퍼 (`Button`, `Input`), Vite 라이브러리 빌드, axe 테스트, Vue와의 출력 동일성 테스트 (`parity.test.tsx`)
+- `packages/vue`: Vue 3 래퍼 (`EdsButton` 등), Vite 라이브러리 빌드, axe 테스트
+- `packages/react`: React 19 래퍼 (`Button` 등, 서버 컴포넌트용 순수 함수는 `/server` 진입점), Vite 라이브러리 빌드, axe 테스트, Vue와의 출력 동일성 테스트 (`parity.test.tsx`)
 - `scripts/`: 하네스 스크립트 (`check-setup.mjs`, `init-project.mjs`), 계약 검사 (`check-contract.mjs`, tokens 빌드 때 실행), primitive 참조 검사 (`check-primitive-refs.mjs`, css 빌드 때 실행)
 - `docs/design.md`: 저장소 공개용 설계 문서 (개인 메모는 `.notes/`에만 둔다)
 - 설계 정본과 작업 런북은 `.notes/`(git 제외)에 있다. 패키지는 만들 때마다 이 목록에 추가한다

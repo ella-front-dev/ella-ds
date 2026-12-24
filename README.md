@@ -71,6 +71,7 @@ import { buttonClassName, colorModeInitScript } from '@ella-ds/react/server';
 - [ADR-0003](docs/adr/0003-blocked-link-drops-href.md) 막힌 링크는 href를 뺀다
 - [ADR-0004](docs/adr/0004-core-not-published-types-duplicated.md) core는 배포하지 않고 공개 타입은 복제해서 검사한다
 - [ADR-0005](docs/adr/0005-layer-order-for-coexistence.md) 호스트 CSS와의 공존은 레이어 순서로 푼다
+- [ADR-0006](docs/adr/0006-next-rsc-boundary.md) Next 서버 컴포넌트 경계: 컴포넌트는 클라이언트 번들, 순수 함수는 `/server`
 - [ADR-0007](docs/adr/0007-theme-as-primary-axis.md) 테마를 1순위 축으로, 계약 검사와 primitive 참조 검사
 - [ADR-0008](docs/adr/0008-deferred-items.md) 도입을 보류한 것과 도입 시점, 만들지 않기로 한 것
 - [공존 가이드](docs/coexistence.md) Tailwind·Vuetify와 같은 화면에서 쓸 때의 레이어 순서와 검증 결과
