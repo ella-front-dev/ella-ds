@@ -9,8 +9,8 @@
 
 ## 요약 (5줄 이내)
 - 지금 상태: T1~T67 완료. 0.2.0 npm 배포·적용(연습장 2곳·ELLAFI·커리어 사이트), 2026-12-24 저장소 4개 공개. 컴포넌트 19종, primitive 98·계약 55·테마 2개, 테스트 core 83·vue 166·react 204
-- 다음에 할 일: 실험 기록에 고민 과정 → DS 컴포넌트 후보(Alert → Tabs·Disclosure → DatePicker) → 0.2.1 배포 때 release.yml 첫 실행 확인
-- 막힌 것·확인할 것: 커리어 사이트 배포가 pnpm 전환 뒤 정상인지(사용자 확인), 하네스 check-setup.mjs lint 경고 12개, 로딩 오버레이와 알림창 겹침 순서
+- 다음에 할 일: T68 Alert(계획은 아래 할 일, 새 세션에서 승인 후 시작) → Tabs·Disclosure → DatePicker → 0.2.1 배포 때 release.yml 첫 실행 확인
+- 막힌 것·확인할 것: 커리어 사이트 배포가 pnpm 전환 뒤 정상인지(사용자 확인), 로딩 오버레이와 알림창 겹침 순서
 
 ## 현재 목표
 토큰 + 테마 + 계약 검사 위에 Vue·React 컴포넌트를 쌓고, 실제 앱에 적용해 검증하기
@@ -74,6 +74,7 @@
   - Storybook 없이 실제 Vue·React 앱으로 테마별·컴포넌트별 화면을 띄우고 Pages에 정적 배포
   - 위치는 ella-ds 안(apps/showcase 등). 데모는 컴포넌트·데이터로 분리해 나중에 Storybook으로 옮기기 쉽게
 - [ ] DS 컴포넌트 후보 (지금 연습장의 임시 처리)
+  - T68 Alert 계획(2026-12-28, 승인 전): variant info(기본)·success·danger(기존 feedback 토큰, 계약 변경 없음), title 선택, 본문은 slot·children, role 기본은 danger→alert·나머지→status·`none`으로 끌 수 있음. 제외: 닫기 버튼·아이콘·warning 색. 순서: core·css는 직접 → Vue·React 래퍼는 서브에이전트 2개 병렬 → build·test·reviewer. 문서(CLAUDE.md 19→20종, README) 함께 수정. 연습장 Notice·.lab-demo-alert 교체는 0.2.1 배포 뒤
   - Alert: 두 연습장에 임시 구현(React `Notice.tsx`, Vue `.lab-demo-alert`) → 옮기기 쉬워 1순위
   - Tabs·Disclosure(접기): React 연습장에 임시 구현(`FormSampleTabs`, `Disclosure`)
   - Toast: React 연습장은 `react-hot-toast`, ELLAFI는 shadcn. 급하지 않음
@@ -86,6 +87,7 @@
 - [ ] ELLAFI 공개(2027-01~02) 때 README 링크 추가, ELLAFI CI를 pnpm 11·Node 22로 맞추기
 
 ## 완료
+- 2026-12-28 세션: Vue 연습장 실험 기록에 고민 과정 칸 추가(배너만, 나머지는 선택, ella-vue-lab `b389e8b`). 하네스 check-setup.mjs lint 경고 12개는 출처를 찾지 못하고 재현도 안 돼 할 일에서 뺌
 - T67 progress 공개용 정리(2026-12-28): 끝난 할 일 체크(배포 방식·G·H·Trusted Publishing), 오래된 문장 수정, 할 일 줄 나눔, DS 컴포넌트 후보 추가, ADR 0006 항목 삭제(0009까지 작성)
 - T58 DateInput: 브라우저 input type=date를 Input으로 감쌈(Vue는 EdsInput, React는 Input 재사용, core getDateInputClassName·DATE_INPUT_CLASS_NAME), label·helperText·errorMessage·hideLabel·size·rules·min·max, 값은 YYYY-MM-DD 문자열(Vue v-model, React value·onChange 이벤트). date-input.css는 조상 data-mode=dark면 color-scheme dark(달력 아이콘). 토큰 추가 없음. 테스트 core 79·vue 161·react 200. 미해결: 달력 팝업 모양·언어는 브라우저 몫, React onChange는 문자열이 아니라 이벤트(Input과 같게), color-scheme은 테마 CSS와 달리 다크 안 라이트 안 다크(3중 중첩)는 처리 안 함, 실제 브라우저에서 아이콘 대비 미확인
 - T57 Table: 시맨틱 table(caption·thead·th scope=col), columns(key·header·align start|center|end·width)·rows, 셀 커스텀(Vue cell-<key> 슬롯 {row,value,index}·React column.render), caption 필수·hideCaption, emptyText(+Vue empty 슬롯), density default|compact, 데이터 행 hover(bg.subtle), end 열 고정폭 숫자, 가로 넘침은 래퍼 스크롤(role=region·tabindex=0·aria-label=caption). 토큰 추가 없음. 테스트 core 78·vue 155·react 193. 미해결: 래퍼가 넘치지 않아도 항상 탭 정지, 정렬·선택·페이지네이션 없음, 화면 확인 안 함
