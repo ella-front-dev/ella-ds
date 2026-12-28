@@ -1,6 +1,6 @@
 // ADR-0001: Vue와 React 래퍼가 같은 입력에서 같은 HTML(태그·클래스·속성·텍스트 구조)을 내는지 비교한다.
 // 래퍼가 두 벌이라 규칙이 어긋나기 쉬운 곳을 테스트로 묶어 둔다.
-import { EdsApp, EdsBadge, EdsLink, EdsButton, EdsCard, EdsCheckbox, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSelect, EdsSkeleton, EdsSpinner, EdsTextarea, EdsTable, EdsDateInput } from '@ella-ds/vue';
+import { EdsAlert, EdsApp, EdsBadge, EdsLink, EdsButton, EdsCard, EdsCheckbox, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSelect, EdsSkeleton, EdsSpinner, EdsTextarea, EdsTable, EdsDateInput } from '@ella-ds/vue';
 import type { Component } from 'vue';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
@@ -8,6 +8,7 @@ import type { ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { App } from './App';
+import { Alert } from './Alert';
 import { Badge } from './Badge';
 import { Link } from './Link';
 import { Button } from './Button';
@@ -163,6 +164,13 @@ describe('Vue·React 출력 동일성', () => {
     expect(reactHtml(<Link href="https://e.com" external externalHint="(new tab)">E</Link>)).toBe(
       await vueHtml(EdsLink, { href: 'https://e.com', external: true, externalHint: '(new tab)' }, 'E'),
     );
+  });
+
+  it('Alert 기본·title·role none', async () => {
+    expect(reactHtml(<Alert>안내</Alert>)).toBe(await vueHtml(EdsAlert, {}, '안내'));
+    expect(reactHtml(<Alert variant="danger" title="오류">실패했습니다</Alert>)).toBe(await vueHtml(EdsAlert, { variant: 'danger', title: '오류' }, '실패했습니다'));
+    expect(reactHtml(<Alert variant="success" role="none">완료</Alert>)).toBe(await vueHtml(EdsAlert, { variant: 'success', role: 'none' }, '완료'));
+    expect(reactHtml(<Alert variant="danger" role="status">저장 실패</Alert>)).toBe(await vueHtml(EdsAlert, { variant: 'danger', role: 'status' }, '저장 실패'));
   });
 
   it('Badge 기본·variant', async () => {

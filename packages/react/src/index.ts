@@ -1,4 +1,6 @@
-export type { BadgeVariant, ButtonVariant, CardShadow, ColorMode, ControlSize, ResolvedColorMode, Rule, SkeletonVariant, LinkTone, LinkUnderline, TableAlign, TableDensity } from './types';
+export type { AlertRole, AlertVariant, BadgeVariant, ButtonVariant, CardShadow, ColorMode, ControlSize, ResolvedColorMode, Rule, SkeletonVariant, LinkTone, LinkUnderline, TableAlign, TableDensity } from './types';
+export { Alert } from './Alert';
+export type { AlertProps } from './Alert';
 export { Badge } from './Badge';
 export type { BadgeProps } from './Badge';
 export { Button, buttonClassName } from './Button';

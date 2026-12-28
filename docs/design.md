@@ -67,7 +67,9 @@ vue/react → 얇은 래퍼                    core의 결과를 렌더링하고
 
 ## 5. 컴포넌트 API
 
-**목록** (core·css·Vue·React 모두): Button, Input, Textarea, Checkbox, Select, DateInput, Table, Badge, Card, Skeleton, Icon, Spinner, List/ListItem, Pagination, Overlay, Dialog, Form(+`rules`), App, ColorModeToggle(+`useColorMode`).
+**목록** (core·css·Vue·React 모두): Button, Input, Textarea, Checkbox, Select, DateInput, Table, Alert, Badge, Card, Skeleton, Icon, Spinner, List/ListItem, Pagination, Overlay, Dialog, Form(+`rules`), App, ColorModeToggle(+`useColorMode`).
+
+Alert의 role 기본값은 danger→`alert`, 나머지→`status`다. 스크린리더는 role이 붙은 상자가 이미 화면에 있을 때 내용이 바뀌어야 안정적으로 읽으므로, 처음부터 있는 정적인 안내는 `role="none"`을 쓰고, 알림은 상자를 먼저 그려 두고 내용을 넣는다.
 
 **공통 규칙**
 - 클래스 접두사 `eds-`, 변형은 `eds-button--primary` 식 BEM.

@@ -1,0 +1,44 @@
+/* semantic 변수(--eds-*)만 참조한다. primitive·색 값 직접 사용 금지 */
+@layer eds.components {
+  .eds-alert {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    border-radius: var(--eds-radius-card);
+    padding: var(--eds-size-control-md-padding-y) var(--eds-size-control-md-padding-x);
+    font-family: var(--eds-font-family-base);
+    font-size: var(--eds-size-control-md-font-size);
+    line-height: 1.5;
+  }
+
+  .eds-alert__title {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  /* 본문 안 문단의 기본 여백이 상자 여백과 겹치지 않게 처음·끝 여백을 없앤다 */
+  .eds-alert__body > :first-child {
+    margin-top: 0;
+  }
+  .eds-alert__body > :last-child {
+    margin-bottom: 0;
+  }
+
+  .eds-alert--info {
+    border-color: var(--eds-color-feedback-info-border);
+    background-color: var(--eds-color-feedback-info-bg);
+    color: var(--eds-color-feedback-info-text);
+  }
+  .eds-alert--success {
+    border-color: var(--eds-color-feedback-success-border);
+    background-color: var(--eds-color-feedback-success-bg);
+    color: var(--eds-color-feedback-success-text);
+  }
+  .eds-alert--danger {
+    border-color: var(--eds-color-feedback-danger-border);
+    background-color: var(--eds-color-feedback-danger-bg);
+    color: var(--eds-color-feedback-danger-text);
+  }
+}

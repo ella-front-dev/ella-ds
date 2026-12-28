@@ -2,6 +2,7 @@ import { render } from '@testing-library/react';
 import axe from 'axe-core';
 import type { ReactElement } from 'react';
 import { describe, expect, it } from 'vitest';
+import { Alert } from './Alert';
 import { Badge } from './Badge';
 import { Link } from './Link';
 import { Button } from './Button';
@@ -50,6 +51,13 @@ describe('axe 위반 0', () => {
     expect(await violations(<Link href="/a">이동</Link>)).toEqual([]);
     expect(await violations(<Link href="https://example.com" external tone="accent">GitHub</Link>)).toEqual([]);
     expect(await violations(<Link href="/" current tone="muted" underline="always">홈</Link>)).toEqual([]);
+  });
+
+  it('Alert 모든 variant (title 있음·없음)', async () => {
+    for (const variant of ['info', 'success', 'danger'] as const) {
+      expect(await violations(<Alert variant={variant}>본문</Alert>)).toEqual([]);
+      expect(await violations(<Alert variant={variant} title="제목">본문</Alert>)).toEqual([]);
+    }
   });
 
   it('Badge 모든 variant', async () => {

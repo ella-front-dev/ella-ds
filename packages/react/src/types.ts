@@ -3,6 +3,8 @@
 export type ControlSize = 'sm' | 'md' | 'lg';
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type BadgeVariant = 'neutral' | 'info' | 'success' | 'danger' | 'accent';
+export type AlertVariant = 'info' | 'success' | 'danger';
+export type AlertRole = 'alert' | 'status' | 'none';
 export type CardShadow = 'none' | 'sm' | 'md';
 export type SkeletonVariant = 'text' | 'rect' | 'circle';
 export type LinkTone = 'default' | 'muted' | 'accent';

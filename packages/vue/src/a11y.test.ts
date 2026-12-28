@@ -2,6 +2,7 @@ import axe from 'axe-core';
 import { mount } from '@vue/test-utils';
 import { h } from 'vue';
 import { describe, expect, it } from 'vitest';
+import Alert from './Alert.vue';
 import Badge from './Badge.vue';
 import Link from './Link.vue';
 import Button from './Button.vue';
@@ -56,6 +57,13 @@ describe('axe 위반 0', () => {
   it('Badge 모든 variant', async () => {
     for (const variant of ['neutral', 'info', 'danger']) {
       expect(await violations(Badge, { props: { variant }, slots: { default: '라벨' } })).toEqual([]);
+    }
+  });
+
+  it('Alert 모든 variant (title 있음·없음)', async () => {
+    for (const variant of ['info', 'success', 'danger']) {
+      expect(await violations(Alert, { props: { variant }, slots: { default: '내용' } })).toEqual([]);
+      expect(await violations(Alert, { props: { variant, title: '제목' }, slots: { default: '내용' } })).toEqual([]);
     }
   });
 
