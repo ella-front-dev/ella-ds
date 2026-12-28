@@ -8,8 +8,8 @@
 -->
 
 ## 요약 (5줄 이내)
-- 지금 상태: T1~T68 완료(T68 Alert는 커밋 전). 0.2.0 npm 배포·적용(연습장 2곳·ELLAFI·커리어 사이트), 2026-12-24 저장소 4개 공개. 컴포넌트 20종, primitive 98·계약 55·테마 2개, 테스트 core 88·vue 175·react 214
-- 다음에 할 일: T68 커밋 → Tabs·Disclosure → DatePicker → 0.2.1 배포 때 release.yml 첫 실행 확인
+- 지금 상태: T1~T68 완료. 0.2.0 npm 배포·적용(연습장 2곳·ELLAFI·커리어 사이트), 2026-12-24 저장소 4개 공개. 컴포넌트 20종, primitive 98·계약 55·테마 2개, 테스트 core 88·vue 175·react 214
+- 다음에 할 일: Tabs·Disclosure → DatePicker → 0.2.1 배포 때 release.yml 첫 실행 확인
 - 막힌 것·확인할 것: 커리어 사이트 배포가 pnpm 전환 뒤 정상인지(사용자 확인), 로딩 오버레이와 알림창 겹침 순서
 
 ## 현재 목표
