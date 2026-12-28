@@ -8,15 +8,15 @@
 -->
 
 ## 요약 (5줄 이내)
-- 지금 상태: T1~T65 완료. 0.2.0 npm 배포(2026-12-24), 연습장 2곳·ELLAFI·커리어 사이트 모두 npm ^0.2.0으로 main 적용. 토큰 primitive 98 + 계약 55, 테마 2개, 컴포넌트 19종. 테스트 core 83·vue 166·react 204. README 공개용 갱신(T65), 하네스 템플릿 기록 재작성(noreply·이름 치환). 2026-12-24 ella-ds·ella-vue-lab·ella-react-lab·agent-harness-starter 공개 전환(연습장은 라이선스 없음, ella-ds·하네스는 MIT)
-- 다음에 할 일: 다음 배포(0.2.1) 때 release.yml 첫 실행 확인(staged 승인, provenance, 건너뛰기 확인) → 실험 기록에 고민 과정 → progress 전체 공개용 정리 → ELLAFI 공개(2027-01~02) 때 README 링크·CI(pnpm 11·Node 22) 정리
-- 막힌 것·확인할 것: 로딩 오버레이와 알림창 겹침 순서(미확인), 커리어 사이트 배포 설정이 pnpm 전환과 맞는지(사용자 확인), 하네스 check-setup.mjs lint 경고 12개(커리어 사이트에서 보임)
+- 지금 상태: T1~T67 완료. 0.2.0 npm 배포·적용(연습장 2곳·ELLAFI·커리어 사이트), 2026-12-24 저장소 4개 공개. 컴포넌트 19종, primitive 98·계약 55·테마 2개, 테스트 core 83·vue 166·react 204
+- 다음에 할 일: 실험 기록에 고민 과정 → DS 컴포넌트 후보(Alert → Tabs·Disclosure → DatePicker) → 0.2.1 배포 때 release.yml 첫 실행 확인
+- 막힌 것·확인할 것: 커리어 사이트 배포가 pnpm 전환 뒤 정상인지(사용자 확인), 하네스 check-setup.mjs lint 경고 12개, 로딩 오버레이와 알림창 겹침 순서
 
 ## 현재 목표
 토큰 + 테마 + 계약 검사 위에 Vue·React 컴포넌트를 쌓고, 실제 앱에 적용해 검증하기
 
 ## 다음 세션에서 이어갈 것
-- 연습장은 새 저장소 ella-vue-lab(pnpm, TS 전환 완료)·ella-react-lab(teal, MUI 제거 중)에서만 작업. backup/* 브랜치는 푸시 금지
+- 연습장은 ella-vue-lab·ella-react-lab(둘 다 pnpm, npm ^0.2.0, MUI·Vuetify 제거 완료)에서 작업. backup/* 브랜치는 푸시 금지
 - 설계 정본은 `.notes/`(git 제외)에 있다
 - 테마 구도: ella(기본) 강조색 amber·다크 중심, teal 강조색 청록·라이트 중심(계약 32개 정의)
 - 두 번째 테마는 기존 서비스의 이름·변수·값을 복사하지 않고 방향만 참고한다
@@ -32,7 +32,7 @@
 - T8: `scripts/check-primitive-refs.mjs`는 허용 목록 방식(contract에서 만든 변수 이름만 허용, `--eds-` 없는 변수도 실패)이며 색 리터럴(hex, rgb(, color-mix( 등)도 막는다. css `build`에 연결. 루트 `pnpm build`는 Windows에서 패키지 동시 실행 시 spawn 오류(os error 5)가 나서 `--workspace-concurrency=1`로 순차 실행한다(원인 미확정, 임시방편이며 Linux CI에서는 불필요). vue 코드 검사는 T10 이후 범위 확장 필요, 이름 있는 색(red 등)과 문자열 속 hex 오탐은 미처리
 - T7: 계약에 `size.control.{sm,md,lg}.{paddingX,paddingY,fontSize}` 9개 추가(총 32). 토큰 CSS도 `@layer eds.tokens`로 감쌈(레이어 밖 스타일은 레이어 안을 항상 이기므로, 토큰이 밖에 있으면 서비스의 레이어 스타일이 못 덮어씀). 토큰에 없는 `font-weight`·`line-height`·`gap 4px`·테두리 두께는 CSS에 직접 씀. 리뷰 후속: fullWidth·아이콘 슬롯·hideLabel·prefix/suffix·readOnly 클래스, busy 시각 표시·키보드 차단, packages/css의 exports·sideEffects, 대비(text.disabled, border.focus, onAction) axe 확인, help/error 글자 크기가 control-sm 토큰을 재사용하는 점
 - `:root`는 기본 테마(ella) light에만 `:where(:root)`로 건다(우선순위 0이라 로드 순서와 무관하게 `data-theme`를 쓴 테마가 이긴다). 기본 테마 폴더가 없으면 빌드 실패. 기본 테마의 dark도 `data-theme="ella"`와 `data-mode="dark"`를 함께 써야 적용된다(의도한 사용법, 필요해지면 재검토)
-- npm 배포는 아직 하지 않는다. 앱에는 로컬 연결로 적용하고, 공개 전환 때 배포한다. 패키지는 `private: true`
+- 0.1.0(2026-12-11)·0.2.0(2026-12-24)을 npm에 배포했다. 서비스는 0.1.0을 건너뛰고 0.2.0으로 한 번에 옮겼다. 다음 배포부터는 `release.yml`(Trusted Publishing)로 한다
 - `build.mjs`와 `check-contract.mjs`는 `src/themes` 아래 폴더를 자동으로 찾는다 (같은 기준을 쓰지 않으면 검사만 통과하고 CSS가 안 나올 수 있음). `build.mjs`의 Style Dictionary 로그는 `silent` 유지(`default`는 진행 줄만 더 찍음, 경고는 아직 없음)
 - 계약 검사 기준: 계약에 있는데 테마에 없거나 `$value`가 비어 있으면 실패, 계약에 없는 이름은 경고만, 테마 폴더·light/dark 파일 없음과 계약의 중복·빈 이름도 실패. 참조 대상 존재 확인은 Style Dictionary 빌드에 맡긴다
 - 계약에서 `shadow.focus`를 빼고 포커스 링은 `color.border.focus`로 표현한다 (primitive에 포커스용 그림자가 없고 T2 파일 수정을 피하기 위해). 포커스 표현이 부족하면 T7에서 재검토
@@ -50,12 +50,17 @@
 ## 할 일
 - [x] 색 대비 자동 검사: `scripts/check-contrast.mjs`가 tokens 빌드에서 글자 4.5:1·UI 경계/포커스 링 3:1을 4개 테마·모드 조합(76쌍)으로 계산한다. 글자·배경 짝 목록은 스크립트 안에서 관리(컴포넌트가 새 색 짝을 쓰면 추가 필요). 첫 실행에서 목록 항목의 bg.subtle 위 보조 글자(3.77~4.01)·포커스 링(2.9)이 미달이라 list.css를 고침. text.disabled는 기준 제외라 검사하지 않음
 - [x] 접근성 수정(T45): iconOnly 버튼에 aria-label·aria-labelledby가 없으면 타입 에러(React 유니온 타입, Vue vue-tsc 템플릿 검사) + 개발 모드 경고(core `hasAccessibleName`, 래퍼 `devWarn`), `href=""`는 링크로 그리고 막히면 href를 뺀다(Vue·React 동일성 테스트). design.md 5장 규칙과 9장 "실제 적용에서 배운 것" 추가. core 65·Vue 138·React 170 통과
-- [ ] T41 화면 미리보기와 시각 검토 (색 대비 수치·테스트는 "기준 통과"만 보장하므로 색감·조화·간격은 눈으로 본다). 방향: 정적 HTML 한 장(`docs/preview.html`, 빌드된 토큰·컴포넌트 CSS만 사용)에 ella·teal × 라이트·다크 전환과 4개 나란히 보기, 컴포넌트 15종을 상태별로(Button 변형·크기·loading·disabled, Input 오류·도움말, Badge 4종, Card, Dialog·Pagination·List 정적 마크업, 색 팔레트·토큰 값). 정적이라 동작(포커스·Esc)은 못 보며 그건 테스트·소비 앱으로 확인. 완료 기준: 4개 조합을 브라우저로 직접 보고, 어색한 곳(대비·간격·테마 간 차이)을 정리해 고치거나 한계로 기록. 선택지: React 앱(동작까지 보지만 파일·의존성 증가), Storybook(ADR-0008의 보류 항목). 배포 방식 결정보다 앞에 둔다 → 2026-12-04 변경: Vue 적용(A~E)을 먼저 하고, 앱 화면에서 못 본 것(teal 테마, 상태별 모음, 4개 조합 나란히)만 T41에서 본다. **T41은 배포 방식(F)보다 앞**이다(배포·병합 전에 DS 값을 고쳐야 앱 의존을 다시 바꾸지 않는다)
-- [ ] 스타일 정리 (상세는 나중에 정한다. F보다 앞: 배포 뒤에 테마 값을 바꾸면 버전이 갈린다)
-- [ ] DS 배포 방식 결정(git 의존성·private 레지스트리 등)과 ELLAFI·career-hub·ella-vue-lab 의존성 전환 (병합 전 필수, ella-vue-lab의 F 단계. **T41 뒤**)
-- 2026-12-04 G·H 점검(읽기 전용, 고친 것 없음) 결과: 사용자에게 표로 보고함. 결정 대기: 기록 노출(작성자 이메일, 예전 progress 버전의 개인·서비스 표현, ella-vue-lab 테마 원본값)과 새 이력 여부, package.json 보강(version 0.1.0·private 제거·repository·publishConfig·react-dom peer·패키지별 README/LICENSE), 금지어 목록 작성
-- [ ] G. 저장소 공개 전 점검(하나씩 점검해 표로 보고, 문제가 있으면 고치기 전에 먼저 알림): git 기록 전체의 민감한 내용(progress.md 예전 버전, `.notes/` 커밋 여부, 회사명·내부 용어·개인 일정·면접 관련 문구, `git log -p`·`git grep`; 기록에 남아 있으면 지우지 말고 알린 뒤 공개용 저장소를 새로 만들지 함께 결정), README 첫 화면(무엇인지·설치·사용 예·테마 전환), CI 녹색, LICENSE
-- [ ] H. npm 배포 전 점검(T46·T47로 package.json·타입·tarball 내용 확인 완료, 남은 것: 샘플 Vue 앱 tgz 설치·실행, npm org)(표로 보고, 문제는 먼저 알림): 각 package.json의 name·version 0.1.0·license·repository·files(dist만)·exports·types·sideEffects·publishConfig.access public·peerDependencies(vue·react 범위), `workspace:*`가 배포 시 실제 버전으로 바뀌는지, `pnpm -r build` 뒤 패키지마다 `npm pack --dry-run`으로 소스·테스트·`.notes`가 안 들어가는지, 샘플 Vue 앱에 `.tgz`로 설치해 빌드·실행, npm에서 `@ella-ds` 이름(org) 사용 가능 여부. F(배포 방식 결정)와 함께 본다
+- [ ] T41 화면 미리보기와 시각 검토
+  - 이유: 대비 수치·테스트는 "기준 통과"만 보장하므로 색감·조화·간격은 눈으로 본다
+  - 범위: ella·teal × 라이트·다크 4개 조합을 나란히, 컴포넌트를 상태별로(변형·크기·loading·disabled·오류)
+  - 방법: 쇼케이스 페이지(아래)와 함께 정한다. 정적 HTML은 동작(포커스·Esc)을 못 본다
+  - 완료 기준: 4개 조합을 직접 보고 어색한 곳을 고치거나 한계로 기록
+  - 쌓인 확인 거리: primary hover·pressed가 같은 amber.900(T53), 라이트 테두리·스켈레톤 대비(T51)
+- [ ] 스타일 정리 (상세는 T41 화면을 보고 정한다. 테마 값을 바꾸면 새 버전으로 배포)
+- [x] DS 배포 방식 결정과 소비 앱 의존성 전환 → npm 배포, ELLAFI·커리어 사이트·연습장 2곳 모두 `^0.2.0`으로 main 반영(2026-12-24)
+- 2026-12-04 G·H 점검 결과는 사용자에게 표로 보고했고, 아래 G·H에서 모두 처리했다
+- [x] G. 저장소 공개 전 점검 → gitleaks 4개 저장소 0건, 금지어 검사, 하네스 기록 재작성(작성자 noreply), README·LICENSE 정리, CI 녹색 확인 뒤 2026-12-24 공개 전환
+- [x] H. npm 배포 전 점검 → T46·T47로 package.json·타입·tarball 확인, 0.1.0·0.2.0 배포 뒤 설치 확인
 - [x] Vue 프로젝트 적용 A 단계(ella-vue-lab `ds-trial`, 2026-12-04): Vuetify가 남은 front·mobile·admin 화면에 Form·Input·Select·Textarea·Button·List·Pagination·Dialog·Overlay·Spinner 적용, lint·테스트·build·브라우저 확인·reviewer. 못 본 것: 다크 모드·공고 수정 경로. 단계 상세는 ella-vue-lab `progress.md`
 - [x] B. Input·Textarea `trim`·`counter`(+`maxLength`, 카운터는 시각 표시만) 추가: core 형식 함수, css 카운터 줄(오류는 왼쪽·카운터는 오른쪽), vue·react, axe·parity·단위 테스트, design.md·README 갱신. 라우터 링크는 DS 변경 없이 `buttonClassName`+`<router-link>`로 풀고(ella-vue-lab 호출부 교체), 핸들러 주입은 보류, 목록 항목(`JobList`)은 임시 처리 유지([ADR-0009](docs/adr/0009-internal-link-navigation.md), 다시 열 조건 기록). 끝나면 ella-vue-lab의 trim·counter 임시 처리 제거
 - [x] C. Checkbox 추가, 아이콘 공급 방식 결정(지금은 mdi 폰트, DS Icon은 svg 틀) → 결정: 아이콘은 슬롯 svg, 앱이 `@mdi/js` 사용(T44, ella-vue-lab AppIcon)
@@ -65,11 +70,23 @@
 - 시범 적용 중 서비스 코드에서 발견한 것은 각 서비스의 `progress.md`에 적는다 (career-hub: 2026-12-16 새로 만듦)
 - [ ] 결정 대기(시범 적용 화면 보고 결정): 입력 hover 테두리가 text.secondary를 빌림(다크 기본 테두리 대비 1.30으로 약함) → color.border.hover 계약 추가 여부, 체크박스 accent가 border.focus를 빌림 → color.control.checked 추가 여부. 2026-12-16 사용자 결정: 지금은 그대로 두고 화면 보며 정함
 - [ ] 모든 작업 후 공개용 `docs/design.md` 최종 갱신 (현재 구현 기준 초안은 T37에서 작성함)
-- [ ] 공개 뒤: 컴포넌트 쇼케이스 페이지. Storybook 없이 실제 Vue·React 앱으로 테마별·컴포넌트별 화면을 띄우고, 설치 없이 브라우저에서 볼 수 있게(정적 배포). 사용자가 컴포넌트를 파악·검색하는 용도와 DS 발전용. 2026-12-23. 위치는 ella-ds 안(apps/showcase 등), Pages 배포. 데모는 컴포넌트·데이터로 분리해 두어 컴포넌트·인터랙션이 늘면 Storybook으로 옮기기 쉽게
-- [ ] ADR 0006 이후: SSR 테마·빌드/배포·RSC 경계 등 기능 구현 때 작성 (0002~0005는 작성함)
+- [ ] 컴포넌트 쇼케이스 페이지 (2026-12-23)
+  - Storybook 없이 실제 Vue·React 앱으로 테마별·컴포넌트별 화면을 띄우고 Pages에 정적 배포
+  - 위치는 ella-ds 안(apps/showcase 등). 데모는 컴포넌트·데이터로 분리해 나중에 Storybook으로 옮기기 쉽게
+- [ ] DS 컴포넌트 후보 (지금 연습장의 임시 처리)
+  - Alert: 두 연습장에 임시 구현(React `Notice.tsx`, Vue `.lab-demo-alert`) → 옮기기 쉬워 1순위
+  - Tabs·Disclosure(접기): React 연습장에 임시 구현(`FormSampleTabs`, `Disclosure`)
+  - Toast: React 연습장은 `react-hot-toast`, ELLAFI는 shadcn. 급하지 않음
+  - DatePicker: 지금은 DateInput(브라우저 date)으로 충분. 범위 선택·"무기한" 처리가 필요해질 때
+- [ ] ADR: 배포 방식(npm 배포, Trusted Publishing) 결정 기록
 
-- [ ] **공개 뒤 1순위: npm 배포를 Trusted Publishing(CI 배포)으로 바꾸기** (2026-12-24 결정). npm은 인증 앱(OTP)을 새로 등록할 수 없고 보안키뿐이라 직접 배포는 패키지마다 브라우저 승인이 필요하다. GitHub Actions가 태그 푸시 때 OIDC로 배포하게 해 토큰·OTP·브라우저 승인을 없앤다. 할 것: npmjs.com에서 4개 패키지마다 Trusted Publisher(저장소·워크플로 파일) 등록, `release.yml`(태그 `v*` → build·test → tokens→css→vue→react 순서로 `--provenance` 배포, `id-token: write` 권한), 다음 버전에서 실제로 배포해 확인
+- [x] npm 배포를 Trusted Publishing으로 전환(T66): `release.yml`, npmjs.com 4개 패키지 등록(staged). 이유: npm 2FA가 보안키뿐이라 직접 배포는 패키지마다 브라우저 승인이 필요해서, 태그 푸시 때 OIDC(`id-token: write`)로 배포
+- [ ] 0.2.1 배포 때 `release.yml` 첫 실행 확인(staged 승인, provenance, 건너뛰기) → 확인 뒤 npm "토큰 배포 금지" 켜기
+- [ ] 0.1.0 deprecate
+- [ ] ELLAFI 공개(2027-01~02) 때 README 링크 추가, ELLAFI CI를 pnpm 11·Node 22로 맞추기
+
 ## 완료
+- T67 progress 공개용 정리(2026-12-28): 끝난 할 일 체크(배포 방식·G·H·Trusted Publishing), 오래된 문장 수정, 할 일 줄 나눔, DS 컴포넌트 후보 추가, ADR 0006 항목 삭제(0009까지 작성)
 - T58 DateInput: 브라우저 input type=date를 Input으로 감쌈(Vue는 EdsInput, React는 Input 재사용, core getDateInputClassName·DATE_INPUT_CLASS_NAME), label·helperText·errorMessage·hideLabel·size·rules·min·max, 값은 YYYY-MM-DD 문자열(Vue v-model, React value·onChange 이벤트). date-input.css는 조상 data-mode=dark면 color-scheme dark(달력 아이콘). 토큰 추가 없음. 테스트 core 79·vue 161·react 200. 미해결: 달력 팝업 모양·언어는 브라우저 몫, React onChange는 문자열이 아니라 이벤트(Input과 같게), color-scheme은 테마 CSS와 달리 다크 안 라이트 안 다크(3중 중첩)는 처리 안 함, 실제 브라우저에서 아이콘 대비 미확인
 - T57 Table: 시맨틱 table(caption·thead·th scope=col), columns(key·header·align start|center|end·width)·rows, 셀 커스텀(Vue cell-<key> 슬롯 {row,value,index}·React column.render), caption 필수·hideCaption, emptyText(+Vue empty 슬롯), density default|compact, 데이터 행 hover(bg.subtle), end 열 고정폭 숫자, 가로 넘침은 래퍼 스크롤(role=region·tabindex=0·aria-label=caption). 토큰 추가 없음. 테스트 core 78·vue 155·react 193. 미해결: 래퍼가 넘치지 않아도 항상 탭 정지, 정렬·선택·페이지네이션 없음, 화면 확인 안 함
 - T56 teal 라이트 흰 카드: ella-vue-lab 로그인 전 화면에서 "카드가 바탕과 구분이 안 된다"(bg.surface gray.50 #f4f5f7 vs canvas #e8eaed) → 사용자가 테마 수정 선택. teal 라이트 bg.surface·action.secondary.bg를 color.white로(T53 ella와 같은 방식). 다크는 그대로. teal 쓰는 화면 전체에 반영됨
@@ -85,7 +102,7 @@
 - T46 npm 배포 준비(H 정리): css·tokens·vue·react 0.1.0, private 제거, repository(directory)·publishConfig public, react에 react-dom peer, 패키지별 README·LICENSE(MIT). core는 비공개 유지 결정(방법 (나)): 배포 .d.ts가 '@ella-ds/core'를 가리켜 설치한 앱에서 타입이 깨지므로, 빌드 끝에 core 선언을 dist/types/_core에 만들고 경로를 바꿈(`packages/core/tsconfig.types.json`). (가) core 공개는 core 빌드 추가·external 전환·버전 묶음·공개 API 부담이 있고, 나중에 (나)→(가)는 앱 영향이 작지만 (가)→(나)는 core를 직접 쓰는 앱이 깨져서 (나)로 시작. README 문제 정의·알려진 한계 문장 정리
 - T36 색 대비 검사(check-contrast.mjs, 76쌍), T37 docs/design.md, T38 README 갱신. 목록 hover의 대비 미달을 고침
 - T39 @ella-ds/react/server 진입점: buttonClassName·colorModeInitScript·rules를 "use client" 없이 제공. 이유: career-hub 적용 중 서버 컴포넌트(Hero)에서 buttonClassName을 호출하면 "client function을 서버에서 호출" 오류가 났음(ELLAFI는 클라이언트 컴포넌트에서만 써서 안 드러남). check-use-client가 server·공유 chunk의 지시어·react import 없음을 검사
-- T40 소비 앱 적용: ELLAFI(feat/ella-ds, push됨, 6커밋)·ella-yoon-career-hub(feat/ella-ds, 로컬 3커밋, 빌드·화면 확인). 둘 다 로컬 tarball(file:.ds-packs) 의존이라 **병합 전에 배포 방식 전환 필요**(git 의존성/레지스트리). career-hub는 다크 고정(data-mode="dark"), 색 변수는 DS 토큰에 연결, 테스트 없음. 미확인: 한국어 페이지·블로그 화면, 색이 DS 값으로 달라진 정도(signal·up·down은 옅은 색으로 바뀜). ELLAFI의 .ds-packs는 T39 이전 tarball
+- T40 소비 앱 적용: ELLAFI(feat/ella-ds, push됨, 6커밋)·ella-yoon-career-hub(feat/ella-ds, 로컬 3커밋, 빌드·화면 확인). 둘 다 로컬 tarball(file:.ds-packs) 의존이라 **병합 전에 배포 방식 전환 필요**(git 의존성/레지스트리). career-hub는 다크 고정(data-mode="dark"), 색 변수는 DS 토큰에 연결, 테스트 없음. 미확인: 한국어 페이지·블로그 화면, 색이 DS 값으로 달라진 정도(signal·up·down은 옅은 색으로 바뀜). ELLAFI의 .ds-packs는 T39 이전 tarball → 2026-12-24 두 앱 모두 npm ^0.2.0으로 바꿔 main에 병합
 - T35 App(v-app 대체): 화면 전체 높이·배경(canvas)·글자색·글꼴을 토큰으로 정하는 루트 틀, theme prop은 data-theme로 전달. 라이트·다크는 html data-mode가 정함. 미해결: Vuetify의 레이아웃 기능(v-main·v-app-bar의 padding 계산, 스크롤 영역)은 대체하지 않음, 소비 Vue 앱에서 v-app을 실제로 걷어낸 시험은 안 함
 - T34 Select: 브라우저 select 기반(키보드·모바일·스크린리더 동작을 브라우저가 맡음). options 배열·placeholder(값 빈 문자열의 비활성 옵션)·hideLabel·rules·Input과 같은 크기·오류 표시. 옵션 마크업 꾸미기·다중 선택 칩·검색은 지원 안 함(Vuetify v-select와 다른 점). Vue는 선택을 option selected로 그려 서버 렌더링 결과에도 선택이 남고 React와 출력이 같음. 미해결: placeholder 없이 modelValue가 ''이면 브라우저는 첫 옵션을 보여 주지만 값은 ''(placeholder를 쓰길 권장), 화살표는 CSS 선 두 개(아이콘 아님)
 - T33 Form·rules: core Rule(true|메시지)·runRules·rules.required·minLength·maxLength·pattern(메시지는 호출하는 쪽이 정함, 빈 값은 required만 막음), Input·Textarea·Select에 rules(blur에서 검사, 한 번 검사한 뒤엔 입력마다 재검사, errorMessage 직접 지정이 우선), Form(noValidate, 제출 때 전부 검사해 오류를 한 번에 보여 주고 첫 실패 입력란에 포커스, 하나라도 실패하면 제출 막음, Vue는 validate() 노출). 미해결: v-form의 v-model(실시간 valid) 미지원, React에는 Form의 validate()를 부르는 방법이 없음(requestSubmit 사용), 필드 여러 개의 교차 검증 없음
