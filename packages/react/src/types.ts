@@ -15,3 +15,8 @@ export type Rule = (value: string) => true | string;
 export type TableAlign = 'start' | 'center' | 'end';
 export type TableDensity = 'default' | 'compact';
 export type DisclosureHeadingLevel = 2 | 3 | 4 | 5 | 6;
+export interface TabItem {
+  key: string;
+  label: string;
+  disabled?: boolean;
+}

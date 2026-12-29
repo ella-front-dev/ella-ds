@@ -55,3 +55,5 @@ export { ALERT_BODY_CLASS_NAME, ALERT_TITLE_CLASS_NAME, getAlertAttrs, getAlertC
 export type { AlertAttrs, AlertOptions } from './alert';
 export { DISCLOSURE_CLASS_NAMES, getDisclosureA11y, getDisclosureClassName, getDisclosureHeadingTag, getDisclosurePanelId } from './disclosure';
 export type { DisclosureHeadingLevel } from './disclosure';
+export { TABS_CLASS_NAMES, getNextTabIndex, getTabA11y, getTabClassName, getTabIds, getTabPanelA11y, resolveSelectedTab } from './tabs';
+export type { TabItem } from './tabs';

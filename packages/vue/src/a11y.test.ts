@@ -22,6 +22,7 @@ import Checkbox from './Checkbox.vue';
 import Skeleton from './Skeleton.vue';
 import App from './App.vue';
 import Disclosure from './Disclosure.vue';
+import Tabs from './Tabs.vue';
 
 // jsdom은 레이아웃·색을 계산하지 못해 color-contrast는 끈다. 대비는 토큰 단계에서 따로 검증한다
 async function violations(component: object, options: object) {
@@ -71,6 +72,13 @@ describe('axe 위반 0', () => {
   it('Disclosure 열림·닫힘', async () => {
     expect(await violations(Disclosure, { props: { title: '제목' }, slots: { default: '내용' } })).toEqual([]);
     expect(await violations(Disclosure, { props: { title: '제목', defaultOpen: true, headingLevel: 2 }, slots: { default: '내용' } })).toEqual([]);
+  });
+
+  it('Tabs 기본·막힌 탭·defaultValue', async () => {
+    const items = [{ key: 'a', label: '첫째' }, { key: 'b', label: '둘째', disabled: true }, { key: 'c', label: '셋째' }];
+    const slots = { a: '내용A', b: '내용B', c: '내용C' };
+    expect(await violations(Tabs, { props: { items, label: '설정' }, slots })).toEqual([]);
+    expect(await violations(Tabs, { props: { items, label: '설정', defaultValue: 'c' }, slots })).toEqual([]);
   });
 
   it('Card 기본·header·footer·shadow·divided', async () => {

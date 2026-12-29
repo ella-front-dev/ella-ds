@@ -1,4 +1,4 @@
-export type { AlertRole, AlertVariant, BadgeVariant, ButtonVariant, CardShadow, ColorMode, ControlSize, ResolvedColorMode, Rule, SkeletonVariant, LinkTone, LinkUnderline, TableAlign, TableDensity, TableColumn, DisclosureHeadingLevel } from './types';
+export type { AlertRole, AlertVariant, BadgeVariant, ButtonVariant, CardShadow, ColorMode, ControlSize, ResolvedColorMode, Rule, SkeletonVariant, LinkTone, LinkUnderline, TableAlign, TableDensity, TableColumn, DisclosureHeadingLevel, TabItem } from './types';
 export { buttonClassName } from './buttonClassName';
 export type { ButtonClassNameOptions } from './buttonClassName';
 export { linkClassName } from './linkClassName';
@@ -29,3 +29,4 @@ export { default as EdsApp } from './App.vue';
 export { default as EdsTable } from './Table.vue';
 export { default as EdsDateInput } from './DateInput.vue';
 export { default as EdsDisclosure } from './Disclosure.vue';
+export { default as EdsTabs } from './Tabs.vue';

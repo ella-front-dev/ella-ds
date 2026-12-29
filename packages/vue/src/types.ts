@@ -24,3 +24,9 @@ export interface TableColumn {
   width?: number | string;
 }
 export type DisclosureHeadingLevel = 2 | 3 | 4 | 5 | 6;
+// 탭 정의 (core TabItem과 같은 모양. types.test.ts가 확인한다). 패널 내용은 item.key 이름의 슬롯으로 넣는다
+export interface TabItem {
+  key: string;
+  label: string;
+  disabled?: boolean;
+}

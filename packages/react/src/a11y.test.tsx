@@ -21,6 +21,7 @@ import { Checkbox } from './Checkbox';
 import { Skeleton } from './Skeleton';
 import { App } from './App';
 import { Disclosure } from './Disclosure';
+import { Tabs } from './Tabs';
 
 // jsdom은 레이아웃·색을 계산하지 못해 color-contrast는 끈다. 대비는 토큰 단계에서 따로 검증한다
 async function violations(ui: ReactElement) {
@@ -52,6 +53,16 @@ describe('axe 위반 0', () => {
     expect(await violations(<Link href="/a">이동</Link>)).toEqual([]);
     expect(await violations(<Link href="https://example.com" external tone="accent">GitHub</Link>)).toEqual([]);
     expect(await violations(<Link href="/" current tone="muted" underline="always">홈</Link>)).toEqual([]);
+  });
+
+  it('Tabs (막힌 탭 포함)', async () => {
+    const items = [
+      { key: 'a', label: '첫째', content: 'A' },
+      { key: 'b', label: '둘째', content: 'B', disabled: true },
+      { key: 'c', label: '셋째', content: 'C' },
+    ];
+    expect(await violations(<Tabs items={items} label="탭" />)).toEqual([]);
+    expect(await violations(<Tabs items={items} label="탭" defaultValue="c" />)).toEqual([]);
   });
 
   it('Disclosure 닫힘·열림', async () => {

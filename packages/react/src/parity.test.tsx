@@ -1,6 +1,6 @@
 // ADR-0001: Vue와 React 래퍼가 같은 입력에서 같은 HTML(태그·클래스·속성·텍스트 구조)을 내는지 비교한다.
 // 래퍼가 두 벌이라 규칙이 어긋나기 쉬운 곳을 테스트로 묶어 둔다.
-import { EdsAlert, EdsApp, EdsBadge, EdsLink, EdsButton, EdsCard, EdsCheckbox, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSelect, EdsSkeleton, EdsSpinner, EdsTextarea, EdsTable, EdsDateInput, EdsDisclosure } from '@ella-ds/vue';
+import { EdsAlert, EdsApp, EdsBadge, EdsLink, EdsButton, EdsCard, EdsCheckbox, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSelect, EdsSkeleton, EdsSpinner, EdsTextarea, EdsTable, EdsDateInput, EdsDisclosure, EdsTabs } from '@ella-ds/vue';
 import type { Component } from 'vue';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
@@ -22,6 +22,7 @@ import { Select } from './Select';
 import { Table } from './Table';
 import { DateInput } from './DateInput';
 import { Disclosure } from './Disclosure';
+import { Tabs } from './Tabs';
 import { Spinner } from './Spinner';
 import { Textarea } from './Textarea';
 import { Checkbox } from './Checkbox';
@@ -54,7 +55,7 @@ function normalize(html: string): string {
         (attr) => !(attr.name === 'value' && attr.value === '') && !(attr.name === 'style' && attr.value.trim() === ''),
       )
       .map((attr) => {
-        const isId = attr.name === 'id' || attr.name === 'for' || attr.name === 'aria-describedby' || attr.name === 'aria-controls';
+        const isId = attr.name === 'id' || attr.name === 'for' || attr.name === 'aria-describedby' || attr.name === 'aria-controls' || attr.name === 'aria-labelledby';
         const value =
           attr.name === 'class'
             ? attr.value.split(/\s+/).filter(Boolean).sort().join(' ')
@@ -393,6 +394,24 @@ describe('Vue·React 출력 동일성', () => {
     );
     expect(reactHtml(<Disclosure title="자세히" headingLevel={2}>본문</Disclosure>)).toBe(
       await vueHtml(EdsDisclosure, { title: '자세히', headingLevel: 2 }, '본문'),
+    );
+  });
+
+  it('Tabs 기본·defaultValue·막힌 탭', async () => {
+    const base = [
+      { key: 'a', label: '첫째' },
+      { key: 'b', label: '둘째' },
+      { key: 'c', label: '셋째' },
+    ];
+    const items = base.map((item) => ({ ...item, content: `${item.key} 내용` }));
+    const slots = { a: 'a 내용', b: 'b 내용', c: 'c 내용' };
+    expect(reactHtml(<Tabs items={items} label="탭" />)).toBe(await vueHtml(EdsTabs, { items: base, label: '탭' }, undefined, slots));
+    expect(reactHtml(<Tabs items={items} label="탭" defaultValue="b" />)).toBe(
+      await vueHtml(EdsTabs, { items: base, label: '탭', defaultValue: 'b' }, undefined, slots),
+    );
+    const blocked = base.map((item, i) => (i === 0 ? { ...item, disabled: true } : item));
+    expect(reactHtml(<Tabs items={items.map((item, i) => (i === 0 ? { ...item, disabled: true } : item))} label="탭" />)).toBe(
+      await vueHtml(EdsTabs, { items: blocked, label: '탭' }, undefined, slots),
     );
   });
 });
