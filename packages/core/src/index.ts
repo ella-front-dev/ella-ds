@@ -57,3 +57,27 @@ export { DISCLOSURE_CLASS_NAMES, getDisclosureA11y, getDisclosureClassName, getD
 export type { DisclosureHeadingLevel } from './disclosure';
 export { TABS_CLASS_NAMES, getNextTabIndex, getTabA11y, getTabClassName, getTabIds, getTabPanelA11y, resolveSelectedTab } from './tabs';
 export type { TabItem } from './tabs';
+export {
+  DATE_PICKER_CLASS_NAMES,
+  DATE_PICKER_LABELS,
+  addDays,
+  addMonths,
+  clampDate,
+  getCalendarDayA11y,
+  getCalendarDayClassName,
+  getDatePickerA11y,
+  getDateRule,
+  getDayLabel,
+  getDaysInMonth,
+  getInitialFocusDate,
+  getMonthGrid,
+  getMonthLabel,
+  getNextFocusDate,
+  getWeekday,
+  isDateDisabled,
+  isValidDate,
+  normalizeDateText,
+  parseDate,
+  toDateString,
+} from './date-picker';
+export type { DateLimits, DateParts, DatePickerLabels } from './date-picker';

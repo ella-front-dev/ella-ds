@@ -67,9 +67,11 @@ vue/react → 얇은 래퍼                    core의 결과를 렌더링하고
 
 ## 5. 컴포넌트 API
 
-**목록** (core·css·Vue·React 모두): Button, Input, Textarea, Checkbox, Select, DateInput, Table, Alert, Disclosure, Tabs, Badge, Card, Skeleton, Icon, Spinner, List/ListItem, Pagination, Overlay, Dialog, Form(+`rules`), App, ColorModeToggle(+`useColorMode`).
+**목록** (core·css·Vue·React 모두): Button, Input, Textarea, Checkbox, Select, DateInput, DatePicker, Table, Alert, Disclosure, Tabs, Badge, Card, Skeleton, Icon, Spinner, List/ListItem, Pagination, Overlay, Dialog, Form(+`rules`), App, ColorModeToggle(+`useColorMode`).
 
 Alert의 role 기본값은 danger→`alert`, 나머지→`status`다. 스크린리더는 role이 붙은 상자가 이미 화면에 있을 때 내용이 바뀌어야 안정적으로 읽으므로, 처음부터 있는 정적인 안내는 `role="none"`을 쓰고, 알림은 상자를 먼저 그려 두고 내용을 넣는다.
+
+DatePicker는 입력란(YYYY-MM-DD)과 달력 버튼, 버튼으로 여는 달력 대화상자(W3C APG 날짜 선택 대화상자 방식)로 이루어진다. 달력 칸은 화살표(하루·한 주)·Home·End(그 주 처음·끝)·PageUp·PageDown(한 달, Shift면 한 해)으로 옮기고 Enter·Space로 고르며, Esc나 선택 뒤에는 달력 버튼으로 포커스가 돌아온다. 날짜는 Date 객체 없이 문자열과 정수로 계산해 시간대 때문에 하루가 밀리지 않는다. 손으로 쓴 값(20261229, 2026.12.29 등)은 입력란을 떠날 때 YYYY-MM-DD로 정리하고, 형식 오류·min·max 밖은 기본 규칙이 오류를 보여 준다. 브라우저 기본 달력으로 충분하면 DateInput을 쓴다.
 
 Tabs는 한 화면 안에서 패널을 바꾸는 ARIA 탭이다(좌우 화살표·Home·End로 이동하면 바로 선택, 선택된 탭만 Tab 키로 들어감). 주소가 따로 있는 화면 사이를 오가는 "링크형 탭"은 Tabs가 아니라 `nav` 안의 `Link`에 `aria-current="page"`를 쓴다. 제어 모드에서 부모가 화살표 이동 요청을 받아들이지 않으면 포커스만 옮겨 가고 선택은 그대로 남으므로, 값을 거부할 때는 그 탭을 막는다(`disabled`). 탭이 모두 막히면 보이는 패널이 없다.
 

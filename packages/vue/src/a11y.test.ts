@@ -23,6 +23,8 @@ import Skeleton from './Skeleton.vue';
 import App from './App.vue';
 import Disclosure from './Disclosure.vue';
 import Tabs from './Tabs.vue';
+import DatePicker from './DatePicker.vue';
+import { nextTick } from 'vue';
 
 // jsdom은 레이아웃·색을 계산하지 못해 color-contrast는 끈다. 대비는 토큰 단계에서 따로 검증한다
 async function violations(component: object, options: object) {
@@ -171,5 +173,20 @@ describe('axe 위반 0', () => {
     expect(await violations(DateInput, { props: { label: '시작일', helperText: '오늘 이후', min: '2026-01-01' } })).toEqual([]);
     expect(await violations(DateInput, { props: { label: '시작일', errorMessage: '오류', hideLabel: true } })).toEqual([]);
     expect(await violations(DateInput, { props: { label: '시작일' }, attrs: { disabled: true } })).toEqual([]);
+  });
+
+  it('DatePicker 닫힌 상태·열린 상태', async () => {
+    expect(await violations(DatePicker, { props: { label: '시작일', helperText: '오늘 이후' } })).toEqual([]);
+    expect(await violations(DatePicker, { props: { label: '시작일', errorMessage: '오류', disabled: true } })).toEqual([]);
+    const w = mount(DatePicker, { props: { label: '시작일', modelValue: '2026-12-10', min: '2026-12-05' }, attachTo: document.body });
+    try {
+      await w.get('.eds-date-picker__toggle').trigger('click');
+      await nextTick();
+      expect(w.find('[role="dialog"]').exists()).toBe(true);
+      const result = await axe.run(w.element as HTMLElement, { rules: { 'color-contrast': { enabled: false } } });
+      expect(result.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+    } finally {
+      w.unmount();
+    }
   });
 });

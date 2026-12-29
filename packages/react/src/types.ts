@@ -20,3 +20,14 @@ export interface TabItem {
   label: string;
   disabled?: boolean;
 }
+export interface DatePickerLabels {
+  openCalendar: string;
+  dialog: string;
+  prevMonth: string;
+  nextMonth: string;
+  placeholder: string;
+  invalid: string;
+  outOfRange: string;
+  weekdays: readonly string[];
+  weekdaysLong: readonly string[];
+}

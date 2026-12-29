@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { fireEvent, render } from '@testing-library/react';
 import axe from 'axe-core';
 import type { ReactElement } from 'react';
 import { describe, expect, it } from 'vitest';
@@ -22,6 +22,7 @@ import { Skeleton } from './Skeleton';
 import { App } from './App';
 import { Disclosure } from './Disclosure';
 import { Tabs } from './Tabs';
+import { DatePicker } from './DatePicker';
 
 // jsdom은 레이아웃·색을 계산하지 못해 color-contrast는 끈다. 대비는 토큰 단계에서 따로 검증한다
 async function violations(ui: ReactElement) {
@@ -167,5 +168,18 @@ describe('axe 위반 0', () => {
     expect(await violations(<DateInput label="시작일" helperText="오늘 이후" min="2026-01-01" />)).toEqual([]);
     expect(await violations(<DateInput label="시작일" errorMessage="오류" hideLabel />)).toEqual([]);
     expect(await violations(<DateInput label="시작일" disabled />)).toEqual([]);
+  });
+
+  it('DatePicker 닫힘·열림·도움말·에러', async () => {
+    expect(await violations(<DatePicker label="시작일" />)).toEqual([]);
+    expect(await violations(<DatePicker label="시작일" helperText="도움말" errorMessage="오류" hideLabel disabled />)).toEqual([]);
+    const { container, unmount } = render(<DatePicker label="시작일" defaultValue="2026-12-10" min="2026-12-05" />);
+    try {
+      fireEvent.click(container.querySelector('button')!);
+      const result = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } });
+      expect(result.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+    } finally {
+      unmount();
+    }
   });
 });

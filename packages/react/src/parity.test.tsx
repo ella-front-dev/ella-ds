@@ -1,6 +1,6 @@
 // ADR-0001: Vue와 React 래퍼가 같은 입력에서 같은 HTML(태그·클래스·속성·텍스트 구조)을 내는지 비교한다.
 // 래퍼가 두 벌이라 규칙이 어긋나기 쉬운 곳을 테스트로 묶어 둔다.
-import { EdsAlert, EdsApp, EdsBadge, EdsLink, EdsButton, EdsCard, EdsCheckbox, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSelect, EdsSkeleton, EdsSpinner, EdsTextarea, EdsTable, EdsDateInput, EdsDisclosure, EdsTabs } from '@ella-ds/vue';
+import { EdsAlert, EdsApp, EdsBadge, EdsLink, EdsButton, EdsCard, EdsCheckbox, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSelect, EdsSkeleton, EdsSpinner, EdsTextarea, EdsTable, EdsDateInput, EdsDisclosure, EdsTabs, EdsDatePicker } from '@ella-ds/vue';
 import type { Component } from 'vue';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
@@ -23,6 +23,7 @@ import { Table } from './Table';
 import { DateInput } from './DateInput';
 import { Disclosure } from './Disclosure';
 import { Tabs } from './Tabs';
+import { DatePicker } from './DatePicker';
 import { Spinner } from './Spinner';
 import { Textarea } from './Textarea';
 import { Checkbox } from './Checkbox';
@@ -394,6 +395,19 @@ describe('Vue·React 출력 동일성', () => {
     );
     expect(reactHtml(<Disclosure title="자세히" headingLevel={2}>본문</Disclosure>)).toBe(
       await vueHtml(EdsDisclosure, { title: '자세히', headingLevel: 2 }, '본문'),
+    );
+  });
+
+  it('DatePicker 기본·값·hideLabel·disabled·에러·크기·labels', async () => {
+    expect(reactHtml(<DatePicker label="마감일" />)).toBe(await vueHtml(EdsDatePicker, { label: '마감일' }));
+    expect(reactHtml(<DatePicker label="마감일" value="2026-12-29" size="lg" name="close" />)).toBe(
+      await vueHtml(EdsDatePicker, { label: '마감일', modelValue: '2026-12-29', size: 'lg', name: 'close' }),
+    );
+    expect(reactHtml(<DatePicker label="마감일" defaultValue="2026-01-05" helperText="오늘 이후" hideLabel disabled />)).toBe(
+      await vueHtml(EdsDatePicker, { label: '마감일', defaultValue: '2026-01-05', helperText: '오늘 이후', hideLabel: true, disabled: true }),
+    );
+    expect(reactHtml(<DatePicker label="마감일" errorMessage="오류" labels={{ openCalendar: 'Open', placeholder: 'yyyy-mm-dd' }} />)).toBe(
+      await vueHtml(EdsDatePicker, { label: '마감일', errorMessage: '오류', labels: { openCalendar: 'Open', placeholder: 'yyyy-mm-dd' } }),
     );
   });
 

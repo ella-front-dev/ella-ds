@@ -30,3 +30,15 @@ export interface TabItem {
   label: string;
   disabled?: boolean;
 }
+// 날짜 선택기 화면 문구 (core DatePickerLabels와 같은 모양. types.test.ts가 확인한다)
+export interface DatePickerLabels {
+  openCalendar: string;
+  dialog: string;
+  prevMonth: string;
+  nextMonth: string;
+  placeholder: string;
+  invalid: string;
+  outOfRange: string;
+  weekdays: readonly string[];
+  weekdaysLong: readonly string[];
+}
