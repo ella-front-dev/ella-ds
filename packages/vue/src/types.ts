@@ -23,3 +23,4 @@ export interface TableColumn {
   // 숫자는 px, 문자열은 그대로 (예: '20%')
   width?: number | string;
 }
+export type DisclosureHeadingLevel = 2 | 3 | 4 | 5 | 6;

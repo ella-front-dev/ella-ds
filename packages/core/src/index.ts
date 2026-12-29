@@ -53,3 +53,5 @@ export type { TableColumn } from './table';
 export { DATE_INPUT_CLASS_NAME } from './date-input';
 export { ALERT_BODY_CLASS_NAME, ALERT_TITLE_CLASS_NAME, getAlertAttrs, getAlertClassName } from './alert';
 export type { AlertAttrs, AlertOptions } from './alert';
+export { DISCLOSURE_CLASS_NAMES, getDisclosureA11y, getDisclosureClassName, getDisclosureHeadingTag, getDisclosurePanelId } from './disclosure';
+export type { DisclosureHeadingLevel } from './disclosure';

@@ -20,6 +20,7 @@ import { Textarea } from './Textarea';
 import { Checkbox } from './Checkbox';
 import { Skeleton } from './Skeleton';
 import { App } from './App';
+import { Disclosure } from './Disclosure';
 
 // jsdom은 레이아웃·색을 계산하지 못해 color-contrast는 끈다. 대비는 토큰 단계에서 따로 검증한다
 async function violations(ui: ReactElement) {
@@ -51,6 +52,11 @@ describe('axe 위반 0', () => {
     expect(await violations(<Link href="/a">이동</Link>)).toEqual([]);
     expect(await violations(<Link href="https://example.com" external tone="accent">GitHub</Link>)).toEqual([]);
     expect(await violations(<Link href="/" current tone="muted" underline="always">홈</Link>)).toEqual([]);
+  });
+
+  it('Disclosure 닫힘·열림', async () => {
+    expect(await violations(<Disclosure title="자세히">본문</Disclosure>)).toEqual([]);
+    expect(await violations(<Disclosure title="자세히" defaultOpen>본문</Disclosure>)).toEqual([]);
   });
 
   it('Alert 모든 variant (title 있음·없음)', async () => {

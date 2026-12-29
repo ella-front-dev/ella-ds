@@ -1,6 +1,6 @@
 // ADR-0001: Vue와 React 래퍼가 같은 입력에서 같은 HTML(태그·클래스·속성·텍스트 구조)을 내는지 비교한다.
 // 래퍼가 두 벌이라 규칙이 어긋나기 쉬운 곳을 테스트로 묶어 둔다.
-import { EdsAlert, EdsApp, EdsBadge, EdsLink, EdsButton, EdsCard, EdsCheckbox, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSelect, EdsSkeleton, EdsSpinner, EdsTextarea, EdsTable, EdsDateInput } from '@ella-ds/vue';
+import { EdsAlert, EdsApp, EdsBadge, EdsLink, EdsButton, EdsCard, EdsCheckbox, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSelect, EdsSkeleton, EdsSpinner, EdsTextarea, EdsTable, EdsDateInput, EdsDisclosure } from '@ella-ds/vue';
 import type { Component } from 'vue';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
@@ -21,6 +21,7 @@ import { Pagination } from './Pagination';
 import { Select } from './Select';
 import { Table } from './Table';
 import { DateInput } from './DateInput';
+import { Disclosure } from './Disclosure';
 import { Spinner } from './Spinner';
 import { Textarea } from './Textarea';
 import { Checkbox } from './Checkbox';
@@ -53,7 +54,7 @@ function normalize(html: string): string {
         (attr) => !(attr.name === 'value' && attr.value === '') && !(attr.name === 'style' && attr.value.trim() === ''),
       )
       .map((attr) => {
-        const isId = attr.name === 'id' || attr.name === 'for' || attr.name === 'aria-describedby';
+        const isId = attr.name === 'id' || attr.name === 'for' || attr.name === 'aria-describedby' || attr.name === 'aria-controls';
         const value =
           attr.name === 'class'
             ? attr.value.split(/\s+/).filter(Boolean).sort().join(' ')
@@ -383,5 +384,15 @@ describe('Vue·React 출력 동일성', () => {
       await vueHtml(EdsDateInput, { label: '시작일', helperText: '오늘 이후', hideLabel: true, disabled: true }),
     );
     expect(reactHtml(<DateInput label="시작일" errorMessage="오류" />)).toBe(await vueHtml(EdsDateInput, { label: '시작일', errorMessage: '오류' }));
+  });
+
+  it('Disclosure 기본·defaultOpen·headingLevel 2', async () => {
+    expect(reactHtml(<Disclosure title="자세히">본문</Disclosure>)).toBe(await vueHtml(EdsDisclosure, { title: '자세히' }, '본문'));
+    expect(reactHtml(<Disclosure title="자세히" defaultOpen>본문</Disclosure>)).toBe(
+      await vueHtml(EdsDisclosure, { title: '자세히', defaultOpen: true }, '본문'),
+    );
+    expect(reactHtml(<Disclosure title="자세히" headingLevel={2}>본문</Disclosure>)).toBe(
+      await vueHtml(EdsDisclosure, { title: '자세히', headingLevel: 2 }, '본문'),
+    );
   });
 });

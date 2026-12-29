@@ -1,4 +1,4 @@
-export type { AlertRole, AlertVariant, BadgeVariant, ButtonVariant, CardShadow, ColorMode, ControlSize, ResolvedColorMode, Rule, SkeletonVariant, LinkTone, LinkUnderline, TableAlign, TableDensity } from './types';
+export type { AlertRole, AlertVariant, BadgeVariant, ButtonVariant, CardShadow, ColorMode, ControlSize, ResolvedColorMode, Rule, SkeletonVariant, LinkTone, LinkUnderline, TableAlign, TableDensity, DisclosureHeadingLevel } from './types';
 export { Alert } from './Alert';
 export type { AlertProps } from './Alert';
 export { Badge } from './Badge';
@@ -46,3 +46,5 @@ export { Table } from './Table';
 export type { TableColumn, TableProps } from './Table';
 export { DateInput } from './DateInput';
 export type { DateInputProps } from './DateInput';
+export { Disclosure } from './Disclosure';
+export type { DisclosureProps } from './Disclosure';

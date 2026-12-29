@@ -2,7 +2,7 @@
 
 토큰과 테마 계약을 기반으로, 같은 스타일과 API를 Vue 3와 React 19(Next.js 포함)에서 쓰는 디자인 시스템입니다. 모양은 순수 CSS 한 벌이 정하고, 어떤 상태에 어떤 클래스·aria를 붙일지는 공통 TypeScript 규칙(core)이 정합니다. Vue·React 패키지는 그 결과를 각 프레임워크 방식으로 그리기만 하는 얇은 껍데기라, 두 프레임워크의 모양과 동작이 어긋나지 않습니다.
 
-> 개발 단계입니다. 컴포넌트 20종(Button, Link, Input, Textarea, Checkbox, Select, DateInput, Table, Alert, Badge, Card, Skeleton, Icon, Spinner, List, Pagination, Overlay, Dialog, Form, App)과 다크 모드 토글을 Vue·React 양쪽에 구현했고, npm에 0.2.0으로 배포했습니다. 1.0 전에는 마이너 버전(0.1 → 0.2)에서 테마 값과 API가 바뀔 수 있습니다([CHANGELOG](CHANGELOG.md)). 설계 설명은 [docs/design.md](docs/design.md)에 있습니다.
+> 개발 단계입니다. 컴포넌트 21종(Button, Link, Input, Textarea, Checkbox, Select, DateInput, Table, Alert, Disclosure, Badge, Card, Skeleton, Icon, Spinner, List, Pagination, Overlay, Dialog, Form, App)과 다크 모드 토글을 Vue·React 양쪽에 구현했고, npm에 0.2.0으로 배포했습니다. 1.0 전에는 마이너 버전(0.1 → 0.2)에서 테마 값과 API가 바뀔 수 있습니다([CHANGELOG](CHANGELOG.md)). 설계 설명은 [docs/design.md](docs/design.md)에 있습니다.
 
 ## 관련 저장소
 | 저장소 | 내용 |
