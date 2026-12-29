@@ -8,7 +8,7 @@
 -->
 
 ## 요약 (5줄 이내)
-- 지금 상태: T1~T71 완료. 0.2.0 npm 배포·적용(연습장 2곳·ELLAFI·커리어 사이트), 2026-12-24 저장소 4개 공개. 컴포넌트 22종, primitive 98·계약 55·테마 2개, 테스트 core 101·vue 197·react 241
+- 지금 상태: T1~T72 완료. 0.2.0 npm 배포·적용(연습장 2곳·ELLAFI·커리어 사이트), 2026-12-24 저장소 4개 공개. 컴포넌트 22종, primitive 98·계약 55·테마 2개, 테스트 core 101·vue 197·react 241
 - 다음에 할 일: 0.2.1 배포(Alert·Disclosure·Tabs) → 연습장 교체 → DatePicker → 0.2.1 배포 때 release.yml 첫 실행 확인
 - 막힌 것·확인할 것: 커리어 사이트 배포가 pnpm 전환 뒤 정상인지(사용자 확인), 로딩 오버레이와 알림창 겹침 순서
 
@@ -87,6 +87,7 @@
 - [ ] ELLAFI 공개(2027-01~02) 때 README 링크 추가, ELLAFI CI를 pnpm 11·Node 22로 맞추기
 
 ## 완료
+- T72 T68~T71 화면 확인(2026-12-29): 빌드된 Vue dist·CSS로 scratchpad 임시 페이지를 만들어 Chrome에서 ella·teal × 라이트·다크 확인(연습장 코드는 안 건드림). 문제 1건: 탭 목록에 세로 스크롤바가 생김(밑줄 겹치려고 준 margin-bottom -1px 때문에 overflow-x auto 목록 내용이 1px 넘침) → 목록 아래 선을 border 대신 inset box-shadow로. 확인한 것: Alert 3종·여러 문단, Disclosure 화살표·긴 제목, 화살표 키가 막힌 탭 건너뜀, 안쪽 포커스 링, 좁은 폭 가로 스크롤. 배포는 모아서 나중에(0.2.1)
 - T71 Tabs(2026-12-29): WAI-ARIA 탭(tablist·tab·tabpanel), 자동 활성화(좌우 화살표·Home·End, 막힌 탭 건너뜀, 끝에서 돎), 선택 탭만 tabindex 0, 패널은 전부 렌더·hidden·tabindex 0. Vue v-model·이름 slot(키), React value+onValueChange·items[].content, defaultValue, 선택값이 없거나 막히면 첫 쓸 수 있는 탭. 선택 표시는 text.link+border.focus 밑줄+굵기. 링크형 탭은 Tabs가 아니라 nav+Link(aria-current), design.md에 적음. 대비 검사가 선택 탭 hover(text.link/bg.subtle, teal 4.12·4.35)를 잡아 선택 탭은 hover 배경 없앰. reviewer 반영: id를 키 대신 위치로(키에 공백이면 aria 연결이 끊김), Vue v-for ref 배열 순서 비보장이라 위치로 직접 저장, Vue도 같은 탭이면 무시(React와 같게), 공백 키·items 변경·모두 막힘 테스트. 남은 것: 제어 모드에서 부모가 거부하면 포커스와 선택이 어긋남(문서화), 모두 막히면 진입 불가, 비제어에서 선택 키가 빠졌다 다시 들어오면 다시 선택됨, 세로 탭 없음, 화면 확인 안 함
 - T70 Disclosure(2026-12-29): 펼침·접힘(Toggle·Switch와 다름, 사용자와 용어 정리). 버튼+aria-expanded·aria-controls, h2~h6 제목으로 감쌈(기본 h3, 범위 밖은 h3), 접힌 패널은 hidden(내용은 렌더). Vue v-model:open·React open+onOpenChange(제어), defaultOpen(비제어), id 없으면 자동. 화살표는 CSS 테두리, reduced-motion이면 회전 애니메이션 끔. 계약 변경 없음. Vue·React는 서브에이전트 2개 병렬. 테스트 core 93·vue 184·react 224, axe 0, parity(aria-controls 정규화 추가). reviewer 반영: 포커스 링을 안쪽(-2px)으로(좌우 여백 0이라 옆에 걸침), React 부모가 open 바꾸는 테스트. 남은 것: Vue 자동 id는 카운터라 SSR에서 어긋날 수 있음(기존과 같음), 제어→비제어 전환 시 defaultOpen으로 돌아감(React 관례), 화면 확인 안 함. 제외: 아코디언 묶음
 - T69 CI 액션 버전 올림(2026-12-29): GitHub이 Node 20 액션을 Node 24로 강제 실행한다는 경고 때문에 checkout v4→v7, setup-node v4→v7, pnpm/action-setup v4→v6(셋 다 node24). release.yml은 package-manager-cache: false(setup-node v5부터 자동 캐시, 배포에 캐시를 쓰지 않으려고). 디자인 시스템 Node는 원래 .nvmrc 24라 변화 없음. 확인할 것: release.yml은 0.2.1 태그 때 처음 검증됨(setup-node v7이 NODE_AUTH_TOKEN 더미 export를 없앤 것이 OIDC 배포에 영향 없는지)

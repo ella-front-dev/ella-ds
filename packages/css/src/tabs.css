@@ -10,13 +10,12 @@
     display: flex;
     gap: 4px;
     overflow-x: auto;
-    border-bottom: 1px solid var(--eds-color-border-default);
+    /* 아래 선을 border 대신 안쪽 그림자로 그려 탭 밑줄이 그 위에 겹친다 (음수 여백을 쓰면 세로 스크롤이 생긴다) */
+    box-shadow: inset 0 -1px 0 var(--eds-color-border-default);
   }
 
-  /* 선택 밑줄이 목록 아래 선 위에 겹치도록 1px 내린다 */
   .eds-tabs__tab {
     flex: none;
-    margin-bottom: -1px;
     border: 0;
     border-bottom: 2px solid transparent;
     border-radius: var(--eds-radius-control) var(--eds-radius-control) 0 0;
