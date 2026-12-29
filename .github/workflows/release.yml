@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -29,12 +29,14 @@ jobs:
         run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
 
       # pnpm 버전은 package.json의 packageManager를 따른다
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           registry-url: https://registry.npmjs.org
+          # 배포 작업은 캐시를 쓰지 않는다 (v5부터 packageManager가 있으면 자동 캐시, 오염된 캐시로 배포하는 것을 막음)
+          package-manager-cache: false
 
       # Trusted Publishing은 npm 11.5.1 이상이 필요하다
       - run: npm install -g npm@^11.5.1

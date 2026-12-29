@@ -8,7 +8,7 @@
 -->
 
 ## 요약 (5줄 이내)
-- 지금 상태: T1~T68 완료. 0.2.0 npm 배포·적용(연습장 2곳·ELLAFI·커리어 사이트), 2026-12-24 저장소 4개 공개. 컴포넌트 20종, primitive 98·계약 55·테마 2개, 테스트 core 88·vue 175·react 214
+- 지금 상태: T1~T69 완료. 0.2.0 npm 배포·적용(연습장 2곳·ELLAFI·커리어 사이트), 2026-12-24 저장소 4개 공개. 컴포넌트 20종, primitive 98·계약 55·테마 2개, 테스트 core 88·vue 175·react 214
 - 다음에 할 일: Tabs·Disclosure → DatePicker → 0.2.1 배포 때 release.yml 첫 실행 확인
 - 막힌 것·확인할 것: 커리어 사이트 배포가 pnpm 전환 뒤 정상인지(사용자 확인), 로딩 오버레이와 알림창 겹침 순서
 
@@ -87,6 +87,7 @@
 - [ ] ELLAFI 공개(2027-01~02) 때 README 링크 추가, ELLAFI CI를 pnpm 11·Node 22로 맞추기
 
 ## 완료
+- T69 CI 액션 버전 올림(2026-12-29): GitHub이 Node 20 액션을 Node 24로 강제 실행한다는 경고 때문에 checkout v4→v7, setup-node v4→v7, pnpm/action-setup v4→v6(셋 다 node24). release.yml은 package-manager-cache: false(setup-node v5부터 자동 캐시, 배포에 캐시를 쓰지 않으려고). 디자인 시스템 Node는 원래 .nvmrc 24라 변화 없음. 확인할 것: release.yml은 0.2.1 태그 때 처음 검증됨(setup-node v7이 NODE_AUTH_TOKEN 더미 export를 없앤 것이 OIDC 배포에 영향 없는지)
 - T68 Alert(2026-12-28): core getAlertClassName·getAlertAttrs, alert.css(feedback 토큰, 계약 변경 없음), Vue EdsAlert·React Alert(title 선택, 본문 slot·children, role 기본 danger→alert·나머지→status, none이면 속성 없음). Vue·React는 서브에이전트 2개 병렬. 테스트 core 88·vue 175·react 214, axe 0, parity 4건. reviewer 반영: live region은 처음 렌더 때 role이 있으면 안 읽힐 수 있어 core 주석·design.md에 사용법 추가, parity에 role 직접 지정 추가. 남은 것(낮음): 정적 안내가 기본 status라 live region이 됨(정책 유지), axe에 role 지정 경우 없음, gap 4px·line-height 1.5 고정값. 연습장 Notice·.lab-demo-alert 교체는 0.2.1 배포 뒤
 - 2026-12-28 세션: Vue 연습장 실험 기록에 고민 과정 칸 추가(배너만, 나머지는 선택, ella-vue-lab `b389e8b`). 하네스 check-setup.mjs lint 경고 12개는 출처를 찾지 못하고 재현도 안 돼 할 일에서 뺌
 - T67 progress 공개용 정리(2026-12-28): 끝난 할 일 체크(배포 방식·G·H·Trusted Publishing), 오래된 문장 수정, 할 일 줄 나눔, DS 컴포넌트 후보 추가, ADR 0006 항목 삭제(0009까지 작성)
