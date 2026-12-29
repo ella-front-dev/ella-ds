@@ -9,7 +9,7 @@
 
 ## 요약 (5줄 이내)
 - 지금 상태: T1~T73 완료. 0.2.0 npm 배포·적용(연습장 2곳·ELLAFI·커리어 사이트), 2026-12-24 저장소 4개 공개. 컴포넌트 23종, primitive 98·계약 55·테마 2개, 테스트 core 128·vue 222·react 264
-- 다음에 할 일: T74 DateRangePicker(기간·무기한) → T75 연습장에 pack:local로 넣어 확인(Alert·Disclosure·Tabs·DatePicker) → 마지막에 0.2.1 배포(release.yml 첫 실행 확인)
+- 다음에 할 일: (T73 커밋 5bff396 푸시 전 — 푸시·CI 확인 여부부터 정하기) T74 DateRangePicker(기간·무기한) → T75 연습장에 pack:local로 넣어 확인(Alert·Disclosure·Tabs·DatePicker) → 마지막에 0.2.1 배포(release.yml 첫 실행 확인)
 - 막힌 것·확인할 것: 커리어 사이트 배포가 pnpm 전환 뒤 정상인지(사용자 확인), 로딩 오버레이와 알림창 겹침 순서
 
 ## 현재 목표
