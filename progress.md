@@ -9,13 +9,15 @@
 
 ## 요약 (5줄 이내)
 - 지금 상태: T1~T75 완료(T75는 연습장 try/eds-0.2.1 브랜치에만, 푸시 안 함). 0.2.0 npm 배포·적용(연습장 2곳·ELLAFI·커리어 사이트), 2026-12-24 저장소 4개 공개. 컴포넌트 24종, primitive 98·계약 55·테마 2개, 테스트 core 152·vue 250·react 287
-- 다음에 할 일: 0.2.1 배포(release.yml 첫 실행 확인) → 연습장 브랜치를 ^0.2.1로 바꿔 main에 합치기. 제안: pack:local --install을 강제 설치로
+- 다음에 할 일: 0.2.1 배포는 사용자가 정할 때까지 보류. 배포하면 연습장 try/eds-0.2.1 브랜치를 ^0.2.1로 바꿔 main에 합치기
 - 막힌 것·확인할 것: 커리어 사이트 배포가 pnpm 전환 뒤 정상인지(사용자 확인), 로딩 오버레이와 알림창 겹침 순서
 
 ## 현재 목표
 토큰 + 테마 + 계약 검사 위에 Vue·React 컴포넌트를 쌓고, 실제 앱에 적용해 검증하기
 
 ## 다음 세션에서 이어갈 것
+- 다른 컴퓨터에서 이어 하기: ella-ds·ella-react-lab·ella-vue-lab을 같은 폴더에 나란히 clone → 연습장은 `git switch try/eds-0.2.1` → ella-ds에서 `pnpm install` 후 `pnpm pack:local react-lab ella-vue-lab --install` → tarball 이름이 같아 예전 내용이 남으면 연습장에서 `pnpm install --force`(+ vue는 `node_modules/.vite` 삭제)
+- 0.2.1 확인 결과(2026-12-30, 배포 전 tarball): 연습장 2곳 화면 확인, 커리어 사이트 build 통과, ELLAFI는 컴파일·타입 통과(페이지 생성은 .env의 WalletConnect projectId가 필요해 worktree에선 못 함)
 - 연습장은 ella-vue-lab·ella-react-lab(둘 다 pnpm, npm ^0.2.0, MUI·Vuetify 제거 완료)에서 작업. backup/* 브랜치는 푸시 금지
 - 설계 정본은 `.notes/`(git 제외)에 있다
 - 테마 구도: ella(기본) 강조색 amber·다크 중심, teal 강조색 청록·라이트 중심(계약 32개 정의)
