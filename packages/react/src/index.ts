@@ -1,4 +1,4 @@
-export type { AlertRole, AlertVariant, BadgeVariant, ButtonVariant, CardShadow, ColorMode, ControlSize, ResolvedColorMode, Rule, SkeletonVariant, LinkTone, LinkUnderline, TableAlign, TableDensity, DisclosureHeadingLevel, TabItem, DatePickerLabels } from './types';
+export type { AlertRole, AlertVariant, BadgeVariant, ButtonVariant, CardShadow, ColorMode, ControlSize, ResolvedColorMode, Rule, SkeletonVariant, LinkTone, LinkUnderline, TableAlign, TableDensity, DisclosureHeadingLevel, TabItem, DatePickerLabels, DateRangeLabels, DateRangeValue } from './types';
 export { Alert } from './Alert';
 export type { AlertProps } from './Alert';
 export { Badge } from './Badge';
@@ -52,3 +52,5 @@ export { Tabs } from './Tabs';
 export type { TabsItem, TabsProps } from './Tabs';
 export { DatePicker } from './DatePicker';
 export type { DatePickerProps } from './DatePicker';
+export { DateRangePicker } from './DateRangePicker';
+export type { DateRangePickerProps } from './DateRangePicker';

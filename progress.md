@@ -8,8 +8,8 @@
 -->
 
 ## 요약 (5줄 이내)
-- 지금 상태: T1~T73(+T73 보완) 완료. 0.2.0 npm 배포·적용(연습장 2곳·ELLAFI·커리어 사이트), 2026-12-24 저장소 4개 공개. 컴포넌트 23종, primitive 98·계약 55·테마 2개, 테스트 core 132·vue 223·react 265
-- 다음에 할 일: T74 DateRangePicker(달력 하나에서 시작→종료 클릭으로 기간 칠하기 + 무기한 end:null, 사용자 요청으로 방식 변경) → T75 연습장에 pack:local로 넣어 확인(Alert·Disclosure·Tabs·DatePicker) → 마지막에 0.2.1 배포(release.yml 첫 실행 확인)
+- 지금 상태: T1~T74 완료. 0.2.0 npm 배포·적용(연습장 2곳·ELLAFI·커리어 사이트), 2026-12-24 저장소 4개 공개. 컴포넌트 24종, primitive 98·계약 55·테마 2개, 테스트 core 152·vue 250·react 287
+- 다음에 할 일: T75 연습장에 pack:local로 넣어 확인(Alert·Disclosure·Tabs·DatePicker·DateRangePicker) → 마지막에 0.2.1 배포(release.yml 첫 실행 확인)
 - 막힌 것·확인할 것: 커리어 사이트 배포가 pnpm 전환 뒤 정상인지(사용자 확인), 로딩 오버레이와 알림창 겹침 순서
 
 ## 현재 목표
@@ -87,6 +87,7 @@
 - [ ] ELLAFI 공개(2027-01~02) 때 README 링크 추가, ELLAFI CI를 pnpm 11·Node 22로 맞추기
 
 ## 완료
+- T74 DateRangePicker(2026-12-30): 입력란 2개+달력 하나로 기간 선택(첫 클릭 시작일, 둘째 종료일, 앞 날이면 새 시작일, 종료일 차례 미리 칠하기), 무기한 end:null(체크박스, 끄면 기억한 종료일 복원), fieldset·legend, 검사(필수·형식·범위·순서). core date-range.ts, 래퍼는 서브에이전트 2개 동시 작성, parity 추가. 직접 고친 것: 막 고른 시작일 칸이 "시작일, 종료일"로 읽힘(preview가 시작일과 같으면 칠하지 않음), 안내 문구가 창 폭을 넘음. reviewer 반영: Vue가 errorMessage 있을 때 Form 제출을 통과시킴, Vue가 min·max·required 변경 때 오류를 다시 계산 안 함(computed로), 시작일만 있을 때 열면 종료일 차례부터, 열린 채 disabled면 닫기. 남긴 것: 창을 열 때 첫 aria-live 문구는 안 읽힐 수 있음(design.md에 적음)
 - T73 보완(2026-12-30): 범위 끝에서 이전·다음 달 버튼이 눌리는 것처럼 보이던 문제 → core getMonthNavState·getMonthNavA11y, 넘어갈 달이 통째로 min·max 밖이면 aria-disabled(포커스 유지 위해 disabled 대신)와 흐린 색, 눌러도 무시. 화면 확인 중 사용자가 기간을 달력 하나로 고르길 원해 T74 방식을 바꿈
 - T73 DatePicker(2026-12-29): 입력란+달력 버튼+달력 대화상자(APG 방식). core는 Date 없이 정수로 날짜 계산(윤년·말일 맞춤·요일), 키 이동, min·max(형식 틀리면 무시, 0001~9999 밖 금지), 손 입력 정리(20261229→2026-12-29), 기본 검증 규칙(형식·범위). 래퍼는 Vue·React를 서브에이전트 2개가 같은 명세로 동시에 작성, parity 추가. reviewer 반영: 제어 모드에서 부모가 값을 거부하면 입력란이 어긋나던 문제(DOM 직접 쓰기 → 다시 그린 뒤 검사), Vue 사용자 속성이 고정 속성을 덮던 순서. 화면 확인: ella·teal × 라이트·다크, 키보드 선택·Esc·범위 밖 입력 오류
 - T72 T68~T71 화면 확인(2026-12-29): 빌드된 Vue dist·CSS로 scratchpad 임시 페이지를 만들어 Chrome에서 ella·teal × 라이트·다크 확인(연습장 코드는 안 건드림). 문제 1건: 탭 목록에 세로 스크롤바가 생김(밑줄 겹치려고 준 margin-bottom -1px 때문에 overflow-x auto 목록 내용이 1px 넘침) → 목록 아래 선을 border 대신 inset box-shadow로. 확인한 것: Alert 3종·여러 문단, Disclosure 화살표·긴 제목, 화살표 키가 막힌 탭 건너뜀, 안쪽 포커스 링, 좁은 폭 가로 스크롤. 배포는 모아서 나중에(0.2.1)

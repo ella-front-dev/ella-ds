@@ -1,0 +1,85 @@
+/* semantic 변수(--eds-*)만 참조한다. 입력란은 input.css, 달력 창·칸은 date-picker.css 규칙을 그대로 쓴다 */
+@layer eds.components {
+  .eds-date-range {
+    /* 숨긴 legend(absolute)와 달력 창의 기준 */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    font-family: var(--eds-font-family-base);
+  }
+  /* 테두리가 없어 legend는 맨 위 제목 자리에 놓인다 (모양은 .eds-input-label) */
+  .eds-date-range__legend {
+    margin-bottom: 4px;
+    padding: 0;
+  }
+
+  .eds-date-range__control {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .eds-date-range__field {
+    display: flex;
+    flex: 1 1 9em;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .eds-date-range__label {
+    color: var(--eds-color-text-secondary);
+    font-size: var(--eds-size-control-sm-font-size);
+  }
+  .eds-date-range__input {
+    font-variant-numeric: tabular-nums;
+  }
+  .eds-date-range__separator {
+    align-self: center;
+    padding-top: 1.25em;
+    color: var(--eds-color-text-secondary);
+  }
+
+  /* 입력란 안이 아니라 옆에 놓는 달력 버튼 */
+  .eds-date-range__toggle {
+    position: static;
+    flex: none;
+    align-self: flex-end;
+    width: 2.5em;
+    height: 2.5em;
+    border: 1px solid var(--eds-color-border-strong);
+    transform: none;
+  }
+
+  .eds-date-range__indefinite {
+    margin-top: 4px;
+  }
+
+  /* 달력 창 폭은 표가 정한다. 긴 안내 문구는 창을 넓히지 않고 그 폭 안에서 줄을 바꾼다 */
+  .eds-date-range__status {
+    width: 0;
+    min-width: 100%;
+    margin: 8px 0 0;
+    color: var(--eds-color-text-secondary);
+    font-size: var(--eds-size-control-sm-font-size);
+  }
+
+  /* 기간 칠하기: 사이 날은 옅은 배경을 모서리 없이 이어 붙이고, 시작·종료는 선택 색 */
+  .eds-date-range__day--in-range {
+    border-radius: 0;
+    background-color: var(--eds-color-bg-subtle);
+  }
+  .eds-date-range__day--start:not(.eds-date-range__day--end) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  .eds-date-range__day--end:not(.eds-date-range__day--start) {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+}

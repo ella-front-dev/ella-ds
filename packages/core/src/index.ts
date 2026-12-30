@@ -83,3 +83,18 @@ export {
   toDateString,
 } from './date-picker';
 export type { DateLimits, DateParts, DatePickerLabels } from './date-picker';
+export {
+  DATE_RANGE_CLASS_NAMES,
+  DATE_RANGE_LABELS,
+  applyRangePick,
+  formatRangeText,
+  getDateRangeA11y,
+  getDateRangeError,
+  getInitialRangeDraft,
+  getRangeDayA11y,
+  getRangeDayClassName,
+  getRangeDayState,
+  getRangeStatusText,
+  toggleIndefinite,
+} from './date-range';
+export type { DateRangeLabels, DateRangeValue, RangeDraft, RangePickPhase } from './date-range';

@@ -23,6 +23,7 @@ import { App } from './App';
 import { Disclosure } from './Disclosure';
 import { Tabs } from './Tabs';
 import { DatePicker } from './DatePicker';
+import { DateRangePicker } from './DateRangePicker';
 
 // jsdom은 레이아웃·색을 계산하지 못해 color-contrast는 끈다. 대비는 토큰 단계에서 따로 검증한다
 async function violations(ui: ReactElement) {
@@ -176,6 +177,21 @@ describe('axe 위반 0', () => {
     const { container, unmount } = render(<DatePicker label="시작일" defaultValue="2026-12-10" min="2026-12-05" />);
     try {
       fireEvent.click(container.querySelector('button')!);
+      const result = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } });
+      expect(result.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+    } finally {
+      unmount();
+    }
+  });
+
+  it('DateRangePicker 닫힘(무기한·오류)·열림(시작일 고른 뒤)', async () => {
+    expect(await violations(<DateRangePicker label="기간" />)).toEqual([]);
+    expect(await violations(<DateRangePicker label="기간" allowIndefinite helperText="도움말" defaultValue={{ start: '2026-12-01', end: null }} />)).toEqual([]);
+    expect(await violations(<DateRangePicker label="기간" errorMessage="오류" hideLabel disabled allowIndefinite />)).toEqual([]);
+    const { container, unmount } = render(<DateRangePicker label="기간" defaultValue={{ start: '2026-12-10', end: '' }} min="2026-12-05" />);
+    try {
+      fireEvent.click(container.querySelector('.eds-date-range__toggle')!);
+      fireEvent.click(container.querySelector('[data-date="2026-12-10"]')!);
       const result = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } });
       expect(result.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
     } finally {

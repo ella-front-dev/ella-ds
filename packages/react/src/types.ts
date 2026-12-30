@@ -31,3 +31,18 @@ export interface DatePickerLabels {
   weekdays: readonly string[];
   weekdaysLong: readonly string[];
 }
+export interface DateRangeLabels extends DatePickerLabels {
+  start: string;
+  end: string;
+  indefinite: string;
+  pickStart: string;
+  pickEnd: string;
+  startSuffix: string;
+  endSuffix: string;
+  outOfOrder: string;
+  required: string;
+}
+export interface DateRangeValue {
+  start: string;
+  end: string | null;
+}

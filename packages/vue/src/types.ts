@@ -42,3 +42,20 @@ export interface DatePickerLabels {
   weekdays: readonly string[];
   weekdaysLong: readonly string[];
 }
+// 기간 값 (core DateRangeValue와 같은 모양). 날짜 'YYYY-MM-DD', 비었으면 '', 종료일 null은 무기한
+export interface DateRangeValue {
+  start: string;
+  end: string | null;
+}
+// 기간 선택기 화면 문구 (core DateRangeLabels와 같은 모양. types.test.ts가 확인한다)
+export interface DateRangeLabels extends DatePickerLabels {
+  start: string;
+  end: string;
+  indefinite: string;
+  pickStart: string;
+  pickEnd: string;
+  startSuffix: string;
+  endSuffix: string;
+  outOfOrder: string;
+  required: string;
+}

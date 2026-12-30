@@ -1,6 +1,6 @@
 // ADR-0001: Vue와 React 래퍼가 같은 입력에서 같은 HTML(태그·클래스·속성·텍스트 구조)을 내는지 비교한다.
 // 래퍼가 두 벌이라 규칙이 어긋나기 쉬운 곳을 테스트로 묶어 둔다.
-import { EdsAlert, EdsApp, EdsBadge, EdsLink, EdsButton, EdsCard, EdsCheckbox, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSelect, EdsSkeleton, EdsSpinner, EdsTextarea, EdsTable, EdsDateInput, EdsDisclosure, EdsTabs, EdsDatePicker } from '@ella-ds/vue';
+import { EdsAlert, EdsApp, EdsBadge, EdsLink, EdsButton, EdsCard, EdsCheckbox, EdsColorModeToggle, EdsIcon, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSelect, EdsSkeleton, EdsSpinner, EdsTextarea, EdsTable, EdsDateInput, EdsDisclosure, EdsTabs, EdsDatePicker, EdsDateRangePicker } from '@ella-ds/vue';
 import type { Component } from 'vue';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
@@ -24,6 +24,7 @@ import { DateInput } from './DateInput';
 import { Disclosure } from './Disclosure';
 import { Tabs } from './Tabs';
 import { DatePicker } from './DatePicker';
+import { DateRangePicker } from './DateRangePicker';
 import { Spinner } from './Spinner';
 import { Textarea } from './Textarea';
 import { Checkbox } from './Checkbox';
@@ -408,6 +409,19 @@ describe('Vue·React 출력 동일성', () => {
     );
     expect(reactHtml(<DatePicker label="마감일" errorMessage="오류" labels={{ openCalendar: 'Open', placeholder: 'yyyy-mm-dd' }} />)).toBe(
       await vueHtml(EdsDatePicker, { label: '마감일', errorMessage: '오류', labels: { openCalendar: 'Open', placeholder: 'yyyy-mm-dd' } }),
+    );
+  });
+
+  it('DateRangePicker 기본·값·무기한·hideLabel·disabled·에러·labels', async () => {
+    expect(reactHtml(<DateRangePicker label="기간" />)).toBe(await vueHtml(EdsDateRangePicker, { label: '기간' }));
+    expect(reactHtml(<DateRangePicker label="기간" value={{ start: '2026-12-10', end: '2026-12-20' }} size="lg" startName="from" endName="to" allowIndefinite />)).toBe(
+      await vueHtml(EdsDateRangePicker, { label: '기간', modelValue: { start: '2026-12-10', end: '2026-12-20' }, size: 'lg', startName: 'from', endName: 'to', allowIndefinite: true }),
+    );
+    expect(reactHtml(<DateRangePicker label="기간" defaultValue={{ start: '2026-12-10', end: null }} allowIndefinite required helperText="도움말" />)).toBe(
+      await vueHtml(EdsDateRangePicker, { label: '기간', defaultValue: { start: '2026-12-10', end: null }, allowIndefinite: true, required: true, helperText: '도움말' }),
+    );
+    expect(reactHtml(<DateRangePicker label="기간" hideLabel disabled errorMessage="오류" labels={{ start: 'From', openCalendar: 'Open' }} />)).toBe(
+      await vueHtml(EdsDateRangePicker, { label: '기간', hideLabel: true, disabled: true, errorMessage: '오류', labels: { start: 'From', openCalendar: 'Open' } }),
     );
   });
 

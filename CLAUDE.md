@@ -12,7 +12,7 @@
 
 ## 구조
 - `packages/tokens`: 토큰 JSON, 테마, 계약 목록, 빌드 스크립트 (테마 CSS 생성)
-- `packages/css`: 컴포넌트 CSS (`@layer eds.components`, 컴포넌트 23종)
+- `packages/css`: 컴포넌트 CSS (`@layer eds.components`, 컴포넌트 24종)
 - `packages/core`: 순수 TypeScript. 클래스·aria 규칙 (DOM·프레임워크 금지, tsconfig `lib`에서 DOM 제외). 번들에는 vue·react 래퍼가 포함한다
 - `packages/vue`: Vue 3 래퍼 (`EdsButton` 등), Vite 라이브러리 빌드, axe 테스트
 - `packages/react`: React 19 래퍼 (`Button` 등, 서버 컴포넌트용 순수 함수는 `/server` 진입점), Vite 라이브러리 빌드, axe 테스트, Vue와의 출력 동일성 테스트 (`parity.test.tsx`)
