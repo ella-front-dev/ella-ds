@@ -12,6 +12,8 @@ import {
   getInitialFocusDate,
   getMonthGrid,
   getMonthLabel,
+  getMonthNavA11y,
+  getMonthNavState,
   getNextFocusDate,
   getWeekday,
   isDateDisabled,
@@ -203,5 +205,26 @@ describe('getDateRule', () => {
   });
   it('메시지를 바꿀 수 있다', () => {
     expect(getDateRule({ labels: { invalid: 'bad', outOfRange: 'range' } })('x')).toBe('bad');
+  });
+});
+
+describe('getMonthNavState·getMonthNavA11y', () => {
+  it('범위가 없으면 둘 다 갈 수 있다', () => {
+    expect(getMonthNavState(2026, 12)).toEqual({ prev: true, next: true });
+  });
+  it('min이 이번 달 1일 이후면 이전 달로 못 간다, max가 이번 달 말일 이전이면 다음 달로 못 간다', () => {
+    expect(getMonthNavState(2026, 12, { min: '2026-12-10', max: '2027-01-20' })).toEqual({ prev: false, next: true });
+    expect(getMonthNavState(2027, 1, { min: '2026-12-10', max: '2027-01-20' })).toEqual({ prev: true, next: false });
+    expect(getMonthNavState(2026, 12, { min: '2026-12-01', max: '2026-12-31' })).toEqual({ prev: false, next: false });
+    expect(getMonthNavState(2026, 12, { min: '2026-11-30', max: '2027-01-01' })).toEqual({ prev: true, next: true });
+  });
+  it('0001년 1월·9999년 12월 끝, 형식이 틀린 범위는 무시', () => {
+    expect(getMonthNavState(1, 1).prev).toBe(false);
+    expect(getMonthNavState(9999, 12).next).toBe(false);
+    expect(getMonthNavState(2026, 12, { min: '2026-12-1' })).toEqual({ prev: true, next: true });
+  });
+  it('aria-disabled는 막혔을 때만', () => {
+    expect(getMonthNavA11y(true)).toEqual({ 'aria-disabled': undefined });
+    expect(getMonthNavA11y(false)).toEqual({ 'aria-disabled': 'true' });
   });
 });

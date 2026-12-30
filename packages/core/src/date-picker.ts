@@ -200,6 +200,21 @@ export function getNextFocusDate(date: string, key: string, { shift = false, min
   return clampDate(next, { min, max });
 }
 
+// 보이는 달에서 이전·다음 달로 넘어갈 수 있는지. 넘어갈 달이 통째로 min·max 밖(또는 0001~9999 밖)이면 false
+export function getMonthNavState(year: number, month: number, limits: DateLimits = {}): { prev: boolean; next: boolean } {
+  const min = validLimit(limits.min) ?? FIRST_DATE;
+  const max = validLimit(limits.max) ?? LAST_DATE;
+  return {
+    prev: min < toDateString(year, month, 1),
+    next: max > toDateString(year, month, getDaysInMonth(year, month)),
+  };
+}
+
+// 막힌 이전·다음 달 버튼: disabled 대신 aria-disabled를 써서 누르던 중에 포커스가 사라지지 않게 한다
+export function getMonthNavA11y(enabled: boolean) {
+  return { 'aria-disabled': enabled ? undefined : ('true' as const) };
+}
+
 export function getMonthLabel(year: number, month: number): string {
   return `${year}년 ${month}월`;
 }

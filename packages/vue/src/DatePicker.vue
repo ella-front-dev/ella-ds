@@ -21,6 +21,8 @@ import {
   isDateDisabled,
   normalizeDateText,
   parseDate,
+  getMonthNavA11y,
+  getMonthNavState,
   toDateString,
 } from '@ella-ds/core';
 import type { ControlSize, DatePickerLabels, Rule } from './types';
@@ -90,6 +92,8 @@ const inputClass = computed(() => `${getInputClassName({ size: props.size })} ${
 const labelClass = computed(() => getInputLabelClassName({ hidden: props.hideLabel }));
 
 const visible = computed(() => parseDate(focusDate.value));
+// 범위 밖으로 넘어가는 이전·다음 달 버튼은 막는다
+const nav = computed(() => (visible.value ? getMonthNavState(visible.value.year, visible.value.month, limits.value) : { prev: false, next: false }));
 const heading = computed(() => (visible.value ? getMonthLabel(visible.value.year, visible.value.month) : ''));
 const weeks = computed(() => {
   if (!visible.value) return [];
@@ -174,6 +178,7 @@ function onCellKeydown(event: KeyboardEvent) {
 }
 
 function moveMonth(amount: number) {
+  if (!(amount < 0 ? nav.value.prev : nav.value.next)) return;
   focusDate.value = clampDate(addMonths(focusDate.value, amount), limits.value);
 }
 
@@ -248,9 +253,9 @@ onBeforeUnmount(() => {
         @keydown="onPopoverKeydown"
       >
         <div :class="DATE_PICKER_CLASS_NAMES.header">
-          <button type="button" :class="`${DATE_PICKER_CLASS_NAMES.nav} ${DATE_PICKER_CLASS_NAMES.nav}--prev`" :aria-label="text.prevMonth" @click="moveMonth(-1)"></button>
+          <button type="button" :class="`${DATE_PICKER_CLASS_NAMES.nav} ${DATE_PICKER_CLASS_NAMES.nav}--prev`" :aria-label="text.prevMonth" :aria-disabled="getMonthNavA11y(nav.prev)['aria-disabled']" @click="moveMonth(-1)"></button>
           <p :class="DATE_PICKER_CLASS_NAMES.heading" :id="a11y.heading.id" :aria-live="a11y.heading['aria-live']">{{ heading }}</p>
-          <button type="button" :class="`${DATE_PICKER_CLASS_NAMES.nav} ${DATE_PICKER_CLASS_NAMES.nav}--next`" :aria-label="text.nextMonth" @click="moveMonth(1)"></button>
+          <button type="button" :class="`${DATE_PICKER_CLASS_NAMES.nav} ${DATE_PICKER_CLASS_NAMES.nav}--next`" :aria-label="text.nextMonth" :aria-disabled="getMonthNavA11y(nav.next)['aria-disabled']" @click="moveMonth(1)"></button>
         </div>
         <table :class="DATE_PICKER_CLASS_NAMES.grid" :role="a11y.grid.role" :aria-labelledby="a11y.grid['aria-labelledby']">
           <thead>

@@ -8,8 +8,8 @@
 -->
 
 ## 요약 (5줄 이내)
-- 지금 상태: T1~T73 완료. 0.2.0 npm 배포·적용(연습장 2곳·ELLAFI·커리어 사이트), 2026-12-24 저장소 4개 공개. 컴포넌트 23종, primitive 98·계약 55·테마 2개, 테스트 core 128·vue 222·react 264
-- 다음에 할 일: (T73 커밋 5bff396 푸시 전 — 푸시·CI 확인 여부부터 정하기) T74 DateRangePicker(기간·무기한) → T75 연습장에 pack:local로 넣어 확인(Alert·Disclosure·Tabs·DatePicker) → 마지막에 0.2.1 배포(release.yml 첫 실행 확인)
+- 지금 상태: T1~T73(+T73 보완) 완료. 0.2.0 npm 배포·적용(연습장 2곳·ELLAFI·커리어 사이트), 2026-12-24 저장소 4개 공개. 컴포넌트 23종, primitive 98·계약 55·테마 2개, 테스트 core 132·vue 223·react 265
+- 다음에 할 일: T74 DateRangePicker(달력 하나에서 시작→종료 클릭으로 기간 칠하기 + 무기한 end:null, 사용자 요청으로 방식 변경) → T75 연습장에 pack:local로 넣어 확인(Alert·Disclosure·Tabs·DatePicker) → 마지막에 0.2.1 배포(release.yml 첫 실행 확인)
 - 막힌 것·확인할 것: 커리어 사이트 배포가 pnpm 전환 뒤 정상인지(사용자 확인), 로딩 오버레이와 알림창 겹침 순서
 
 ## 현재 목표
@@ -87,6 +87,7 @@
 - [ ] ELLAFI 공개(2027-01~02) 때 README 링크 추가, ELLAFI CI를 pnpm 11·Node 22로 맞추기
 
 ## 완료
+- T73 보완(2026-12-30): 범위 끝에서 이전·다음 달 버튼이 눌리는 것처럼 보이던 문제 → core getMonthNavState·getMonthNavA11y, 넘어갈 달이 통째로 min·max 밖이면 aria-disabled(포커스 유지 위해 disabled 대신)와 흐린 색, 눌러도 무시. 화면 확인 중 사용자가 기간을 달력 하나로 고르길 원해 T74 방식을 바꿈
 - T73 DatePicker(2026-12-29): 입력란+달력 버튼+달력 대화상자(APG 방식). core는 Date 없이 정수로 날짜 계산(윤년·말일 맞춤·요일), 키 이동, min·max(형식 틀리면 무시, 0001~9999 밖 금지), 손 입력 정리(20261229→2026-12-29), 기본 검증 규칙(형식·범위). 래퍼는 Vue·React를 서브에이전트 2개가 같은 명세로 동시에 작성, parity 추가. reviewer 반영: 제어 모드에서 부모가 값을 거부하면 입력란이 어긋나던 문제(DOM 직접 쓰기 → 다시 그린 뒤 검사), Vue 사용자 속성이 고정 속성을 덮던 순서. 화면 확인: ella·teal × 라이트·다크, 키보드 선택·Esc·범위 밖 입력 오류
 - T72 T68~T71 화면 확인(2026-12-29): 빌드된 Vue dist·CSS로 scratchpad 임시 페이지를 만들어 Chrome에서 ella·teal × 라이트·다크 확인(연습장 코드는 안 건드림). 문제 1건: 탭 목록에 세로 스크롤바가 생김(밑줄 겹치려고 준 margin-bottom -1px 때문에 overflow-x auto 목록 내용이 1px 넘침) → 목록 아래 선을 border 대신 inset box-shadow로. 확인한 것: Alert 3종·여러 문단, Disclosure 화살표·긴 제목, 화살표 키가 막힌 탭 건너뜀, 안쪽 포커스 링, 좁은 폭 가로 스크롤. 배포는 모아서 나중에(0.2.1)
 - T71 Tabs(2026-12-29): WAI-ARIA 탭(tablist·tab·tabpanel), 자동 활성화(좌우 화살표·Home·End, 막힌 탭 건너뜀, 끝에서 돎), 선택 탭만 tabindex 0, 패널은 전부 렌더·hidden·tabindex 0. Vue v-model·이름 slot(키), React value+onValueChange·items[].content, defaultValue, 선택값이 없거나 막히면 첫 쓸 수 있는 탭. 선택 표시는 text.link+border.focus 밑줄+굵기. 링크형 탭은 Tabs가 아니라 nav+Link(aria-current), design.md에 적음. 대비 검사가 선택 탭 hover(text.link/bg.subtle, teal 4.12·4.35)를 잡아 선택 탭은 hover 배경 없앰. reviewer 반영: id를 키 대신 위치로(키에 공백이면 aria 연결이 끊김), Vue v-for ref 배열 순서 비보장이라 위치로 직접 저장, Vue도 같은 탭이면 무시(React와 같게), 공백 키·items 변경·모두 막힘 테스트. 남은 것: 제어 모드에서 부모가 거부하면 포커스와 선택이 어긋남(문서화), 모두 막히면 진입 불가, 비제어에서 선택 키가 빠졌다 다시 들어오면 다시 선택됨, 세로 탭 없음, 화면 확인 안 함

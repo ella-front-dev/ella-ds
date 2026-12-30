@@ -72,6 +72,8 @@ export {
   getInitialFocusDate,
   getMonthGrid,
   getMonthLabel,
+  getMonthNavA11y,
+  getMonthNavState,
   getNextFocusDate,
   getWeekday,
   isDateDisabled,

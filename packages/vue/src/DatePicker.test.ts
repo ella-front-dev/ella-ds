@@ -165,6 +165,20 @@ describe('EdsDatePicker 달력', () => {
     expect(w.get('#dp-heading').text()).toBe('2027년 1월');
   });
 
+  it('범위 끝에서는 이전·다음 달 버튼이 aria-disabled이고 눌러도 달이 그대로다', async () => {
+    const w = setup({ modelValue: '2026-12-15', min: '2026-12-10', max: '2027-01-20' });
+    await openCalendar(w);
+    const prev = w.get('.eds-date-picker__nav--prev');
+    expect(prev.attributes('aria-disabled')).toBe('true');
+    expect(w.get('.eds-date-picker__nav--next').attributes('aria-disabled')).toBeUndefined();
+    await prev.trigger('click');
+    expect(w.get('#dp-heading').text()).toBe('2026년 12월');
+    await w.get('.eds-date-picker__nav--next').trigger('click');
+    expect(w.get('#dp-heading').text()).toBe('2027년 1월');
+    expect(w.get('.eds-date-picker__nav--next').attributes('aria-disabled')).toBe('true');
+    expect(w.get('.eds-date-picker__nav--prev').attributes('aria-disabled')).toBeUndefined();
+  });
+
   it('min·max: 막힌 칸은 aria-disabled이고 고를 수 없으며, 키 이동은 범위에서 멈춘다', async () => {
     const w = setup({ min: '2026-12-10', max: '2026-12-31' });
     await openCalendar(w);

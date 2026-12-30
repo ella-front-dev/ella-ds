@@ -142,6 +142,21 @@ describe('DatePicker', () => {
     expect(heading()).toBe('2026년 12월');
   });
 
+  it('범위 끝에서는 이전·다음 달 버튼이 aria-disabled이고 눌러도 달이 그대로다', () => {
+    render(<DatePicker label="시작일" defaultValue="2026-12-15" min="2026-12-10" max="2027-01-20" />);
+    fireEvent.click(toggle());
+    const prev = () => screen.getByRole('button', { name: '이전 달' });
+    const next = () => screen.getByRole('button', { name: '다음 달' });
+    expect(prev().getAttribute('aria-disabled')).toBe('true');
+    expect(next().hasAttribute('aria-disabled')).toBe(false);
+    fireEvent.click(prev());
+    expect(heading()).toBe('2026년 12월');
+    fireEvent.click(next());
+    expect(heading()).toBe('2027년 1월');
+    expect(next().getAttribute('aria-disabled')).toBe('true');
+    expect(prev().hasAttribute('aria-disabled')).toBe(false);
+  });
+
   it('min 밖 값이면 열 때 min에 포커스, Enter로 선택', () => {
     const onValueChange = vi.fn();
     render(<DatePicker label="시작일" value="2026-12-01" min="2026-12-08" onValueChange={onValueChange} />);

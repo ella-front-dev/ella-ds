@@ -21,6 +21,8 @@ import {
   isDateDisabled,
   normalizeDateText,
   parseDate,
+  getMonthNavA11y,
+  getMonthNavState,
   toDateString,
 } from '@ella-ds/core';
 import type { ControlSize, DatePickerLabels, Rule } from './types';
@@ -180,6 +182,12 @@ export function DatePicker({
   };
 
   const visible = parseDate(focusDate);
+  // 범위 밖으로 넘어가는 이전·다음 달 버튼은 막는다
+  const nav = visible ? getMonthNavState(visible.year, visible.month, limits) : { prev: false, next: false };
+  const moveMonth = (amount: number) => {
+    if (!(amount < 0 ? nav.prev : nav.next)) return;
+    setFocusDate(clampDate(addMonths(focusDate, amount), limits));
+  };
 
   return (
     <div ref={rootRef} className={`eds-input-field ${DATE_PICKER_CLASS_NAMES.root}`}>
@@ -239,7 +247,8 @@ export function DatePicker({
                 type="button"
                 className={`${DATE_PICKER_CLASS_NAMES.nav} ${DATE_PICKER_CLASS_NAMES.nav}--prev`}
                 aria-label={text.prevMonth}
-                onClick={() => setFocusDate(clampDate(addMonths(focusDate, -1), limits))}
+                {...stripUndefined(getMonthNavA11y(nav.prev))}
+                onClick={() => moveMonth(-1)}
               ></button>
               <p className={DATE_PICKER_CLASS_NAMES.heading} {...a11y.heading}>
                 {getMonthLabel(visible.year, visible.month)}
@@ -248,7 +257,8 @@ export function DatePicker({
                 type="button"
                 className={`${DATE_PICKER_CLASS_NAMES.nav} ${DATE_PICKER_CLASS_NAMES.nav}--next`}
                 aria-label={text.nextMonth}
-                onClick={() => setFocusDate(clampDate(addMonths(focusDate, 1), limits))}
+                {...stripUndefined(getMonthNavA11y(nav.next))}
+                onClick={() => moveMonth(1)}
               ></button>
             </div>
             <table className={DATE_PICKER_CLASS_NAMES.grid} {...a11y.grid}>

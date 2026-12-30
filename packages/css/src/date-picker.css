@@ -101,7 +101,11 @@
   .eds-date-picker__nav--next::before {
     transform: translateX(-15%) rotate(-135deg);
   }
-  .eds-date-picker__nav:hover {
+  .eds-date-picker__nav[aria-disabled="true"] {
+    color: var(--eds-color-text-disabled);
+    cursor: not-allowed;
+  }
+  .eds-date-picker__nav:hover:not([aria-disabled="true"]) {
     background-color: var(--eds-color-bg-subtle);
   }
   .eds-date-picker__nav:focus-visible {
